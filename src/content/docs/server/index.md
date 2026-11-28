@@ -18,7 +18,7 @@ The server is the Python core of Music Assistant, in [music-assistant/server](ht
 
 ## Start here
 
-**You need:** macOS or Linux (on Windows, use WSL2), Python 3.14 or newer, ffmpeg 8.0 or newer, and uv.
+**You need:** macOS or Linux (on Windows, use [WSL 2](https://learn.microsoft.com/en-us/windows/wsl/install)), Python 3.14 or newer, ffmpeg 8.0 or newer, and uv.
 
 1. [Set up your environment](/server/set-up/): fork, clone and run `scripts/setup.sh`.
 2. [Run and debug](/server/run-and-debug/): start the server with a data folder of its own and open `http://localhost:8095`.

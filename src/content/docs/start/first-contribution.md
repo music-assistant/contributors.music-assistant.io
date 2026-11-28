@@ -65,7 +65,7 @@ AI tools are welcome, with a human in the loop: you understand every change in y
 
 The server is written in Python and relies heavily on asyncio. A bug in a player or music service you own is a good first fix, because you can test it yourself.
 
-**You need:** Python and ffmpeg, on macOS or Linux (on Windows, use WSL2).
+**You need:** Python and ffmpeg, on macOS or Linux (on Windows, use [WSL 2](https://learn.microsoft.com/en-us/windows/wsl/install)).
 
 **Start here:** [Server](/server/)
 

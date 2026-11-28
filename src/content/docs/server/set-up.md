@@ -9,8 +9,8 @@ This page gets a copy of the server on your machine, ready to run and test.
 
 ## What you need
 
-- **macOS or Linux.** On Windows, use [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install); the code is not tested on Windows itself.
-- **Python 3.14 or newer.** The exact version the project runs on is in `.python-version` at the root of the repository.
+- **macOS or Linux.** On Windows, use [WSL 2](https://learn.microsoft.com/en-us/windows/wsl/install), the Windows Subsystem for Linux; the code is not tested on Windows itself.
+- **Python 3.14 or newer.** [`pyproject.toml`](https://github.com/music-assistant/server/blob/dev/pyproject.toml) has the minimum version, and [`.python-version`](https://github.com/music-assistant/server/blob/dev/.python-version) the version the project runs on.
 - **ffmpeg 8.0 or newer**, on your `PATH`.
 - **[uv](https://docs.astral.sh/uv/getting-started/installation/)**, which the setup script uses to create the environment.
 
