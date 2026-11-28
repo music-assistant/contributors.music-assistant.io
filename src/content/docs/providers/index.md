@@ -32,7 +32,7 @@ You can also improve an existing provider: its `manifest.json` lists its maintai
 ## Start here
 
 1. Choose the place. For your own repository, start from the [community provider template](https://github.com/music-assistant/community-provider-template) (you need Docker and VS Code with Dev Containers). For the server, set it up first: see [Server](/server/).
-2. Read the page of your type: [music provider](/providers/music-provider/), [player provider](/providers/player-provider/), or [metadata, plugin and audio analysis providers](/providers/other-providers/). Each points you to the demo provider to start from.
+2. Read the page of your type: [music provider](/providers/music-provider/), [player provider](/providers/player-provider/), or [metadata, plugin and audio analysis providers](/providers/other-providers/). Each names the provider to start from: a demo provider, or for metadata an existing provider.
 3. Give your provider a folder with at least `__init__.py` and a [manifest](/providers/manifest/). Options come from `get_config_entries()` in code, a login or a pairing from a [setup flow](/providers/setup-flows/).
 
 ## The rules
