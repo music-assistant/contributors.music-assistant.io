@@ -7,7 +7,7 @@ sidebar:
 
 A music provider adds a source of music: a streaming service, a radio directory, a media server or your own files. This page covers what the server asks of its code.
 
-Start from [`_demo_music_provider`](https://github.com/music-assistant/server/tree/dev/music_assistant/providers/_demo_music_provider): it has every method, with a comment that says when the server calls it and what it returns. A provider that talks to an online service also follows the [rules for providers that stream](/providers/streaming-rules/).
+Start from [`_demo_music_provider`](https://github.com/music-assistant/server/tree/dev/music_assistant/providers/_demo_music_provider): it has every method, with a comment that says when the server calls it and what it returns. A provider that talks to an online service also follows the [rules for providers that stream](/providers/streaming-rules/), and [caches and throttles its requests](/providers/caching-and-throttling/).
 
 ## The class
 
