@@ -6,7 +6,7 @@ sidebar:
   order: 0
 ---
 
-A provider adds a music service, a kind of speaker, a source of metadata or a feature to Music Assistant. This page helps you pick the type and the place for yours, and points you to the reference.
+A provider adds a music service, a kind of speaker, a source of metadata or a feature to Music Assistant. This section helps you pick the type and the place for yours, and build it.
 
 ## What you can work on
 
@@ -27,30 +27,27 @@ You can also improve an existing provider: its `manifest.json` lists its maintai
 - **In the server**: it ships with every Music Assistant server, and the project supports it. That asks for demand, documentation, tests and a maintainer.
 - **In your own repository**: administrators install it from the community catalog in the Marketplace. You release when you want, and the project does not support it.
 
-[Building a provider](/providers/building-a-provider/) compares the two and covers the template, testing and joining the community catalog. [Setup flows](/providers/setup-flows/) covers login and pairing.
+[Building a provider](/providers/building-a-provider/) compares the two and covers the template, testing and joining the community catalog.
 
 ## Start here
 
 1. Choose the place. For your own repository, start from the [community provider template](https://github.com/music-assistant/community-provider-template) (you need Docker and VS Code with Dev Containers). For the server, set it up first: see [Server](/server/).
-2. Start from the demo provider of your type in `music_assistant/providers/`: `_demo_music_provider`, `_demo_player_provider`, `_demo_plugin_provider` or `_demo_audio_analysis_provider`. There is no demo for a metadata provider: start from an existing one, such as `fanarttv`.
-3. Give your provider a folder with at least `__init__.py` and `manifest.json`. Options come from `get_config_entries()` in code, a login or a pairing from a setup flow.
+2. Read the page of your type: [music provider](/providers/music-provider/), [player provider](/providers/player-provider/), or [metadata, plugin and audio analysis providers](/providers/other-providers/). Each points you to the demo provider to start from.
+3. Give your provider a folder with at least `__init__.py` and a [manifest](/providers/manifest/). Options come from `get_config_entries()` in code, a login or a pairing from a [setup flow](/providers/setup-flows/).
 
 ## The rules
 
 These are not negotiable. Read them before you start:
 
-- the [usage policy](https://github.com/music-assistant/.github/blob/main/USAGE_POLICY.md), for every provider;
+- the [usage policy](https://github.com/music-assistant/.github/blob/main/USAGE_POLICY.md), for every provider, and the [rules for providers that stream](/providers/streaming-rules/) that follow from it;
 - the [community catalog rules](https://github.com/music-assistant/.github/blob/main/COMMUNITY_CATALOG_RULES.md), for a provider in the community catalog.
 
 ## Where the details live
 
-The [developer guide of the server](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md) holds the reference:
-
-- [the manifest fields](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md#%EF%B8%8F-manifest-file)
-- [menu actions](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md#-menu-actions) on a media item
-- [tools for AI assistants (MCP)](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md#-tools-for-ai-assistants-mcp)
-- [provider pages](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md#-provider-pages)
-- [the contract for player providers](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md#%EF%B8%8F-building-your-own-player-provider), with more in the [players controller README](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/players/README.md)
+- [The manifest](/providers/manifest/): every field of `manifest.json`.
+- [Setup flows](/providers/setup-flows/): login, pairing and options.
+- [Menu actions](/providers/menu-actions/), [tools for AI assistants](/providers/mcp-tools/) and [provider pages](/providers/pages/): what a provider can add to the app and to AI assistants.
+- The contract for player providers: [What a Provider Has to Do](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/players/README.md#what-a-provider-has-to-do) in the players README.
 
 [Providers](/architecture/providers/) and [Players](/architecture/players/) explain how they fit into the server.
 
