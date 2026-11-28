@@ -9,8 +9,9 @@ The `statistics/*` commands return listening statistics built from the play hist
 command needs the `library.read` scope and covers the plays of the authenticated user, unless you
 ask for [other users](#other-users).
 
-These commands require API schema version 100 or newer. Older servers may expose an earlier
-version of the statistics API with incomplete results.
+Schema version 99 does not guarantee that the statistics commands are available. Schema version
+100 does not guarantee all the result details described on this page. The commands and some
+result changes did not have a dedicated schema version bump.
 
 ## Commands
 
@@ -73,8 +74,8 @@ require API schema version 103 or newer.
 ## Result details
 
 - **Items** in `play_history` and `top_items` are `ItemMapping` references. Their `available`
-  flag reflects whether the item can still be played today, because the history outlives the
-  library.
+  flag reflects known library and provider availability, but does not guarantee that the item
+  can still be played. History can outlive the library.
 - **Albums and artists** count the plays of their tracks: `play_count` and `top_items` count the
   album's tracks for an album and the tracks an artist is credited on for an artist.
 - **`plays_over_time`** returns a complete series, oldest first. Every bucket from the start of the
