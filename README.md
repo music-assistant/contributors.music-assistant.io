@@ -1,6 +1,6 @@
 # Music Assistant contributors site
 
-The source of the contributors site of [Music Assistant](https://www.music-assistant.io): where anyone who wants to help the project starts, with or without code. It is built with [Astro Starlight](https://starlight.astro.build/) and published on GitHub Pages from the `main` branch.
+The source of the contributors site of [Music Assistant](https://www.music-assistant.io): where anyone who wants to help the project starts, with or without code. It is built with [Astro Starlight](https://starlight.astro.build/) and published on GitHub Pages from the `main` branch. The domain is set in the Pages settings of the repository.
 
 ## Run it locally
 

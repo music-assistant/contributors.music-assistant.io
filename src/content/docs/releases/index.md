@@ -12,7 +12,7 @@ This page tells you when a merged pull request reaches users, and what your pull
 
 | Channel | Built from | How often | Image tag |
 |---|---|---|---|
-| Nightly | `dev` | Every night, when at least two pull requests merged since the last one | `nightly` |
+| Nightly | `dev` | Every night, when at least two commits landed since the last one (a merged pull request is one commit) | `nightly` |
 | Beta | `dev` | Planned every Friday, sometimes more often | `beta` |
 | Stable | `stable` | A new minor version every three months, after a beta cycle | `stable`, `latest`, `X.Y`, `X` |
 | Development image | a branch, pull request or fork you choose | Rebuilt on each new nightly | `dev` |
