@@ -1,7 +1,13 @@
-# Statistics API
+---
+title: Statistics API
+description: What the statistics commands of the Music Assistant API return, how periods and time zones work, and the details of each result.
+sidebar:
+  order: 2
+---
 
 The `statistics/*` commands return listening statistics built from the play history. Every
-command needs the `library:read` scope and only covers the plays of the authenticated user.
+command needs the `library.read` scope and covers the plays of the authenticated user, unless you
+ask for [other users](#other-users).
 
 These commands require API schema version 100 or newer. Older servers may expose an earlier
 version of the statistics API with incomplete results.
@@ -54,7 +60,15 @@ how plays fall into hours, days and weeks. It defaults to `UTC`, so a client tha
 shows buckets that are shifted for most users. An unknown period or time zone fails with
 `InvalidDataError`.
 
-`limit` is capped at 500 for the ranking and distribution commands.
+`limit` is capped at 500 on `play_history`, `top_items`, `genre_distribution`,
+`decade_distribution` and `listening_time`. A `limit` below 1 fails with `InvalidDataError`.
+
+## Other users
+
+Every command except `statistics/play_history` takes `users`, a list of user ids or usernames, and
+`all_users`, to combine the plays of several users. Asking for someone else's plays needs the
+`users.impersonate` scope and fails with `InsufficientPermissions` without it. Both arguments
+require API schema version 103 or newer.
 
 ## Result details
 
