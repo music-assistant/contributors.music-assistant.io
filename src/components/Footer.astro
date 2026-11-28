@@ -1,0 +1,26 @@
+---
+import Default from "@astrojs/starlight/components/Footer.astro";
+---
+
+<Default {...Astro.props}><slot /></Default>
+<p class="ohf">
+  Music Assistant is a project of the
+  <a href="https://www.openhomefoundation.org/">Open Home Foundation</a>.
+</p>
+
+<style>
+  .ohf {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+    text-align: center;
+  }
+  .ohf a {
+    color: inherit;
+  }
+  .ohf a:hover {
+    color: var(--sl-color-white);
+  }
+</style>

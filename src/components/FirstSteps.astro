@@ -1,0 +1,59 @@
+---
+import { firstSteps } from "../data/areas";
+---
+
+<ol class="not-content steps">
+  {
+    firstSteps.map((step, index) => (
+      <li>
+        <span class="number" aria-hidden="true">
+          {index + 1}
+        </span>
+        <span class="title">{step.title}</span>
+        <span class="description">{step.description}</span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    background-color: var(--sl-color-gray-7, var(--sl-color-gray-6));
+    color: var(--sl-color-gray-2);
+  }
+  .number {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--sl-color-accent);
+    border-radius: 50%;
+    background-color: var(--sl-color-accent-low);
+    color: var(--sl-color-text-accent);
+    font-weight: 600;
+    font-size: var(--sl-text-sm);
+  }
+  .title {
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  .description {
+    font-size: var(--sl-text-sm);
+    line-height: 1.5;
+  }
+</style>
