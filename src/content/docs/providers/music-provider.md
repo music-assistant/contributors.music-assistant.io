@@ -1,0 +1,71 @@
+---
+title: Build a music provider
+description: Write a provider that adds a source of music, from its class and features to library sync and playback.
+sidebar:
+  order: 3
+---
+
+A music provider adds a source of music: a streaming service, a radio directory, a media server or your own files. This page covers what the server asks of its code.
+
+Start from [`_demo_music_provider`](https://github.com/music-assistant/server/tree/dev/music_assistant/providers/_demo_music_provider): it has every method, with a comment that says when the server calls it and what it returns. A provider that talks to an online service also follows the [rules for providers that stream](/providers/streaming-rules/).
+
+## The class
+
+Your provider subclasses [`MusicProvider`](https://github.com/music-assistant/server/blob/dev/music_assistant/models/music_provider.py). `__init__.py` has a module-level `setup()` that returns the instance:
+
+```python
+SUPPORTED_FEATURES = {
+    ProviderFeature.SEARCH,
+    ProviderFeature.LIBRARY_TRACKS,
+    ProviderFeature.ARTIST_ALBUMS,
+}
+
+
+async def setup(
+    mass: MusicAssistant, manifest: ProviderManifest, config: ProviderConfig
+) -> ProviderInstanceType:
+    """Initialize provider(instance) with given configuration."""
+    return MyMusicProvider(mass, manifest, config, SUPPORTED_FEATURES)
+```
+
+- `setup()` creates the instance and passes it the features. Preflight checks are allowed; it must return the instance.
+- `handle_async_init()` runs after the config is loaded: connect and sign in there. Raise `LoginFailed` for wrong credentials, so the user sees it and the server does not retry.
+- `get_config_entries()` returns the options. A login or other one-time input comes from a setup flow: see [Setup flows](/providers/setup-flows/).
+- `unload(is_removed)` closes connections and stops tasks.
+
+## Features
+
+The set of `ProviderFeature` values you pass to the constructor says what your provider can do. The server only calls a method when its feature is in the set: `search()` for `SEARCH`, `get_library_tracks()` and `get_track()` for `LIBRARY_TRACKS`, `get_artist_albums()` for `ARTIST_ALBUMS`. The demo provider names the feature at every method. Do not override the `supported_features` property.
+
+`provides` in the [manifest](/providers/manifest/) lists the media types a user looks for your provider under, whatever its config, such as `["podcast", "audiobook"]` for an audiobook server or `["radio"]` for a radio directory. The Marketplace filters on it before the provider is loaded; what the provider does at runtime always comes from its code. A test fails when a built-in provider lists a media type it has no method for.
+
+## Library sync
+
+The server syncs the user's library with each provider on a schedule, which the provider can set in `get_default_library_sync_schedule`. See [Library, sync and metadata](/architecture/library/) for what happens to the items.
+
+- `sync_library(media_type)` iterates the generator of that type: `get_library_artists()`, `get_library_albums()`, `get_library_tracks()`, `get_library_playlists()`, `get_library_radios()`, `get_library_audiobooks()` or `get_library_podcasts()`.
+- Yield every item in the user's library on every run. The server works out what was added and what was removed.
+- When a generator skips an item because of an error, call `report_skipped_sync_item()`, so the item is not taken for removed.
+- Podcasts are synced, their episodes are not: the server asks `get_podcast_episodes()` when it needs them.
+- Override `sync_library()` only when you need control over the sync itself.
+
+## Playback
+
+Playback has two steps:
+
+1. `get_stream_details(item_id, media_type)` returns `StreamDetails`: the `stream_type`, the `audio_format` as far as you know it, and for most types the `path` (a URL or a local file). The server also calls it to load the next item ahead of time, so it has no side effects: report playback to the service in `on_stream_started()` and `on_streamed()`.
+2. Only for `StreamType.CUSTOM`, the server calls `get_audio_stream(streamdetails, seek_position)`, an async generator that yields the audio bytes. For every other type the server opens `path` itself.
+
+Three providers to learn from:
+
+- [Spotify](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/spotify/README.md): a custom stream, read from an external program (librespot, or Spotify's own soloist client).
+- [YouTube Music](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/ytmusic/__init__.py): an HTTP URL that expires. It sets `expiration` from the URL, so the server asks for fresh details before the URL lapses.
+- [Qobuz](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/qobuz/__init__.py): an HTTP URL with the exact format from the service, and playback reported back in `on_stream_started()`.
+
+## Podcast episodes
+
+Set the `position` of each episode so that the oldest has the lowest number and the newest the highest. The episode list is sorted on it, and "play from here" queues the selected episode and everything newer. Rank on the publication date with `rank_episodes_by_date()` in [`podcast_parsers.py`](https://github.com/music-assistant/server/blob/dev/music_assistant/helpers/podcast_parsers.py), not on the order your API returns them, and leave `position` at 0 where it is unknown.
+
+## Stored image paths
+
+An image path that is not a URL, such as a cover id that your `resolve_image()` fetches from the service, is dropped when it is read back from a playlist file, because a stored path could point at a local file. When your `resolve_image()` only looks such a path up in your own service, override `accepts_stored_image_path()` to accept the paths your service uses; `resolve_image()` must then return image data or a remote URL for them. [Plex](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/plex/__init__.py) is an example.

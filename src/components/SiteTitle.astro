@@ -1,0 +1,55 @@
+---
+import { logos } from "virtual:starlight/user-images";
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="site-title sl-flex">
+  <img
+    class="light:sl-hidden print:hidden"
+    alt=""
+    src={logos.dark?.src}
+    width={logos.dark?.width}
+    height={logos.dark?.height}
+  />
+  <img
+    class="dark:sl-hidden print:block"
+    alt=""
+    src={logos.light?.src}
+    width={logos.light?.width}
+    height={logos.light?.height}
+  />
+  <span class="sr-only" translate="no">{siteTitle}</span>
+  <!-- The logo already holds the words "Music Assistant". -->
+  <span class="word" aria-hidden="true">Contributors</span>
+</a>
+
+<style>
+  .site-title {
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  img {
+    height: 1.5rem;
+    width: auto;
+    min-width: 0;
+    object-fit: contain;
+    object-position: 0 50%;
+  }
+  .word {
+    font-size: var(--sl-text-lg);
+    font-weight: 500;
+    color: var(--sl-color-gray-2);
+    line-height: 1;
+  }
+  @media (min-width: 50rem) {
+    img {
+      height: 1.75rem;
+    }
+    .word {
+      font-size: var(--sl-text-xl);
+    }
+  }
+</style>
