@@ -6,7 +6,7 @@ sidebar:
   order: 0
 ---
 
-The server is the Python core of Music Assistant, in [music-assistant/server](https://github.com/music-assistant/server). This page gets it running on your machine and points you to the part you want to change.
+The server is the Python core of Music Assistant, in [music-assistant/server](https://github.com/music-assistant/server). This section gets it running on your machine and points you to the part you want to change.
 
 ## What you can work on
 
@@ -18,14 +18,13 @@ The server is the Python core of Music Assistant, in [music-assistant/server](ht
 
 ## Start here
 
-**You need:** macOS or Linux (on Windows, use WSL2), Python 3.14 or newer, ffmpeg 8.0 or newer on your path, and [uv](https://docs.astral.sh/uv/getting-started/installation/). The exact Python version the project uses is in `.python-version` at the root of the repository.
+**You need:** macOS or Linux (on Windows, use WSL2), Python 3.14 or newer, ffmpeg 8.0 or newer, and uv.
 
-1. Fork the repository and clone your fork.
-2. From the root of the repository, run `scripts/setup.sh`. It creates `.venv`, installs the dependencies and the pre-commit hooks. Run it again after each pull.
-3. Activate the environment with `source .venv/bin/activate`, or select `.venv` as the Python interpreter in VS Code.
-4. Start the server with `python -m music_assistant --log-level debug`, or press F5 in VS Code. Open `http://localhost:8095` for the web interface. The server keeps its data, log and database in `~/.musicassistant/`.
-5. Run the tests with `pytest` (add `-n auto --dist loadfile` to run them in parallel) and the checks with `pre-commit run --all-files`.
-6. Open a pull request against the `dev` branch and fill in the template. Tick one type of change: it sets the label the release notes use. If you used AI tools, the [AI policy](https://github.com/music-assistant/.github/blob/main/AI_POLICY.md) applies.
+1. [Set up your environment](/server/set-up/): fork, clone and run `scripts/setup.sh`.
+2. [Run and debug](/server/run-and-debug/): start the server with a data folder of its own and open `http://localhost:8095`.
+3. [Test your change](/server/test/): run `pytest` and `pre-commit run --all-files`, and test on a real device where your change talks to one.
+4. Read [Code conventions](/server/conventions/) before you ask for a review.
+5. Open a pull request against the `dev` branch and fill in the template. Tick one type of change: it sets the label the release notes use. If you used AI tools, the [AI policy](https://github.com/music-assistant/.github/blob/main/AI_POLICY.md) applies.
 
 A good first change is small and stays in one place: a fix in a provider you use, with a test under `tests/` that shows it works. [Your first contribution](/start/first-contribution/) walks you through the steps.
 
@@ -33,11 +32,8 @@ Bot-MArley, the review bot of the maintainers, reviews a ready pull request with
 
 ## Where the details live
 
-- [DEVELOPMENT.md](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md): the prerequisites and setup, [the development image](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md#trying-a-branch-or-your-own-provider-in-docker) that runs a branch or a pull request in Docker, and [running a provider from another folder](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md#running-a-provider-from-a-folder-outside-the-server).
-- [AGENTS.md](https://github.com/music-assistant/server/blob/dev/AGENTS.md): the code style, the docstring format and the rules for stored data and branches. It is written for AI assistants and holds for people too.
-- The `README.md` next to the code of a controller, in the [controllers folder](https://github.com/music-assistant/server/tree/dev/music_assistant/controllers).
-- [tests/scenarios/README.md](https://github.com/music-assistant/server/blob/dev/tests/scenarios/README.md): the player scenario tests.
-- [scripts/perf/README.md](https://github.com/music-assistant/server/blob/dev/scripts/perf/README.md): the performance benchmark.
+- [AGENTS.md](https://github.com/music-assistant/server/blob/dev/AGENTS.md): the rule book for code style, stored data and branches. It is written for AI assistants and holds for people too.
+- The `README.md` next to the code of a controller, in the [controllers folder](https://github.com/music-assistant/server/tree/dev/music_assistant/controllers), and of some providers.
 - [Architecture](/architecture/) and [Inside the server](/architecture/server/): how the parts fit together.
 
 ## Who to talk to
