@@ -93,5 +93,5 @@ require API schema version 103 or newer.
   (`0` is Monday) that has plays. Missing cells mean no plays.
 - **`listening_time`** sums the durations of completed plays of library tracks, in minutes. With
   `group_by="artist"` each result carries the artist in `item`, so two artists with the same name
-  stay separate. With `group_by="genre"`, `item` is empty.
+  stay separate. With `group_by="genre"`, `item` is `null`.
 - **Genre and decade** results only count library tracks with a known genre or album year.
