@@ -20,7 +20,7 @@ Each type has a base class in [`music_assistant/models/`](https://github.com/mus
 | `plugin` | `PluginProvider` | A feature that works with the core, such as scrobbling, the AirPlay Receiver, AI and speech engines, or the Home Assistant connection. |
 | `audio_analysis` | `AudioAnalysisProvider` | Analysis of the audio of a track, such as beats, key or loudness. |
 
-You can also improve an existing provider: its `manifest.json` lists its maintainers in `codeowners`.
+You can also improve an existing provider: its `manifest.json` lists its maintainers in `codeowners`, where `@music-assistant` stands for the core maintainers.
 
 ## Where a provider lives
 
