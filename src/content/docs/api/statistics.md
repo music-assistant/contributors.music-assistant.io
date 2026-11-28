@@ -11,7 +11,8 @@ ask for [other users](#other-users).
 
 Schema version 99 does not guarantee that the statistics commands are available. Schema version
 100 does not guarantee all the result details described on this page. The commands and some
-result changes did not have a dedicated schema version bump.
+result changes did not have a dedicated schema version bump. A server with schema version 101 or
+newer has all of it.
 
 ## Commands
 
