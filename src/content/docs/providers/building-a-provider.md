@@ -17,7 +17,7 @@ every change to the server. Because the project supports it for years, a new bui
 asks for:
 
 - demand you can show: users who want it, beyond yourself;
-- a pull request on the user documentation that describes it;
+- a pull request on the [user documentation](/without-code/write-docs/) that describes it;
 - code that follows the code standards of the server and the usage policy, with tests;
 - a named maintainer (you) who follows up on issues and on changes to the service, the device or
   the server.
@@ -216,7 +216,7 @@ settings. While the server still ships the domain, the test fixture and a server
 not load your copy: the server already has a provider by that name.
 
 **Providers without a maintainer.** A built-in provider whose maintainer no longer follows up is
-parked in a repository of the Music Assistant organisation and keeps being released through the
+parked in a repository of the Music Assistant organization and keeps being released through the
 community catalog. To take it over, say so on its issue "looking for a maintainer"; you then
 release it from your own repository under the same domain.
 

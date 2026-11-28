@@ -29,13 +29,14 @@ Not sure which fits you? [Your first contribution](/start/first-contribution/) h
 
 - [Pull requests and reviews](/start/pull-requests/): the branch, the description, the checks and the reviews, up to the release.
 - [Contribute with AI tools](/start/ai-tools/): what the AI policy asks of you, and what the project gives your assistant to work with.
+- [How the project is organized](/start/how-the-project-is-organized/): who is behind it, the roles you can grow into, and how the project decides what gets built.
 
 ## Where the people are
 
 - **[Discord](https://discord.gg/kaVm8hGpne)**: users and the team, every day. Under **Channels & Roles** (top left) you can give yourself two roles: **beta-testers** to hear about new betas, and **feedback-squad** to be asked for your opinion on features and designs.
 - **[GitHub Discussions](https://github.com/orgs/music-assistant/discussions)**: questions and answers, feature requests, and Show and tell.
 - **[Issue tracker](https://github.com/music-assistant/support/issues/new/choose)**: bug reports for the server and the web interface.
-- **[Project board](https://github.com/orgs/music-assistant/projects/2)**: what is being worked on.
+- **[Project board](https://github.com/orgs/music-assistant/projects/2)**: what the team plans and works on.
 
 ## Rules for everyone
 
