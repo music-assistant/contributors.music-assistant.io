@@ -74,7 +74,7 @@ async def get_artist_albums(self, prov_artist_id: str) -> list[Album]:
 ### When an entry goes
 
 - It expires after `expiration`. A daily task removes expired entries; with `allow_expired_cache` they stay up to 90 days past expiry as fallback.
-- A forced refresh (`force_refresh`) runs inside `mass.cache.handle_refresh(True)`: the call skips the entry, fetches, and stores the new result.
+- A forced refresh (`force_refresh`) runs inside `mass.cache.handle_refresh(True)`: the call skips the entry, fetches, and stores the new result. An entry with `allow_bypass=False`, the default for a persistent one, is not skipped.
 - When your provider changes something in the service, such as the tracks of a playlist, drop the entries yourself with `forget_cached`. It drops every call that starts with the arguments you give, so pass them by position:
 
 ```python
@@ -110,7 +110,7 @@ Every request to the service goes through one of them. There is no switch to ski
 | `retry_attempts` | `5` | Attempts in total, the first one included. |
 | `initial_backoff` | `5` | Seconds of the first wait without a hint from the service. It doubles per retry, up to 120. |
 | `low_priority_retry_attempts` | `retry_attempts` | Attempts for background work. Use `1` when the job tries again on its next run anyway. |
-| `foreground_waits_out_cooldown` | `True` | Set `False` when another route can serve a user action meanwhile: it then fails at once instead of waiting. |
+| `foreground_waits_out_cooldown` | `True` | Set `False` when another route can serve the call meanwhile: user actions and playback then fail at once on any cooldown. |
 
 Set `rate_limit` and `period` to what the service documents. Without a documented limit, the keyless metadata providers use one request per second. Create the throttler per instance, or as a class attribute to share one limit between all accounts, as Qobuz does.
 
@@ -133,7 +133,7 @@ A metadata provider overrides its `rate_limited` property with `return self.thro
 
 ### Priorities
 
-The throttler serves the highest priority first. Background work gets at most half of the rate limit, spread evenly over the period, so user actions and playback always find room.
+The throttler serves the highest priority first. Background work gets at most half of the rate limit, spread evenly over the period, which leaves room for user actions and playback. With a limit of one request per period, they can still wait behind one background call.
 
 | `RequestPriority` | Set by the server for |
 |---|---|
@@ -166,7 +166,7 @@ async def _get_data(self, /, **params: Any) -> dict[str, Any] | None:
                 )
             response.raise_for_status()
             return await response.json()
-    except (ClientError, TimeoutError) as err:
+    except (ClientError, TimeoutError, JSONDecodeError) as err:
         raise ResourceTemporarilyUnavailable("LRCLIB request failed") from err
 ```
 
