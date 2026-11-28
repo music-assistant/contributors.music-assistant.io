@@ -40,7 +40,13 @@ Start from [`_demo_plugin_provider`](https://github.com/music-assistant/server/t
 
 ## Audio analysis providers
 
-An audio analysis provider reads the raw PCM of a track while it plays, or during a background scan, and produces results such as beats, key or loudness. Subclass [`AudioAnalysisProvider`](https://github.com/music-assistant/server/blob/dev/music_assistant/models/audio_analysis_provider.py) and implement:
+An audio analysis provider listens to the audio itself. It reads the raw PCM of a track while it plays, or during a background scan, and derives data from it: loudness, tempo, beats and downbeats, key, energy or a fingerprint. It gets a copy of the decoded audio and never changes what is played.
+
+The server keeps the results per item and per analysis provider in `audio_analysis.db` (see [Where data lives](/architecture/data/)). Other parts use them for volume normalization, smart crossfades, similar tracks and matching metadata.
+
+The server has four of them, each with a page in the user documentation: [Loudness Analysis](https://www.music-assistant.io/audio-analysis/loudness-analysis/), [Smart Fades](https://www.music-assistant.io/audio-analysis/smart-fades/), [Sonic Analysis](https://www.music-assistant.io/audio-analysis/sonic-analysis/) and [AcoustID Lookup](https://www.music-assistant.io/audio-analysis/acoustid/).
+
+Subclass [`AudioAnalysisProvider`](https://github.com/music-assistant/server/blob/dev/music_assistant/models/audio_analysis_provider.py) and implement:
 
 - `_start_analysis()`: set up a session; return `False` to refuse it.
 - `process_pcm_chunk()`: handle one chunk. Await all its work, as that holds the audio source back, and keep little in memory.
