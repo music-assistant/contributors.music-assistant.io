@@ -22,9 +22,10 @@ The server is the Python core of Music Assistant, in [music-assistant/server](ht
 
 1. Fork the repository and clone your fork.
 2. From the root of the repository, run `scripts/setup.sh`. It creates `.venv`, installs the dependencies and the pre-commit hooks. Run it again after each pull.
-3. Start the server with `python -m music_assistant --log-level debug`, or press F5 in VS Code. Open `http://localhost:8095` for the web interface. The server keeps its data, log and database in `~/.musicassistant/`.
-4. Run the tests with `pytest` (add `-n auto --dist loadfile` to run them in parallel) and the checks with `pre-commit run --all-files`.
-5. Open a pull request against the `dev` branch and fill in the template. Tick one type of change: it sets the label the release notes use. If you used AI tools, the [AI policy](https://github.com/music-assistant/.github/blob/main/AI_POLICY.md) applies.
+3. Activate the environment with `source .venv/bin/activate`, or select `.venv` as the Python interpreter in VS Code.
+4. Start the server with `python -m music_assistant --log-level debug`, or press F5 in VS Code. Open `http://localhost:8095` for the web interface. The server keeps its data, log and database in `~/.musicassistant/`.
+5. Run the tests with `pytest` (add `-n auto --dist loadfile` to run them in parallel) and the checks with `pre-commit run --all-files`.
+6. Open a pull request against the `dev` branch and fill in the template. Tick one type of change: it sets the label the release notes use. If you used AI tools, the [AI policy](https://github.com/music-assistant/.github/blob/main/AI_POLICY.md) applies.
 
 A good first change is small and stays in one place: a fix in a provider you use, with a test under `tests/` that shows it works. [Your first contribution](/start/first-contribution/) walks you through the steps.
 

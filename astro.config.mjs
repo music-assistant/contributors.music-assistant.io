@@ -6,9 +6,7 @@ import { remarkAlert } from "remark-github-blockquote-alert";
 import starlightLinksValidator from "starlight-links-validator";
 import starlightLlmsTxt from "starlight-llms-txt";
 
-const repository =
-  process.env.GITHUB_REPOSITORY ??
-  "music-assistant/contributors.music-assistant.io";
+const repository = process.env.GITHUB_REPOSITORY;
 
 const sections = [
   ["Get started", "start"],
@@ -58,9 +56,9 @@ export default defineConfig({
           href: "https://discord.gg/kaVm8hGpne",
         },
       ],
-      editLink: {
-        baseUrl: `https://github.com/${repository}/edit/main/`,
-      },
+      editLink: repository
+        ? { baseUrl: `https://github.com/${repository}/edit/main/` }
+        : {},
       lastUpdated: true,
       customCss: ["./src/styles/custom.css"],
       components: {

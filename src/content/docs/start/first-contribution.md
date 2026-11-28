@@ -45,7 +45,7 @@ Translate the web interface, the server, the mobile app or the desktop app, in y
 
 Fix or add a page in the user documentation, or improve this site.
 
-**You need:** a GitHub account. Nothing to install: every pull request gets a preview of the site with your change in it.
+**You need:** a GitHub account. Nothing to install: a pull request on the user documentation gets a preview of the site with your change in it.
 
 **Start here:** [Write documentation](/without-code/write-docs/)
 
