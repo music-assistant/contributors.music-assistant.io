@@ -95,7 +95,7 @@ Three tools in [`helpers/throttle_retry.py`](https://github.com/music-assistant/
 
 | Use | When |
 |---|---|
-| `ThrottlerManager` on `self.throttler`, with `@throttle_with_retries` on the method that sends one request | The usual choice: pacing, retries, and a cooldown for every caller after a rate limit. The class needs `throttler` and `logger`. |
+| `ThrottlerManager` on `self.throttler`, with `@throttle_with_retries` on the method that sends one request | The usual choice: pacing, retries, and a cooldown after a rate limit. The decorator reads `self.throttler` and `self.logger` of your provider. |
 | `async with self.throttler.acquire():` on a `ThrottlerManager` | You handle retries yourself. Call `set_cooldown(seconds)` when the service limits you. |
 | `Throttler`, with `async with throttler:` | Pacing and priority only, no retries and no cooldown. |
 

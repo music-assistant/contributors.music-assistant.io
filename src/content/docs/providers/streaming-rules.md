@@ -14,7 +14,7 @@ Music Assistant plays music to the user's own speakers; it is not a way to downl
 
 ## Be a careful client of the API
 
-- **Throttle.** Every request goes through a throttler set to what the service tolerates, and a 429 makes it wait as long as the service asks: see [the throttler](/providers/caching-and-throttling/#the-throttler).
+- **Throttle.** Every request goes through a throttler set to what the service tolerates, and you report a 429 to it with the wait the service asks for: see [the throttler](/providers/caching-and-throttling/#the-throttler).
 - **Priority.** Leave the priority to the server, which sets it where a request starts; set it only for background work your provider starts itself: see [priorities](/providers/caching-and-throttling/#priorities).
 - **Cache.** Answer a lookup that repeats from the cache instead of asking the service again: see [the cache](/providers/caching-and-throttling/#the-cache).
 - **No catalogue walks.** One user action or background job never sends a request per album, track or page of an artist's discography or of a service listing. Never build what the service has no endpoint for that way: without an artist tracks endpoint, do not declare `ProviderFeature.ARTIST_TRACKS` (artist top tracks, `ARTIST_TOPTRACKS`, is a feature of its own). Paging through the user's own library, through the throttler, is fine.
