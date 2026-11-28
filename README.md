@@ -4,7 +4,7 @@ The source of the contributors site of [Music Assistant](https://www.music-assis
 
 ## Run it locally
 
-You need Node.js 22 or newer and [pnpm](https://pnpm.io/).
+You need Node.js 22.12 or newer and [pnpm](https://pnpm.io/).
 
 ```sh
 pnpm install
