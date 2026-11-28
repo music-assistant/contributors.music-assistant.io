@@ -70,7 +70,7 @@ Both bots mark each finding `[CRITICAL]` (must fix), `[PROBLEM]` (should fix) or
 
 `dev` uses a merge queue. A pull request that is approved, has green checks and no open threads can go into the queue, which runs `lint` and `test` again on the latest `dev` and squashes it into one commit.
 
-A maintainer adds it to the queue. As a codeowner of a provider, you can do it yourself for a pull request that only changes that provider's folders (`music_assistant/providers/<domain>/` and `tests/providers/<domain>/`), whoever opened it: comment `@Bot-MArley merge` on a line of its own. After a new push, ask again. [DEVELOPMENT.md](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md#-contributing-a-provider) has the details.
+For a pull request that only changes the folders of one provider (`music_assistant/providers/<domain>/` and `tests/providers/<domain>/`), a codeowner of that provider comments `@Bot-MArley merge` on a line of its own, whoever opened it. The bot adds the pull request to the queue once its current commit is approved and the checks are green. After a new push, ask again. A maintainer adds every other pull request to the queue. [DEVELOPMENT.md](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md#-contributing-a-provider) has the details.
 
 ## After the merge
 
