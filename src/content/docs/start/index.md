@@ -25,6 +25,11 @@ With code, you can work on the [server](/server/), add a [provider](/providers/)
 
 Not sure which fits you? [Your first contribution](/start/first-contribution/) helps you pick.
 
+## How the project works
+
+- [Pull requests and reviews](/start/pull-requests/): the branch, the description, the checks and the reviews, up to the release.
+- [Contribute with AI tools](/start/ai-tools/): what the AI policy asks of you, and what the project gives your assistant to work with.
+
 ## Where the people are
 
 - **[Discord](https://discord.gg/kaVm8hGpne)**: users and the team, every day. Under **Channels & Roles** (top left) you can give yourself two roles: **beta-testers** to hear about new betas, and **feedback-squad** to be asked for your opinion on features and designs.
