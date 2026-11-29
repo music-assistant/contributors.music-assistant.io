@@ -9,7 +9,7 @@ The rule book of the server is [AGENTS.md](https://github.com/music-assistant/se
 
 ## Code
 
-- **Async only.** The server is one event loop, so a blocking call stalls everything. Use an async library, or `asyncio.to_thread` for blocking work. The `check_blocking_io` hook catches known blocking calls.
+- **Async only.** The server is one event loop, so a blocking call stalls everything. Use an async library, or `asyncio.to_thread` for blocking work. The `check_blocking_io` hook catches known blocking calls. New to asyncio? Start with the [asyncio documentation](https://docs.python.org/3/library/asyncio.html).
 - **Names that explain.** A function, variable or class name says what it does or holds, so a reader does not have to guess.
 - **Private methods at the bottom.** Public methods come first, private ones last; the `check_method_order` hook checks it within a class.
 - **Reuse the helpers.** Look in [`music_assistant/helpers/`](https://github.com/music-assistant/server/tree/dev/music_assistant/helpers) before you write a utility. For the current time, use `utc()` or `now()` from `helpers/datetime.py`, never `datetime.now()`.

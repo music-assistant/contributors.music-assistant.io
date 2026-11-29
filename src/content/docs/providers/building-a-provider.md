@@ -22,16 +22,17 @@ asks for:
 - a named maintainer (you) who follows up on issues and on changes to the service, the device or
   the server.
 
+The base classes of the providers change several times a month. The team updates every built-in
+provider in the pull request that makes such a change; when a change still breaks yours, you fix
+it.
+
 You work in a fork of the server, and a maintainer reviews the new provider against the
 [usage policy](https://github.com/music-assistant/.github/blob/main/USAGE_POLICY.md). After that,
 you merge most changes to your own provider yourself through the review bot. A built-in provider
 whose maintainer no longer follows up may be moved to the community catalog; that is announced
 first, so someone can take it over. The
-[contributing guide](https://github.com/music-assistant/.github/blob/main/CONTRIBUTING.md) and the
-[developer guide of the server](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md)
-have the details, and its
-[development setup](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md#-setting-up-your-development-environment)
-sets up a development environment for the server.
+[contributing guide](https://github.com/music-assistant/.github/blob/main/CONTRIBUTING.md) has the
+details, and [Set up your environment](/server/set-up/) gets the server running.
 
 ### In your own repository: a community provider
 
@@ -121,9 +122,9 @@ in `tests/conftest.py` gives a fixture `mass`, a started server in dev mode with
 as its local provider folder. That server announces nothing on the network and listens only on
 the local machine; what your provider asks of its service still goes out, so replace that in a
 test where you need to. The fixture needs pytest-asyncio with `asyncio_mode = "auto"`, and next
-to the server the requirements of its Sendspin provider (`aiosendspin[server]` and `av`, at the
-versions in the server's `music_assistant/providers/sendspin/manifest.json`), which the server
-starts at every boot. The template has all of this in place.
+to the server the requirements of its Sendspin provider (those in the server's
+`music_assistant/providers/sendspin/manifest.json`), which the server starts at every boot. The
+template has all of this in place.
 
 `scripts/run.sh`, or the **Run Music Assistant** task in VS Code, starts a server in dev mode that
 loads your provider, so you can try it in the app. Outside the container, on macOS or Linux with
@@ -210,15 +211,19 @@ the provider. The
 
 **Moving a provider from the server.** A code owner of a provider that ships with the server can
 move it to their own repository under the same domain: submit it with the box **Moving from the
-server** ticked. Once it is admitted, the team removes it from the server in the release whose
-community catalog offers it, and servers that use it then install your version and keep their
-settings. While the server still ships the domain, the test fixture and a server in dev mode do
-not load your copy: the server already has a provider by that name.
+server** ticked. The team can also ask the maintainers of a niche provider that takes more
+support than it is worth to move it. Once it is admitted, the team removes it from the server in
+the release whose community catalog offers it, and servers that use it then install your version
+and keep their settings. While the server still ships the domain, the test fixture and a server in
+dev mode do not load your copy: the server already has a provider by that name.
+[Moved Providers](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/community_catalog/README.md#moved-providers)
+in the community catalog README explains the move and the check that guards it.
 
-**Providers without a maintainer.** A built-in provider whose maintainer no longer follows up is
-parked in a repository of the Music Assistant organization and keeps being released through the
-community catalog. To take it over, say so on its issue "looking for a maintainer"; you then
-release it from your own repository under the same domain.
+**Providers without a maintainer.** A built-in provider whose maintainer no longer follows up, and
+that nobody else takes over, is parked in
+[unmaintained-providers](https://github.com/music-assistant/unmaintained-providers) and keeps being
+released through the community catalog. To take it over, say so on its issue "looking for a
+maintainer"; you then release it from your own repository under the same domain.
 
 ## What the nightly test reports
 

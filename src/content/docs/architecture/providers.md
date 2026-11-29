@@ -76,7 +76,7 @@ One provider domain can run as several instances when its manifest sets `multi_i
 ## Read deeper
 
 - [models/provider.py](https://github.com/music-assistant/server/blob/dev/music_assistant/models/provider.py): the `Provider` base class.
-- [DEVELOPMENT.md](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md): building a music, player, metadata or plugin provider, and the manifest fields.
+- [Build a provider](/providers/) and [The manifest](/providers/manifest/): building a music, player, metadata or plugin provider, and the manifest fields.
 - [community_catalog README](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/community_catalog/README.md): how community providers are installed, gated and updated.
 - [discovery README](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/discovery/README.md): how a provider hears about devices.
 - [Building a provider](/providers/building-a-provider/) and [Setup flows](/providers/setup-flows/)

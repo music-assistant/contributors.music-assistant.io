@@ -69,7 +69,7 @@ The tests fake every speaker. A change to a player provider, or to other code th
 
 The development image `ghcr.io/music-assistant/server:dev` is the nightly server plus the tools to run other code. Three environment variables say what to run; an empty one is not used:
 
-- `SERVER_REPO`: a branch (`dev`), a pull request (`pr-123`), a full commit hash, or a fork as `owner/repo@ref`;
+- `SERVER_REPO`: a branch (`dev`), a pull request (`pr-123`), a full commit hash, or a fork as `owner/repo` (its default branch) or `owner/repo@ref`. A name with a slash is a branch when the server repository has one by that name, else a fork;
 - `FRONTEND_REPO`: the web interface to build, in the same forms;
 - `PROVIDER_REPO`: a repository with providers, as `owner/repo`, `owner/repo@ref` or `owner/repo@pr-12`.
 
@@ -79,7 +79,23 @@ docker run --rm --network host -v ma-dev-data:/data \
   ghcr.io/music-assistant/server:dev
 ```
 
-A restart fetches the named code again. In Home Assistant, the **Music Assistant DEV SERVER** app runs the same image, with the options `server_repo`, `frontend_repo` and `provider_repo`. It appears in the app store when Advanced mode is on in your user profile; see [its README](https://github.com/music-assistant/home-assistant-addon/blob/main/music_assistant_dev/README.md). Both run whatever code you name, so use them to test, not as your daily server.
+With Docker Compose:
+
+```yaml
+services:
+  music-assistant-dev:
+    image: ghcr.io/music-assistant/server:dev
+    network_mode: host
+    volumes:
+      - ma-dev-data:/data
+    environment:
+      SERVER_REPO: pr-123
+
+volumes:
+  ma-dev-data:
+```
+
+Arguments after the image name go to the server, such as `--log-level debug`. A restart fetches and installs the named code again; pull the image again for a newer nightly. In Home Assistant, the **Music Assistant DEV SERVER** app runs the same image, with the options `server_repo`, `frontend_repo` and `provider_repo`. It appears in the app store when Advanced mode is on in your user profile; see [its README](https://github.com/music-assistant/home-assistant-addon/blob/main/music_assistant_dev/README.md). Both run whatever code you name, so use them to test, not as your daily server.
 
 ## Run a provider from another folder
 

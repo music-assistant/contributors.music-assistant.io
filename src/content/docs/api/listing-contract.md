@@ -85,8 +85,11 @@ second_page = await client.music.get_library_tracks(
 )
 ```
 
-See the server's [random listing notes](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md#listing-random-order)
-for details.
+- Seed `0` is a seed like any other. Without a seed, every request draws a new order.
+- Library listings also take the seed for `SortField.RANDOM_PLAY_COUNT`, which sorts on play count
+  first and shuffles the items with the same count.
+- The seed does nothing for other sort fields.
+- Provider methods take no seed: the server searches, sorts and pages their listings itself.
 
 ## Playback sorting
 
