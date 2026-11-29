@@ -25,7 +25,7 @@ Every Music Assistant server offers the same API that its own frontend, the apps
 4. **Check the schema version.** `GET /info` (no token needed), and the first message on a WebSocket connection, give `schema_version` and `min_supported_schema_version`. Gate a feature of your client on the `schema_version` that introduced it.
 5. **Use the Python client** if you write Python: `pip install music-assistant-client`. The Home Assistant integration uses it too. Its models come from `music-assistant-models`, which the server shares.
 
-For listings (sorting, filtering, paging and random order), follow the [listing contract](/api/listing-contract/).
+For listings (sorting, filtering, paging and random order), follow the [listing contract](/api/listing-contract/). For listening statistics, see the [statistics API](/api/statistics/).
 
 ### If you build a player
 
