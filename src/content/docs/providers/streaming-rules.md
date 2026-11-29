@@ -2,7 +2,7 @@
 title: Rules for providers that stream
 description: What the code of a provider that talks to a music service must do, with the names to look for in the code.
 sidebar:
-  order: 10
+  order: 11
 ---
 
 Music Assistant plays music to the user's own speakers; it is not a way to download or keep copies of it. A provider that talks to a music service follows these rules in its code. The [usage policy](https://github.com/music-assistant/.github/blob/main/USAGE_POLICY.md) gives the reasons, and a change that weakens one of them is not accepted.
@@ -14,9 +14,9 @@ Music Assistant plays music to the user's own speakers; it is not a way to downl
 
 ## Be a careful client of the API
 
-- **Throttle.** Put a `ThrottlerManager` with `@throttle_with_retries`, or a `Throttler`, in front of the API ([`helpers/throttle_retry.py`](https://github.com/music-assistant/server/blob/dev/music_assistant/helpers/throttle_retry.py)), set to what the service tolerates. On a 429, raise `RateLimited` with the `Retry-After` of the service as `backoff_time` (`parse_retry_after()` reads it): the throttler then holds back every request of the provider instead of retrying into the limit.
-- **Priority.** The throttler serves playback first, user actions second and background work last, and background work uses at most half of the rate limit (`LOW_PRIORITY_SHARE`). The server sets the priority where a request starts, so you normally leave it alone.
-- **Cache.** Put `@use_cache` ([`controllers/cache/helpers.py`](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/cache/helpers.py)) on lookups that repeat, instead of asking the service again.
+- **Throttle.** Every request goes through a throttler set to what the service tolerates, and you report a 429 to it with the wait the service asks for: see [the throttler](/providers/caching-and-throttling/#the-throttler).
+- **Priority.** Leave the priority to the server, which sets it where a request starts; set it only for background work your provider starts itself: see [priorities](/providers/caching-and-throttling/#priorities).
+- **Cache.** Answer a lookup that repeats from the cache instead of asking the service again: see [the cache](/providers/caching-and-throttling/#the-cache).
 - **No catalogue walks.** One user action or background job never sends a request per album, track or page of an artist's discography or of a service listing. Never build what the service has no endpoint for that way: without an artist tracks endpoint, do not declare `ProviderFeature.ARTIST_TRACKS` (artist top tracks, `ARTIST_TOPTRACKS`, is a feature of its own). Paging through the user's own library, through the throttler, is fine.
 - **Cap artist albums.** A listing of an artist's albums stops at `ARTIST_ALBUMS_LIMIT` releases (100, in [`models/music_provider.py`](https://github.com/music-assistant/server/blob/dev/music_assistant/models/music_provider.py)).
 
