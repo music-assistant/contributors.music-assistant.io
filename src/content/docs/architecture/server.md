@@ -80,8 +80,8 @@ Each line gives the name to search for in the code.
 - **Background work.** `mass.create_task` for a task the server tracks and cancels on stop, `mass.call_later` for delayed or debounced work (both take a `task_id`).
 - **Work the user sees.** Library syncs and other long jobs go through `mass.tasks` (`register_scheduled_task`, `run_background_task`), which shows them in the app with progress.
 - **Events, not polling.** `mass.signal_event` and `mass.subscribe` with an `EventType`.
-- **Caching.** The `use_cache` decorator in `controllers/cache/helpers.py` caches the result of a provider or controller method.
-- **Throttling.** `Throttler`, `ThrottlerManager` and `throttle_with_retries` in `helpers/throttle_retry.py` keep requests to a service within its limits.
+- **Caching.** The `use_cache` decorator in `controllers/cache/helpers.py` caches the result of a provider or controller method. See [Cache and throttle your requests](/providers/caching-and-throttling/).
+- **Throttling.** `Throttler`, `ThrottlerManager` and `throttle_with_retries` in `helpers/throttle_retry.py` keep requests to a service within its limits. See [Cache and throttle your requests](/providers/caching-and-throttling/#the-throttler).
 - **Config entries.** `get_config_entries()` on a provider or controller returns the `ConfigEntry` list the app renders as settings.
 - **Translations.** English strings live in `strings.json` files (one shared, one per provider or controller). `scripts/build_translations.py` compiles them into `translations/en.json`.
 - **Helpers.** Look in `music_assistant/helpers/` before you write a new utility.
