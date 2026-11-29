@@ -35,7 +35,7 @@ On [Discord](https://discord.gg/kaVm8hGpne), open **Channels & Roles** (top left
 
 ## Try a pull request before it is merged
 
-The development image `ghcr.io/music-assistant/server:dev` installs the server from a branch, a pull request (such as `pr-123`) or a fork that you name, and can build the web interface from a branch too. In Home Assistant, the **Music Assistant DEV SERVER** app runs the same image; it shows up in the app store only when Advanced mode is on in your Home Assistant user profile. It runs whatever code you name, so use it to test, not as your daily server. See [Trying a branch or your own provider in Docker](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md#trying-a-branch-or-your-own-provider-in-docker).
+The development image `ghcr.io/music-assistant/server:dev` installs the server from a branch, a pull request (such as `pr-123`) or a fork that you name, and can build the web interface from a branch too. In Home Assistant, the **Music Assistant DEV SERVER** app runs the same image; it shows up in the app store only when Advanced mode is on in your Home Assistant user profile. It runs whatever code you name, so use it to test, not as your daily server. See [Try a branch or pull request without a development setup](/server/test/#try-a-branch-or-pull-request-without-a-development-setup).
 
 ## Mobile app betas
 

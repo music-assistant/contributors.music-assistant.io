@@ -17,7 +17,7 @@ This page tells you when a merged pull request reaches users, and what your pull
 | Stable | `stable` | A new minor version every three months, after a beta cycle | `stable`, `latest`, `X.Y`, `X` |
 | Development image | a branch, pull request or fork you choose | Rebuilt on each new nightly | `dev` |
 
-The images are at `ghcr.io/music-assistant/server`, and Home Assistant has a Music Assistant app for each channel. A release candidate (RC) of a stable version goes to the beta channel. A stable patch release can come out on a Friday, once every two weeks, when an urgent fix needs it. The development image is for testing, see [DEVELOPMENT.md](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md#trying-a-branch-or-your-own-provider-in-docker).
+The images are at `ghcr.io/music-assistant/server`, and Home Assistant has a Music Assistant app for each channel. A release candidate (RC) of a stable version goes to the beta channel. A stable patch release can come out on a Friday, once every two weeks, when an urgent fix needs it. The development image is for testing, see [Try a branch or pull request without a development setup](/server/test/#try-a-branch-or-pull-request-without-a-development-setup).
 
 ## From pull request to users
 
@@ -44,7 +44,6 @@ A bugfix that also affects the stable release can be backported. Ask for it in y
 - [RELEASE_WORKFLOW_GUIDE.md](https://github.com/music-assistant/server/blob/dev/.github/workflows/RELEASE_WORKFLOW_GUIDE.md): channels, version formats and publishing.
 - [RELEASE_NOTES_GENERATION.md](https://github.com/music-assistant/server/blob/dev/.github/workflows/RELEASE_NOTES_GENERATION.md) and [release-notes-config.yml](https://github.com/music-assistant/server/blob/dev/.github/release-notes-config.yml): how the notes are made.
 - [The pull request template](https://github.com/music-assistant/server/blob/dev/.github/PULL_REQUEST_TEMPLATE.md) and [AGENTS.md](https://github.com/music-assistant/server/blob/dev/AGENTS.md) (section "Branching and PRs").
-- [DEVELOPMENT.md](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md) (section "Backports").
 
 To help before a release reaches everyone, see [Test betas](/without-code/test-betas/).
 

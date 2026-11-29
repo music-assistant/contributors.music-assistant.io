@@ -32,7 +32,7 @@ The fields are those of `ProviderManifest` in the [models package](https://githu
 | `description` | string | One or two sentences users see. |
 | `codeowners` | array of strings | The GitHub handles of the maintainers, each starting with `@`, at least one. |
 | `stage` | string | `alpha`, `beta`, `stable`, `experimental`, `unmaintained` or `deprecated`. Defaults to `stable`. |
-| `requirements` | array of strings | The Python packages the provider needs, in [PEP 508](https://peps.python.org/pep-0508/) syntax, such as `package==1.2.3`. |
+| `requirements` | array of strings | The Python packages the provider needs, in [PEP 508](https://peps.python.org/pep-0508/) syntax, such as `package==1.2.3`. A provider in the server may also use a direct reference, such as `name @ git+https://...`. |
 | `documentation` | string | The URL of the user documentation of the provider. |
 | `support_url` | string | An `https` URL where you take questions and bug reports, when not the support repository of Music Assistant. |
 | `multi_instance` | boolean | Whether the provider can run more than once, such as for two accounts. Defaults to `false`. |
@@ -42,7 +42,7 @@ The fields are those of `ProviderManifest` in the [models package](https://githu
 | `icon` | string | The name of a [Material Design Icon](https://pictogrammers.com/library/mdi/) for the provider. |
 | `mdns_discovery` | array of strings | The Zeroconf service types the provider listens for. |
 | `upnp_discovery` | array of strings | The SSDP search targets the provider listens for. |
-| `self_service` | boolean | Whether a user who is not an administrator may set up an instance as a music source of their own. Defaults to `true`. A provider whose setup reaches into the server itself, such as a folder on its disk, keeps it `true` only when its setup flow checks what the user picks against what that user may use; otherwise set it to `false`. |
+| `self_service` | boolean | Whether a user who is not an administrator may set up an instance as a music source of their own. Defaults to `true`. A provider whose setup reaches into the server itself, such as a folder on its disk, keeps it `true` only when its setup flow checks what the user picks against what that user may use (the Local files setup flow checks every folder with `mass.storage.can_hold_music_source()`); otherwise set it to `false`. |
 | `credits` | array of strings | Credits for the libraries or icons the provider uses, in Markdown. |
 | `provides` | array of strings | What the provider offers in every config, for discovery only, such as the filters of the Marketplace. A music provider lists media types: `artist`, `album`, `track`, `playlist`, `radio`, `podcast`, `audiobook`, `sound_effect`. A plugin lists main features: `audio_source`, `ai`, `tts`, `scrobble`, `assistant`, `visualizer`, `recommendations`, `fun`. A player provider can list `audio_source`. |
 | `menu_actions` | array of objects | Entries in the menu of a media item: see [Menu actions](/providers/menu-actions/). |

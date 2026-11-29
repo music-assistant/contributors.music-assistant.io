@@ -90,7 +90,6 @@ Each line gives the name to search for in the code.
 
 - [mass.py](https://github.com/music-assistant/server/blob/dev/music_assistant/mass.py): the `MusicAssistant` class and `start()`.
 - [AGENTS.md](https://github.com/music-assistant/server/blob/dev/AGENTS.md): code style and the rules every change follows.
-- [DEVELOPMENT.md](https://github.com/music-assistant/server/blob/dev/DEVELOPMENT.md): setting up and building providers.
 - [Providers](/architecture/providers/)
 - [The API and events](/architecture/api-and-events/)
 - [Server](/server/)
