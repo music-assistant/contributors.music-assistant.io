@@ -6,7 +6,10 @@ import { remarkAlert } from "remark-github-blockquote-alert";
 import starlightLinksValidator from "starlight-links-validator";
 import starlightLlmsTxt from "starlight-llms-txt";
 
-const repository = process.env.GITHUB_REPOSITORY;
+// The repository the build runs for: GitHub Actions gives its name, Netlify its URL.
+const repository =
+  process.env.GITHUB_REPOSITORY ||
+  process.env.REPOSITORY_URL?.match(/github\.com[:/](.+?)(?:\.git)?$/)?.[1];
 
 const sections = [
   ["Get started", "start"],

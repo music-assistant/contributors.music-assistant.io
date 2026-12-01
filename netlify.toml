@@ -1,0 +1,20 @@
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The site used to live on developers.music-assistant.io. An old address leads
+# to the same page here; "force" is needed because that page exists there too.
+[[redirects]]
+  from = "https://developers.music-assistant.io/*"
+  to = "https://contributors.music-assistant.io/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://developers.music-assistant.io/*"
+  to = "https://contributors.music-assistant.io/:splat"
+  status = 301
+  force = true
