@@ -13,6 +13,7 @@ This page follows a pull request on the server from the first idea to the releas
 - **A new provider?** Read [Build a provider](/providers/) first. The community catalog may suit it better than the server.
 - **Using AI tools?** The [AI policy](https://github.com/music-assistant/.github/blob/main/AI_POLICY.md) applies, see [Contribute with AI tools](/start/ai-tools/).
 - **Keep it small.** One pull request changes one thing. Small pull requests are reviewed fastest.
+- **A change to playback, a queue or a player?** If you have built the [end-to-end test lab](/server/test/#end-to-end-test-lab), open the pull request as a draft, run it through the lab and put the result in the description.
 
 ## Pick the branch
 

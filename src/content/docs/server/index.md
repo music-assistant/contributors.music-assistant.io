@@ -22,7 +22,7 @@ The server is the Python core of Music Assistant, in [music-assistant/server](ht
 
 1. [Set up your environment](/server/set-up/): fork, clone and run `scripts/setup.sh`.
 2. [Run and debug](/server/run-and-debug/): start the server with a data folder of its own and open `http://localhost:8095`.
-3. [Test your change](/server/test/): run `pytest` and `pre-commit run --all-files`, and test on a real device where your change talks to one.
+3. [Test your change](/server/test/): run `pytest` and `pre-commit run --all-files`, and test on a real device where your change talks to one. A change to playback, a queue or a player can also go through the [end-to-end test lab](/server/test/#end-to-end-test-lab).
 4. Read [Code conventions](/server/conventions/) before you ask for a review.
 5. Open a pull request against the `dev` branch and fill in the template. Tick one type of change: it sets the label the release notes use. If you used AI tools, the [AI policy](https://github.com/music-assistant/.github/blob/main/AI_POLICY.md) applies.
 

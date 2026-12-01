@@ -1,6 +1,6 @@
 ---
 title: Test your change
-description: Run the tests and the checks, write a test in the right place, test on a real device, and try a branch or pull request without a development setup.
+description: Run the tests and the checks, write a test in the right place, test on a real device, run it through the end-to-end test lab, and try a branch or pull request without a development setup.
 sidebar:
   order: 3
 ---
@@ -65,6 +65,27 @@ Run `pre-commit run --all-files` before you push. The hooks, also installed by `
 
 The tests fake every speaker. A change to a player provider, or to other code that talks to a device, also needs a test on the real device. Run it against a server with [a data folder of its own](/server/run-and-debug/#keep-your-own-data-apart) and say in the pull request which device you tested on. Until you do, such a change needs a maintainer's approval, not only the review bot's.
 
+A change to playback, a queue or a player can also go through the [end-to-end test lab](#end-to-end-test-lab). It plays your change on virtual players, which adds to the test on your device but does not replace it.
+
+## End-to-end test lab
+
+The [end-to-end test lab](https://github.com/music-assistant/end-to-end-test-lab) runs a pull request or a branch of the server repository on a fresh server with virtual AirPlay, DLNA, Squeezelite, Snapcast, MPD and Sendspin players, captures the audio each player received and reports pass or fail. It hears what a test with fake players cannot, such as a gap between the tracks of an album, a pause that does not hold, grouped players that play out of sync or a crossfade that does not overlap.
+
+```sh
+lab run --ref pr/123 --areas queue        # the core and queue checks
+lab run --ref pr/123 --providers airplay  # the core checks and the journey of one player provider
+lab summary <run id>                      # per area: the check that failed and its related issues
+```
+
+The [PR gate guide](https://github.com/music-assistant/end-to-end-test-lab/blob/main/docs/pr-gate.md) maps the files you changed to the runs they need and lists what each area checks. The lab only reaches branches of the server repository: for a branch on your fork, open a draft pull request and run `--ref pr/<number>`. Put the result in the pull request.
+
+You build the lab yourself, as one of these, both described in its [`SETUP.md`](https://github.com/music-assistant/end-to-end-test-lab/blob/main/SETUP.md):
+
+- a Linux VM on a network segment of its own, which can also drive real speakers on a test bench. It needs a hypervisor, and a router that keeps that segment out of your home network;
+- a Linux VM on your own machine, with NAT networking and virtual players only. This variant has had less use: its Lima recipe is untested on Apple silicon.
+
+Built as `SETUP.md` describes, no lab player can reach a speaker in your home.
+
 ## Try a branch or pull request without a development setup
 
 The development image `ghcr.io/music-assistant/server:dev` is the nightly server plus the tools to run other code. Three environment variables say what to run; an empty one is not used:
@@ -109,7 +130,3 @@ PYTHONDEVMODE=1 python -m music_assistant --dev-providers-dir /path/to/my_provid
 - Pass the option more than once for several folders; on the same `domain`, the first folder wins.
 - A `domain` the server already has is refused, and a provider whose requirements clash with the server's is not loaded.
 - A change to the code takes effect after a restart.
-
-## End-to-end test lab
-
-The [end-to-end test lab](https://github.com/music-assistant/end-to-end-test-lab) runs a server branch or pull request against virtual players on an isolated network, captures the audio each player received and reports pass or fail. It needs a Linux VM of its own; its README and `SETUP.md` explain how to build one.
