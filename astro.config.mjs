@@ -6,11 +6,6 @@ import { remarkAlert } from "remark-github-blockquote-alert";
 import starlightLinksValidator from "starlight-links-validator";
 import starlightLlmsTxt from "starlight-llms-txt";
 
-// The repository the build runs for: GitHub Actions gives its name, Netlify its URL.
-const repository =
-  process.env.GITHUB_REPOSITORY ||
-  process.env.REPOSITORY_URL?.match(/github\.com[:/](.+?)(?:\.git)?$/)?.[1];
-
 const sections = [
   ["Get started", "start"],
   ["Help without code", "without-code"],
@@ -24,7 +19,7 @@ const sections = [
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.SITE_URL || "https://contributors.music-assistant.io",
+  site: "https://contributors.music-assistant.io",
   redirects: {
     "/building-a-provider/": "/providers/building-a-provider/",
     "/setup-flows/": "/providers/setup-flows/",
@@ -59,9 +54,10 @@ export default defineConfig({
           href: "https://discord.gg/kaVm8hGpne",
         },
       ],
-      editLink: repository
-        ? { baseUrl: `https://github.com/${repository}/edit/main/` }
-        : {},
+      editLink: {
+        baseUrl:
+          "https://github.com/music-assistant/contributors.music-assistant.io/edit/main/",
+      },
       lastUpdated: true,
       customCss: ["./src/styles/custom.css"],
       components: {
