@@ -116,7 +116,7 @@ volumes:
   ma-dev-data:
 ```
 
-Arguments after the image name go to the server, such as `--log-level debug`. A restart fetches and installs the named code again; pull the image again for a newer nightly. In Home Assistant, the **Music Assistant DEV SERVER** app runs the same image, with the options `server_repo`, `frontend_repo` and `provider_repo`. It appears in the app store when Advanced mode is on in your user profile; see [its README](https://github.com/music-assistant/home-assistant-addon/blob/main/music_assistant_dev/README.md). Both run whatever code you name, so use them to test, not as your daily server.
+Arguments after the image name go to the server, such as `--log-level debug`. A restart fetches and installs the named code again; pull the image again for a newer nightly. In Home Assistant, the **Music Assistant DEV SERVER** app runs the same image, with the options `server_repo`, `frontend_repo` and `provider_repo`; see [its README](https://github.com/music-assistant/home-assistant-addon/blob/main/music_assistant_dev/README.md). Both run whatever code you name, so use them to test, not as your daily server.
 
 ## Run a provider from another folder
 
