@@ -35,4 +35,4 @@ The [documentation contribution guide](https://github.com/music-assistant/music-
 
 ## Improve this site
 
-This site is written in Markdown too, and a pull request gets a build check instead of a preview. Every page has an edit link at the bottom, which opens the page in the [developers.music-assistant.io repository](https://github.com/music-assistant/developers.music-assistant.io). Something missing, wrong or unclear for a new contributor? A pull request, or a question on [Discord](https://discord.gg/kaVm8hGpne), helps the next person.
+This site is written in Markdown too, and a pull request gets a preview in the same way. Every page has an edit link at the bottom, which opens the page in the [contributors.music-assistant.io repository](https://github.com/music-assistant/contributors.music-assistant.io). Something missing, wrong or unclear for a new contributor? A pull request, or a question on [Discord](https://discord.gg/kaVm8hGpne), helps the next person.
