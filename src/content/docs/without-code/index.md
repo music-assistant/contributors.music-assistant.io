@@ -6,14 +6,15 @@ sidebar:
   order: 0
 ---
 
-Most of the help Music Assistant needs involves no code. Each of these takes a GitHub, Discord or Lokalise account and some of your time, and you can start today.
+Most of the help Music Assistant needs involves no code. Each of these takes a GitHub, Discord, Lokalise or MusicBrainz account and some of your time, and you can start today.
 
 - [Test betas](/without-code/test-betas/): run the next version early and report what breaks.
 - [Report a bug well](/without-code/report-a-bug/): a report with steps and a diagnostics report is easier to fix.
-- [Help other users](/without-code/help-others/): answer questions, help sort incoming issues, and improve music data.
+- [Help other users](/without-code/help-others/): answer questions and help sort incoming issues.
 - [Translate](/without-code/translate/): translate the interface and the apps into your language on Lokalise.
 - [Write documentation](/without-code/write-docs/): fix or add pages on music-assistant.io or on this site.
 - [Suggest a feature](/without-code/feature-requests/): suggest ideas, add your use case, and give feedback on designs.
+- [Improve MusicBrainz data](/without-code/improve-musicbrainz-data/): add and fix the music data Music Assistant uses to recognize your music.
 
 ## Who to talk to
 
