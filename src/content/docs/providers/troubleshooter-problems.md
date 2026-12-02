@@ -64,6 +64,7 @@ A problem that providers share has its card in the common strings of the server,
 A problem of a player protocol can offer something outside the troubleshooter next to its settings, such as a page of your provider that measures the delay. Set `handover_step_id` on the problem, and only while it can help.
 
 - The user first picks between your offer and the settings.
+- Your offer only shows next to a setting. When no setting is left to offer, the troubleshooter ends in the report, as it does for a problem without a hand-over.
 - Picking your offer ends the troubleshooter on a FINISH step with that id. Nothing is saved, and the result of the step holds the `player_id`.
 - The app opens what you offer when it knows the step, which takes a change in the frontend. An app that does not know the step shows its title and description, so let those say where to find what you offer.
 
