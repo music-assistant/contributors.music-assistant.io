@@ -29,7 +29,7 @@ A clear report with steps to reproduce often saves the developers more time than
 - **How to reproduce:** the fewest steps that trigger the problem.
 - **Version:** found in **Settings → About**.
 - **How you run it:** the Home Assistant app or a Docker container.
-- **Diagnostics report:** **Settings → System → Diagnostics → Download diagnostics**. Attach the file, don't paste it. It is privacy-sanitized, so it is safe to share. No such button? Attach the full server log from **Settings → System → Server Logging**.
+- **Diagnostics report:** **Settings → System → Diagnostics → Download diagnostics**. Attach the file, don't paste it. It is privacy-sanitized, so it is safe to share. No such button? Attach the full server log, with **Download logfile** in the same view.
 - **For an interface bug:** your browser and operating system, and a screenshot or short recording.
 
 ## Keep it useful
