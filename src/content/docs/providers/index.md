@@ -47,7 +47,7 @@ These are not negotiable. Read them before you start:
 - [The manifest](/providers/manifest/): every field of `manifest.json`.
 - [Setup flows](/providers/setup-flows/): login, pairing and options.
 - [Cache and throttle your requests](/providers/caching-and-throttling/): `use_cache` and the throttler, for a provider that talks to an online service.
-- [Menu actions](/providers/menu-actions/), [tools for AI assistants](/providers/mcp-tools/) and [provider pages](/providers/pages/): what a provider can add to the app and to AI assistants.
+- [Menu actions](/providers/menu-actions/), [tools for AI assistants](/providers/mcp-tools/), [provider pages](/providers/pages/) and [troubleshooter problems](/providers/troubleshooter-problems/): what a provider can add to the app and to AI assistants.
 - The contract for player providers: [What a Provider Has to Do](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/players/README.md#what-a-provider-has-to-do) in the players README.
 
 [Providers](/architecture/providers/) and [Players](/architecture/players/) explain how they fit into the server.

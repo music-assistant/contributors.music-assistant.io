@@ -2,7 +2,7 @@
 title: Rules for providers that stream
 description: What the code of a provider that talks to a music service must do, with the names to look for in the code.
 sidebar:
-  order: 11
+  order: 12
 ---
 
 Music Assistant plays music to the user's own speakers; it is not a way to download or keep copies of it. A provider that talks to a music service follows these rules in its code. The [usage policy](https://github.com/music-assistant/.github/blob/main/USAGE_POLICY.md) gives the reasons, and a change that weakens one of them is not accepted.

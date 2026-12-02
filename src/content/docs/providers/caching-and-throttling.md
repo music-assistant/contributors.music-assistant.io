@@ -2,7 +2,7 @@
 title: Cache and throttle your requests
 description: Use the use_cache decorator and the throttler of the server so your provider asks an online service as little as it can, and never faster than the service allows.
 sidebar:
-  order: 10
+  order: 11
 ---
 
 A provider that talks to an online service keeps its requests down with two tools of the server: the cache answers what was asked before, and the throttler paces the rest and backs off when the service says so. Both are required by the [rules for providers that stream](/providers/streaming-rules/).
