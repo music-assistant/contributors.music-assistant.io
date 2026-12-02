@@ -34,7 +34,7 @@ A plugin adds a feature to the core. Subclass [`PluginProvider`](https://github.
 - **Search, browse and recommendations** are optional features of a plugin too.
 - **Stored player ids.** A provider of any type that stores a player id resolves it with `mass.players.resolve_player_id()` where it reads it, as the player may have been merged into another one. The [players README](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/players/README.md#legacy-ids) covers legacy ids, `keep_player()` and `PLAYER_REMOVED`.
 
-List `audio_source`, `ai`, `tts` or `scrobble` in `provides` of the [manifest](/providers/manifest/) when your provider has the matching feature in every config. A plugin can also add [menu actions](/providers/menu-actions/), [tools for AI assistants](/providers/mcp-tools/) and a [page](/providers/pages/).
+List `audio_source`, `ai`, `tts` or `scrobble` in `provides` of the [manifest](/providers/manifest/) when your provider has the matching feature in every config. A plugin can also add [menu actions](/providers/menu-actions/), [tools for AI assistants](/providers/mcp-tools/), a [page](/providers/pages/) and [problems in the troubleshooter](/providers/troubleshooter-problems/).
 
 Start from [`_demo_plugin_provider`](https://github.com/music-assistant/server/tree/dev/music_assistant/providers/_demo_plugin_provider): an audio source and a scrobbler, with a menu action, an MCP tool and a page.
 
