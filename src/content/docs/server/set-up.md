@@ -16,6 +16,8 @@ This page gets a copy of the server on your machine, ready to run and test.
 
 There is no devcontainer: develop on your own machine.
 
+Prefer Nix? The repository has a [`devenv.nix`](https://github.com/music-assistant/server/blob/dev/devenv.nix) for [devenv](https://devenv.sh/getting-started/). `devenv shell` brings git, ffmpeg 8, uv and the Python version of `.python-version`, and runs `scripts/setup.sh` when you enter it.
+
 ### Optional native libraries
 
 Install these only for the provider that needs them.
