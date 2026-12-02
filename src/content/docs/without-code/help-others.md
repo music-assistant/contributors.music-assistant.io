@@ -23,7 +23,7 @@ The moderators welcome help with the load of reports, requests and questions. If
 
 ## Improve music data
 
-Music Assistant uses MusicBrainz to recognize artists, albums and tracks and to match them across your music sources. Every release you add or correct there improves matching for every user. You need a free [MusicBrainz account](https://musicbrainz.org/register). [Improve MusicBrainz data](https://www.music-assistant.io/help/musicbrainz/) in the user documentation shows what to fix and how.
+Music Assistant uses MusicBrainz to recognize artists, albums and tracks and to match them across your music sources. Every release you add or correct there improves matching for every user. You need a free [MusicBrainz account](https://musicbrainz.org/register). [Improve MusicBrainz data](/without-code/improve-musicbrainz-data/) shows what to fix and how.
 
 ## Be honest
 

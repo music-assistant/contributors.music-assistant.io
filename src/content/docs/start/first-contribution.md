@@ -31,7 +31,7 @@ Answer questions, help sort incoming issues, or fix music data on MusicBrainz so
 
 **You need:** a Discord or GitHub account.
 
-**Start here:** [Help other users](/without-code/help-others/)
+**Start here:** [Help other users](/without-code/help-others/), or [Improve MusicBrainz data](/without-code/improve-musicbrainz-data/) for music data
 
 ### You speak another language
 
