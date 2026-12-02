@@ -57,7 +57,7 @@ A link on a release also helps match the album's tracks. When the release links 
 > [!TIP]
 > [Harmony](https://harmony.pulsewidth.org.uk) can also add the links for a release that already exists on MusicBrainz. Paste the release's streaming link in Harmony and follow its suggestions.
 
-Single tracks can have a link too. Open the recording on MusicBrainz, select **Edit**, and add the track's link under **External links** (for example `https://open.spotify.com/track/...`). Music Assistant checks a track's links before its ISRC code, so this identifies the track even when its title differs from MusicBrainz. It is most useful for Spotify, which does not share ISRC codes with Music Assistant. It takes one edit per track, so ISRC codes are usually the quicker way for a whole album.
+Single tracks can have a link too. Open the recording on MusicBrainz, select **Edit**, and add the track's link under **External links** (for example `https://open.spotify.com/track/...`). Music Assistant checks a track's links before its ISRC code, so this identifies the track even when its title differs from MusicBrainz. It is most useful for a track that has no ISRC code. It takes one edit per track, so ISRC codes are usually the quicker way for a whole album.
 
 ## Add ISRC codes with MagicISRC
 
