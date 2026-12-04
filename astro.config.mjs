@@ -17,6 +17,23 @@ const sections = [
   ["Releases", "releases"],
 ];
 
+// starlight-links-validator puts its rehype plugin on the markdown processor only, which MDX does
+// not read: it would not see the headings of an .mdx page, and fail every link to it. This hands
+// the plugin to MDX as well. It must come before Starlight, which adds MDX.
+const mdxLinksValidator = {
+  name: "mdx-links-validator",
+  hooks: {
+    "astro:config:done": ({ config }) => {
+      const plugin = config.markdown.processor.options.rehypePlugins.find(
+        (entry) => Array.isArray(entry) && entry[0].name === "rehypeStarlightLinksValidator",
+      );
+      if (plugin && !config.markdown.rehypePlugins.includes(plugin)) {
+        config.markdown.rehypePlugins.push(plugin);
+      }
+    },
+  },
+};
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://contributors.music-assistant.io",
@@ -31,6 +48,7 @@ export default defineConfig({
   integrations: [
     // Must come before Starlight, so it sees the mermaid code blocks first.
     mermaid({ autoTheme: true, enableLog: false }),
+    mdxLinksValidator,
     starlight({
       title: "Music Assistant Contributors",
       description:

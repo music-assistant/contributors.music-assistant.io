@@ -44,3 +44,5 @@ Pages live in `src/content/docs/<section>/`. The sections are `start`, `without-
 ## Diagrams
 
 Diagrams are Mermaid code blocks. Their labels match the names in the code, and a short text after the diagram says how to read it.
+
+The one exception is the interactive path of the audio on `architecture/playback.mdx`. `src/components/AudioPath.astro` only renders it. `src/data/audio-path.ts` holds its stages, choices and rules, each rule with a comment that names the server file and symbol behind it: change the facts there, and check them against the server as for any page.
