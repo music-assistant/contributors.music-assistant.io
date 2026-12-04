@@ -41,7 +41,7 @@ const view = resolvePath(defaultScenario);
       view.stages.map((stage) => (
         <li class="stage" data-stage data-status={stage.status} data-bytes={stage.hop}>
           <span class="marker" aria-hidden="true"></span>
-          <details class="card" open={stage.specific} data-auto={String(stage.specific)}>
+          <details class="card" open={stage.specific}>
             <summary>
               <span class="head">
                 <span class="title" data-title>
@@ -118,11 +118,18 @@ const view = resolvePath(defaultScenario);
 <script>
   import {
     bytesLabels,
+    defaultScenario,
     resolvePath,
     segments,
     statusLabels,
     type Scenario,
+    type StageView,
   } from "../data/audio-path";
+
+  /** What a stage says, to tell when a choice changes it. */
+  function says(stage: StageView) {
+    return JSON.stringify([stage.specific, stage.text, stage.note]);
+  }
 
   function fill(element: Element, text: string) {
     element.replaceChildren(
@@ -165,7 +172,7 @@ const view = resolvePath(defaultScenario);
     );
   }
 
-  function render(root: HTMLElement, form: HTMLFormElement) {
+  function render(root: HTMLElement, form: HTMLFormElement, said: string[]) {
     const scenario = Object.fromEntries(new FormData(form)) as unknown as Scenario;
     const view = resolvePath(scenario);
     root.querySelectorAll<HTMLElement>("[data-stage]").forEach((element, index) => {
@@ -177,12 +184,10 @@ const view = resolvePath(defaultScenario);
       element.querySelector("[data-badge]")!.textContent = statusLabels[stage.status];
       fillCode(element.querySelector("[data-code]")!, stage.code);
       fill(element.querySelector("[data-text]")!, stage.text);
-      // a stage the reader opened stays open, unless the scenario changes what it shows
-      const details = element.querySelector("details")!;
-      const auto = String(stage.specific);
-      if (details.dataset.auto !== auto) {
-        details.dataset.auto = auto;
-        details.open = stage.specific;
+      // a stage stays as the reader left it, until a choice changes what it says
+      if (said[index] !== says(stage)) {
+        said[index] = says(stage);
+        element.querySelector("details")!.open = stage.specific;
       }
       const note = element.querySelector<HTMLElement>("[data-note]")!;
       note.hidden = !stage.note;
@@ -201,8 +206,11 @@ const view = resolvePath(defaultScenario);
 
   document.querySelectorAll<HTMLElement>("[data-audio-path]").forEach((root) => {
     const form = root.querySelector("form")!;
+    const said = resolvePath(defaultScenario).stages.map(says);
     form.querySelectorAll("fieldset").forEach((fieldset) => (fieldset.disabled = false));
-    form.addEventListener("change", () => render(root, form));
+    form.addEventListener("change", () => render(root, form, said));
+    // a reload can bring back the choices of the reader
+    render(root, form, said);
   });
 </script>
 
