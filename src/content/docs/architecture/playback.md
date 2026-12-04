@@ -44,7 +44,7 @@ The stream server is a separate HTTP server (port 8097 by default) without authe
 
 A speaker either plays one stream per queue item, or one long stream for the whole queue. The playback method setting of the player decides (`PlaybackMethod` in `music_assistant/constants.py`):
 
-- **Track by track, started by Music Assistant** (`TRACK_BY_TRACK`). Each item has its own URL (`/single/...`). The player gets no next item: when it goes idle at the end of an item, the queue starts the next one.
+- **Track by track, started by Music Assistant** (`TRACK_BY_TRACK`). Each item has its own URL (`/single/...`). The player gets no next item: when it goes idle at the end of an item, the queue starts the next one. A device that asks for each next item itself (`PlayerProtocol.requests_next_item`) is left alone.
 - **Track by track, queued on the player** (`PLAYER_QUEUE`). Each item has its own URL too. While an item plays, the queue hands the player the next one (`enqueue_next_media`), so the speaker plays on by itself without a gap.
 - **Continuous stream** (`CONTINUOUS`), also called flow mode. One stream (`/flow/...`) in which the server joins the items and does the crossfades. The stream itself pulls the next queue item.
 
