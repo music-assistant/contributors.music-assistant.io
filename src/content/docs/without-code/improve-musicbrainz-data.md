@@ -28,7 +28,7 @@ When Music Assistant cannot find something on MusicBrainz, it often writes a hin
 |:--|:--|:--|
 | `Artist "..." is not on MusicBrainz through <link>, so it cannot be told apart from the other "..." on <service>; add <link> to their MusicBrainz page: ...` | Info | Your service has two artist pages with the same name, and Music Assistant can only keep them apart when MusicBrainz knows which artist each page belongs to. Check which artist this page belongs to, then [add the streaming link](#add-streaming-links) to that artist's MusicBrainz page. The hint links a MusicBrainz search for the name, and also the other artist's page when that one is already known. |
 | `Artist "..." cannot be told apart from the other "..." on <service>, because <link> is linked to more than one MusicBrainz artist; remove it from the one it does not belong to: ...` | Info | The same streaming link is on more than one artist's MusicBrainz page. Open each page from the hint, select **Edit**, and remove the link under **External links** from the artist it does not belong to. |
-| `MusicBrainz relates <link> to the artist '...' (...), whose name differs from '...'. The link may be wrong. If so, correct it on MusicBrainz, then refresh the artist.` | Info | MusicBrainz has your service's link on an artist with another name. That is often right, such as for an artist known under two names. Open the artist page from the hint. If the link belongs to another artist, remove it from this artist under **External links** and add it to the right one, then use **Update metadata** on the artist. |
+| `MusicBrainz relates <link> to the artist '...' (...), whose name differs from '...'. The link may be wrong. If so, correct it on MusicBrainz, then refresh the artist.` | Info | MusicBrainz has your service's link on an artist with another name. That is often right, such as for an artist known under two names. Open the artist page from the hint. If the link belongs to another artist, [move the link to the right artist](#move-a-link-to-the-right-artist). |
 | `Album "..." has ISRCs MusicBrainz lacks, add them all at once with MagicISRC: ...` | Debug | The link opens MagicISRC with the release and your tracks' codes filled in. Check that the codes line up with the tracks and submit. See [Add ISRC codes with MagicISRC](#add-isrc-codes-with-magicisrc). |
 | `MusicBrainz links album "..." on <service> to release ..., but the lengths of tracks ... (counted across discs) differ; if <service> plays another version, remove the link from the release` | Debug | The tracks are still matched, because the release links the album. Compare the listed tracks with the release. If the service has another version, such as a remaster, move the link to the right release, or [add that version with Harmony](#add-a-missing-album-with-harmony). |
 | `Album "..." on <service> has the track count of MusicBrainz release ..., but the lengths of tracks ... (counted across discs) differ; it may be another edition on <service> or a wrong length on MusicBrainz, compare with another service` | Debug | Only the tracks whose length agrees and whose title or ISRC code matches are linked, because the release does not link the album. Compare the listed lengths with another service. If MusicBrainz has a wrong length, fix it. If the service has the same version, [add its streaming link](#add-streaming-links) to the release. If it has another version, [add that version with Harmony](#add-a-missing-album-with-harmony). |
@@ -58,6 +58,22 @@ A link on a release also helps match the album's tracks. When the release links 
 > [Harmony](https://harmony.pulsewidth.org.uk) can also add the links for a release that already exists on MusicBrainz. Paste the release's streaming link in Harmony and follow its suggestions.
 
 Single tracks can have a link too. Open the recording on MusicBrainz, select **Edit**, and add the track's link under **External links** (for example `https://open.spotify.com/track/...`). Music Assistant checks a track's links before its ISRC code, so this identifies the track even when its title differs from MusicBrainz. It is most useful for a track that has no ISRC code. It takes one edit per track, so ISRC codes are usually the quicker way for a whole album.
+
+## Move a link to the right artist
+
+When a streaming link of an artist is on the wrong artist's MusicBrainz page, or is missing, Music Assistant can match the artist to the wrong artist and show that artist's biography and photos. See <a href="https://www.music-assistant.io/faq/troubleshooting/#an-artist-shows-the-biography-or-photos-of-another-artist" target="_blank" rel="noopener noreferrer">An artist shows the biography or photos of another artist</a> for how to spot it and what to do in Music Assistant after your edit.
+
+**The link is on the wrong artist.** A streaming link of your artist is on another artist's MusicBrainz page.
+
+1. Open the MusicBrainz artist named in the log, select **Edit**, and remove the link under **External links**.
+2. Open the right artist on MusicBrainz, select **Edit**, and add the link under **External links**. If the artist is not on MusicBrainz, add it first.
+
+**The link is missing.** Your artist has no streaming link on MusicBrainz, so Music Assistant matched it by name alone and picked another artist with the same name.
+
+1. Open the right artist on MusicBrainz, select **Edit**, and add your artist's links for the services you use under **External links**. If the artist is not on MusicBrainz, add it first.
+
+> [!NOTE]
+> Move a wrong link to the right artist rather than only removing it. While a link is on no MusicBrainz artist, Music Assistant cannot tell that the stored artist is wrong, so it keeps it.
 
 ## Add ISRC codes with MagicISRC
 
@@ -108,6 +124,7 @@ Not right away.
 
 - Music Assistant reads MusicBrainz through its own copy of the database. This copy follows musicbrainz.org with a delay.
 - Answers from MusicBrainz are kept for up to 30 days.
+- **Refresh item** on an artist asks MusicBrainz again which artist its link belongs to, without waiting for a kept answer to expire.
 - Some edits go to a vote, which can take up to 7 days before the edit is applied.
 - Items that were not found are looked up again later on their own. Use **Update metadata** on an album or artist to try again sooner.
 
