@@ -2,7 +2,7 @@
 title: The API and events
 description: How clients connect to the server, how a command finds its handler, how results and events come back, and how clients stay compatible.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 Every client of Music Assistant, the web frontend included, uses the same API. This page helps you understand how a command travels from a client to the code that handles it, and how changes reach clients as events. To build on it, go to [Build on the API](/api/).

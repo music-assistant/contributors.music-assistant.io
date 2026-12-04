@@ -42,12 +42,15 @@ The stream server is a separate HTTP server (port 8097 by default) without authe
 
 ## Single item or flow mode
 
-A speaker either plays one track per stream, or one long stream for the whole queue.
+A speaker either plays one stream per queue item, or one long stream for the whole queue. The playback method setting of the player decides (`PlaybackMethod` in `music_assistant/constants.py`):
 
-- **Single item.** Each track has its own URL (`/single/...`). While a track plays, the queue hands the player the track that follows (`enqueue_next_media`), so the speaker can play on without a gap.
-- **Flow mode.** One continuous stream (`/flow/...`) in which the server joins the tracks and does the crossfades. The stream itself pulls the next queue item.
+- **Track by track, started by Music Assistant** (`TRACK_BY_TRACK`). Each item has its own URL (`/single/...`). The player gets no next item: when it goes idle at the end of an item, the queue starts the next one.
+- **Track by track, queued on the player** (`PLAYER_QUEUE`). Each item has its own URL too. While an item plays, the queue hands the player the next one (`enqueue_next_media`), so the speaker plays on by itself without a gap.
+- **Continuous stream** (`CONTINUOUS`), also called flow mode. One stream (`/flow/...`) in which the server joins the items and does the crossfades. The stream itself pulls the next queue item.
 
-The streams controller decides per stream request, in `resolve_stream_url` and `get_stream`. It uses flow mode when the protocol's `flow_mode` is on (by default when the player has no `ENQUEUE` feature, and the user can override it), when crossfade is on and the player cannot play gapless, when an audio overlay is active, or when a plugin requires it. Radio and live audio sources never use flow mode.
+The streams controller reads the method at every play start, in `resolve_stream_url` and `get_stream`: `PlayerProtocol.flow_mode` holds for the continuous stream. A protocol declares the methods it offers (`playback_methods`) and the one it plays when the user picked none (`default_playback_method`). Crossfade and the audio overlay do not change the method: the queue refuses to switch them on for a player whose method cannot play them. Radio and live audio sources never use flow mode.
+
+[How a speaker gets its audio](/architecture/stream-delivery/) explains the methods, the playback quality and whether a stream goes out as a file, an HLS stream or a stream without a length.
 
 ## Where ffmpeg runs
 
