@@ -47,7 +47,7 @@ flowchart LR
 
 A player that is built around files wants the length of a track up front. It pauses, resumes and seeks by asking for a part of the file. The server answers such a file with a `Content-Length` and `Accept-Ranges: bytes`, and a `Range` request with a `206` and that part.
 
-A stream without a length has no parts to ask for. The device cannot seek in it by itself, so a seek from Music Assistant starts a new playback at the position. Some devices ask for the whole item again after a pause. Some players stop or loop the audio when a stream has no length at all. Their protocol sets `requires_content_length`: every stream whose length is not known then declares a length it never reaches, and the server closes it when its audio ends. A file and an announcement are sent with their real length.
+A stream without a length is one response, with no parts to ask for. The device cannot seek in it by itself, so a seek from Music Assistant starts a new playback at the position. Some devices ask for the whole item again after a pause. Some players stop or loop the audio when a stream has no length at all. Their protocol sets `requires_content_length`: every stream whose length is not known then declares a length it never reaches, and the server closes it when its audio ends. A file and an announcement are sent with their real length.
 
 ## Why WAV and MP3 can be a file and FLAC cannot
 
@@ -64,7 +64,7 @@ FLAC gets one of two things instead:
 - **A stream without a length.** This is what every player gets in FLAC unless it declares otherwise.
 - **An HLS stream**, for a player whose playable formats name `Delivery.HLS` for FLAC (`HLS_CODECS` in `controllers/streams/hls_stream.py`). The item goes out as a playlist of segments of FLAC in fragmented MP4. The playlist declares the length, and the player pauses, resumes and seeks by asking for a segment. The size of a segment does not have to be known before it is encoded. The [Sonos](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/sonos/player.py) and [Bluesound](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/bluesound/player.py) providers declare it, in `playable_formats`.
 
-The ways a format names are the only ways that player gets the codec. A player that takes FLAC only as HLS gets every stream without a length in FLAC as a live HLS stream: the flow stream, a radio station, a live source, and an item that cannot declare its length. Where a stream can only go out without a length, such as the stream of a universal group, a player that does not take its codec that way gets its uncompressed level instead (`PlayerProtocol.deliverable_codec`).
+The ways a format names are the only ways that player gets the codec. A player that takes FLAC only as HLS gets every stream without a length in FLAC as a live HLS stream: the flow stream, a radio station, a live source, and an item that cannot declare its length. The flow stream and such an item then wait for the player, which resumes a pause by itself (`StreamsController.pauses_in_place`); for a radio station or a live source a pause is a stop. Where a stream can only go out without a length, such as the stream of a universal group, a player that does not take its codec that way gets its uncompressed level instead (`PlayerProtocol.deliverable_codec`).
 
 ## When an item is not a file
 
