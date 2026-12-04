@@ -2,7 +2,7 @@
 title: Where data lives
 description: The data and cache folders of the server, the files in them, who owns each, and how each is versioned and migrated.
 sidebar:
-  order: 8
+  order: 9
 ---
 
 The server keeps its state in a few files in two folders. This page helps you find which file holds what, which controller owns it, and what you must do when your change touches stored data.

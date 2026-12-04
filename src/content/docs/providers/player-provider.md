@@ -29,6 +29,8 @@ It also carries out the commands: `play_media()`, `stop()`, `pause()`, `volume_s
 
 To publish a change, set the `_attr_*` values and call `self.update_state()`. The player then derives its state from all its protocols and sends `PLAYER_UPDATED` when something changed.
 
+A protocol also declares what its device plays and how it takes a stream: its codecs, the playback methods it offers, and whether it fetches files. [How a speaker gets its audio](/architecture/stream-delivery/) explains these traits and when to set them.
+
 A protocol can also offer [problems in the troubleshooter](/providers/troubleshooter-problems/) of its player, such as `out_of_sync` with its delay setting.
 
 ## Discovery

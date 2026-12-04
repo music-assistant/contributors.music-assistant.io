@@ -2,7 +2,7 @@
 title: Library, sync and metadata
 description: How the libraries of all music providers end up as one library in the database, how items are matched and merged, and when metadata is filled in.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 Music Assistant shows one library, built from the libraries of all music providers a user has added. This page helps you understand how that library is built and kept up to date, and how its metadata is filled in.
