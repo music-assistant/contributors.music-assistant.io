@@ -61,7 +61,7 @@ export const choices: Choice[] = [
     options: [
       { value: "track", label: "A track" },
       { value: "radio", label: "A radio station" },
-      { value: "source", label: "A live source" },
+      { value: "source", label: "A live source on the player" },
     ],
   },
   {
@@ -142,7 +142,8 @@ export function resolvePath(s: Scenario): PathView {
   const crossfades = track && s.crossfade === "on" && !refused;
   const pcm = s.speaker === "pcm";
   // streams/controller.py item_delivery: only the item stream of a track (FILE_MEDIA_TYPES) can
-  // be a file or an HLS stream with its length. The flow stream never is.
+  // be a file or an HLS stream with its length. The flow stream never is. The track itself must
+  // allow it too (_can_be_served_in_parts), which the texts say rather than model.
   const hasLength = track && !flow;
 
   const notes: string[] = [];
@@ -422,11 +423,18 @@ function outputStage(
     title: "Stream server",
     code: ["resolve_stream_url", "get_player_output_plan", "output_pacing_args"],
     status: "runs",
-    text: "The player gets a URL. When the speaker fetches it, a last ffmpeg step applies the player's DSP, encodes to the codec the speaker plays and paces the output.",
+    text: live
+      ? "The player gets a URL. When the speaker fetches it, a last ffmpeg step applies the player's DSP, encodes to the codec the speaker plays and paces the output. When the speaker takes the exact PCM of the source as WAV and no DSP runs, the PCM goes out behind a WAV header, without ffmpeg."
+      : "The player gets a URL. When the speaker fetches it, a last ffmpeg step applies the player's DSP, encodes to the codec the speaker plays and paces the output.",
     note: deliveryText(s.speaker, live, flow, hasLength, crossfades),
     out: "encoded",
   };
 }
+
+// streams/controller.py _can_be_served_in_parts: a known duration, normal speed, a source that
+// can seek, no fade-in and no tail overlap.
+const LENGTH_UNKNOWN =
+  "A track whose length cannot be declared up front, such as one at another playback speed, gets a stream without a length instead.";
 
 function deliveryText(
   speaker: Speaker,
@@ -438,12 +446,12 @@ function deliveryText(
   const url = flow ? "/flow/..." : live ? "/source/..." : "/single/...";
   if (speaker === "file" && hasLength) {
     return crossfades
-      ? `At \`${url}\`, as a WAV or MP3 file with its length (\`Delivery.FILE\`), cut from the track with its mixes (\`MixedTrack\`).`
-      : `At \`${url}\`, as a WAV or MP3 file with its length (\`Delivery.FILE\`).`;
+      ? `At \`${url}\`, as a WAV or MP3 file with its length (\`Delivery.FILE\`), cut from the track with its mixes (\`MixedTrack\`). ${LENGTH_UNKNOWN}`
+      : `At \`${url}\`, as a WAV or MP3 file with its length (\`Delivery.FILE\`). ${LENGTH_UNKNOWN}`;
   }
   if (speaker === "hls") {
     return hasLength
-      ? `At \`${url}/index.m3u8\`, as FLAC in an HLS stream with its length (\`Delivery.HLS\`, \`HlsStream\`).`
+      ? `At \`${url}/index.m3u8\`, as FLAC in an HLS stream with its length (\`Delivery.HLS\`, \`HlsStream\`). ${LENGTH_UNKNOWN}`
       : `At \`${url}/index.m3u8\`, as FLAC in a live HLS stream (\`LiveHlsStream\`).`;
   }
   return `At \`${url}\`, as a stream without a length (\`Delivery.STREAM\`).`;
@@ -490,12 +498,12 @@ function summarize(
     );
   } else if (s.speaker === "file" && hasLength) {
     lines.push(
-      "The speaker gets a file with its length, so it can pause, resume and seek by asking for a part.",
+      "When the length of the track is known up front, the speaker gets a file with its length, so it can pause, resume and seek by asking for a part.",
     );
   } else if (s.speaker === "hls") {
     lines.push(
       hasLength
-        ? "The speaker gets an HLS stream that declares its length, and asks for a segment to pause, resume and seek."
+        ? "When the length of the track is known up front, the speaker gets an HLS stream that declares its length, and asks for a segment to pause, resume and seek."
         : "The speaker gets a live HLS stream: segments are listed as they are encoded.",
     );
   } else {
