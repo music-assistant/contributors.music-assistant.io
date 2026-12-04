@@ -47,7 +47,7 @@ flowchart LR
 
 A player that is built around files wants the length of a track up front. It pauses, resumes and seeks by asking for a part of the file. The server answers such a file with a `Content-Length` and `Accept-Ranges: bytes`, and a `Range` request with a `206` and that part.
 
-A stream without a length has no parts to ask for. The device cannot seek in it by itself, so a seek from Music Assistant starts a new playback at the position. Some devices ask for the whole item again after a pause. Some players stop or loop the audio when a stream has no length at all. Their protocol sets `requires_content_length`: every stream that is not a file then declares a length it never reaches, and the server closes it when its audio ends.
+A stream without a length has no parts to ask for. The device cannot seek in it by itself, so a seek from Music Assistant starts a new playback at the position. Some devices ask for the whole item again after a pause. Some players stop or loop the audio when a stream has no length at all. Their protocol sets `requires_content_length`: every stream whose length is not known then declares a length it never reaches, and the server closes it when its audio ends. A file and an announcement are sent with their real length.
 
 ## Why WAV and MP3 can be a file and FLAC cannot
 
@@ -85,7 +85,7 @@ These properties of [`PlayerProtocol`](https://github.com/music-assistant/server
 | Property | Set it when |
 | --- | --- |
 | `playable_formats` | The device plays other codecs, sample rates or bit depths than the default: WAV, FLAC and MP3 in what the sample rates setting offers. The codecs give the player its playback quality levels. Add `deliveries` to a format only when the device takes that codec in specific ways; the ways you name are the only ones it gets. |
-| `fetches_files` | The device is built around files: it pauses, resumes and seeks by asking for a part of a track. It then gets tracks, podcast episodes and audiobooks in WAV or MP3 as files. |
+| `fetches_files` | The device is built around files: it pauses, resumes and seeks by asking for a part of a track. It then gets tracks, podcast episodes and audiobooks in WAV or MP3 as files. A codec whose format names its `deliveries` goes by those instead. |
 | `can_seek_in_file` | The device can seek by itself in the file or HLS stream it plays. Return what the device reports about the item it plays now. A seek from Music Assistant then goes to the protocol's `seek`. |
 | `requires_complete_files` | The device takes the answer to a request past the end of a file as an error instead of as the end of the track. A file that ends a little short is then filled with silence to its declared length. |
 | `requires_content_length` | The device stops or loops the audio of a stream without a length. |
