@@ -37,6 +37,8 @@ export interface StageView {
   /** What the stage does. For a skipped or changed stage: why, for this scenario. */
   text: string;
   status: StageStatus;
+  /** Whether the text is about this scenario, rather than what the stage always does. */
+  specific: boolean;
   /** A side note that does not change the path. */
   note?: string;
   /** What the stage hands on; none for a skipped stage. */
@@ -44,6 +46,9 @@ export interface StageView {
   /** What travels on the hop after the stage: what the last stage that runs handed on. */
   hop?: Bytes;
 }
+
+/** A stage before the path knows whether its text is about the scenario. */
+type Stage = Omit<StageView, "specific">;
 
 export interface PathView {
   stages: StageView[];
@@ -174,7 +179,7 @@ export function resolvePath(s: Scenario): PathView {
     );
   }
 
-  const stages: StageView[] = [
+  const stages: Stage[] = [
     queueStage(live),
     providerStage(live),
     decodeStage(live),
@@ -191,7 +196,11 @@ export function resolvePath(s: Scenario): PathView {
   }
 
   return {
-    stages,
+    // the queue stream and the output are where the scenarios part, so their text always counts
+    stages: stages.map((stage) => ({
+      ...stage,
+      specific: stage.status !== "runs" || stage.id === "stream" || stage.id === "output",
+    })),
     speaker: speakers[s.speaker],
     summary: summarize(s, radio, live, flow, crossfades, pcm, hasLength),
     notes,
@@ -212,7 +221,7 @@ export function segments(text: string): { code: boolean; text: string }[] {
 
 // player_queues/controller.py play_media; players/audio_sources.py select_source: a live
 // source plays on the player independently of its queue (players README, Audio sources).
-function queueStage(live: boolean): StageView {
+function queueStage(live: boolean): Stage {
   const stage = {
     id: "queue",
     title: "Queue",
@@ -236,7 +245,7 @@ function queueStage(live: boolean): StageView {
 
 // streams/audio.py get_stream_details and stream_sources.py rank_stream_sources;
 // models/media_capabilities.py AudioSourceMixin for a live source.
-function providerStage(live: boolean): StageView {
+function providerStage(live: boolean): Stage {
   const stage = { id: "provider", title: "Music provider", out: "source" as const };
   if (live) {
     return {
@@ -256,7 +265,7 @@ function providerStage(live: boolean): StageView {
 
 // streams/audio.py get_media_stream (acquire_stream_slot) and get_audio_source_stream: a live
 // source passes its PCM on, with ffmpeg only when the format differs.
-function decodeStage(live: boolean): StageView {
+function decodeStage(live: boolean): Stage {
   const stage = { id: "decode", title: "Decode", out: "pcm" as const };
   if (live) {
     return {
@@ -277,7 +286,7 @@ function decodeStage(live: boolean): StageView {
 // streams/audio_buffer.py get_buffer: ROLLING without a duration or seek, else SEEKABLE;
 // start_analysis hands the buffer to the analysis providers. streams/audio.py
 // get_queue_item_stream: a live source bypasses the buffer.
-function bufferStage(radio: boolean, live: boolean): StageView {
+function bufferStage(radio: boolean, live: boolean): Stage {
   const stage = { id: "buffer", title: "Audio buffer" };
   if (live) {
     return {
@@ -308,7 +317,7 @@ function bufferStage(radio: boolean, live: boolean): StageView {
 
 // streams/audio.py get_queue_item_stream: filters apply when the buffer is read;
 // get_audio_source_stream: no normalization, fades or speed shift for a live source.
-function processingStage(live: boolean): StageView {
+function processingStage(live: boolean): Stage {
   const stage = { id: "processing", title: "Item processing", code: ["get_queue_item_stream"] };
   if (live) {
     return {
@@ -334,7 +343,7 @@ function queueStreamStage(
   live: boolean,
   flow: boolean,
   crossfades: boolean,
-): StageView {
+): Stage {
   const stage = { id: "stream", title: "Queue stream" };
   if (live) {
     return {
@@ -405,7 +414,7 @@ function outputStage(
   pcm: boolean,
   hasLength: boolean,
   crossfades: boolean,
-): StageView {
+): Stage {
   if (pcm) {
     return {
       id: "output",
