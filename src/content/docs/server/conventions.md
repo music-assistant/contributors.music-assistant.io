@@ -50,7 +50,7 @@ Text a user sees lives in a `strings.json`: the shared one in `music_assistant/`
 
 `scripts/build_translations.py` combines every `strings.json` into `translations/en.json`, which the translators work from. The `check_config_entries` and `check_translatable_labels` hooks fail on text written in code.
 
-When a text says the same as a shared one, reuse it instead of writing it again: set its value to `[%key:common::config_entries::password::label%]`, the key of the shared text with `::` between the parts. Translators then get nothing new to translate, and every language shows the shared text. The build fails on a reference to a text that does not exist.
+When a text says the same as a shared one, reuse it instead of writing it again: set its value to `[%key:common::config_entries::password::label%]`, the key of the shared text with `::` between the parts. Translators then get nothing new to translate. Each language shows its translation of the shared text; a language without one shows a translation the key already had, or else the English text. The build fails on a reference to a text that does not exist.
 
 ## The usage policy
 
