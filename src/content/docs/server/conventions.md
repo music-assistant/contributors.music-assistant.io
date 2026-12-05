@@ -50,6 +50,8 @@ Text a user sees lives in a `strings.json`: the shared one in `music_assistant/`
 
 `scripts/build_translations.py` combines every `strings.json` into `translations/en.json`, which the translators work from. The `check_config_entries` and `check_translatable_labels` hooks fail on text written in code.
 
+When a text says the same as a shared one, reuse it instead of writing it again: set its value to `[%key:common::config_entries::password::label%]`, the key of the shared text with `::` between the parts. Translators then get nothing new to translate. Each language shows its translation of the shared text; a language without one shows a translation the key already had, or else the English text. The build fails on a reference to a text that does not exist or is itself a reference.
+
 ## The usage policy
 
 Music Assistant streams music to your own speakers; it is not a way to download or keep copies of it. Some guards exist only for that reason and must stay: the read-rate pacing on the stream endpoints, background audio analysis only on local files, and the artist tracks listing that stays empty for a provider without an artist tracks endpoint. The [usage policy](https://github.com/music-assistant/.github/blob/main/USAGE_POLICY.md) and [Streaming rules](/providers/streaming-rules/) explain what a provider must and must not do.
