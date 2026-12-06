@@ -37,7 +37,7 @@ async def setup(
 
 The set of `ProviderFeature` values you pass to the constructor says what your provider can do. The server only calls a method when its feature is in the set: `search()` for `SEARCH`, `get_library_tracks()` and `get_track()` for `LIBRARY_TRACKS`, `get_artist_albums()` for `ARTIST_ALBUMS`. The demo provider names the feature at every method. Do not override the `supported_features` property.
 
-`provides` in the [manifest](/providers/manifest/) lists the media types a user looks for your provider under, whatever its config, such as `["podcast", "audiobook"]` for an audiobook server or `["radio"]` for a radio directory. The Marketplace filters on it before the provider is loaded; what the provider does at runtime always comes from its code. A test fails when a built-in provider lists a media type it has no method for.
+`provides` in the [manifest](/providers/manifest/) lists the media types a user looks for your provider under, such as `["podcast", "audiobook"]` for an audiobook server or `["radio"]` for a radio directory. Leave out a media type that depends on the user's account. A provider that the user sets up for one kind of content, such as a folder of music or of audiobooks, lists every kind it can be set up for. The Marketplace filters on it before the provider is loaded; what the provider does at runtime always comes from its code. A test fails when a built-in provider lists a media type it has no method for.
 
 ## Library sync
 
