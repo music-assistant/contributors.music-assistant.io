@@ -47,7 +47,7 @@ flowchart LR
 
 A player that is built around files wants the length of a track up front. It pauses, resumes and seeks by asking for a part of the file. The server answers such a file with a `Content-Length` and `Accept-Ranges: bytes`, and a `Range` request with a `206` and that part.
 
-A stream without a length is one response, with no parts to ask for. The device cannot seek in it by itself, so a seek from Music Assistant starts a new playback at the position. Some devices ask for the whole item again after a pause. Some players stop or loop the audio when a stream has no length at all. Their protocol sets `requires_content_length`: every stream whose length is not known then declares a length it never reaches, and the server closes it when its audio ends. A file and an announcement are sent with their real length.
+A stream without a length is one response, with no parts to ask for. The device cannot seek in it by itself, so a seek from Music Assistant starts a new playback at the position. Some devices ask for the whole item again after a pause. Some players stop or loop the audio when a stream has no length at all. Their protocol sets `requires_content_length`: every stream whose length is not known then declares a length it never reaches. When its audio ends, the server keeps it open until the player has played out what it received, and then closes it. A file and an announcement are sent with their real length.
 
 ## Why WAV and MP3 can be a file and FLAC cannot
 
@@ -62,7 +62,7 @@ The file is virtual: each request for a part gets an encode of its own, read fro
 FLAC gets one of two things instead:
 
 - **A stream without a length.** This is what every player gets in FLAC unless it declares otherwise.
-- **An HLS stream**, for a player whose playable formats name `Delivery.HLS` for FLAC (`HLS_CODECS` in `controllers/streams/hls_stream.py`). The item goes out as a playlist of segments of FLAC in fragmented MP4. The playlist declares the length, and the player pauses, resumes and seeks by asking for a segment. The size of a segment does not have to be known before it is encoded. The [Sonos](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/sonos/player.py) and [Bluesound](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/bluesound/player.py) providers declare it, in `playable_formats`.
+- **An HLS stream**, for a player whose playable formats name `Delivery.HLS` for FLAC (`HLS_CODECS` in `controllers/streams/hls_stream.py`). The item goes out as a playlist of segments of FLAC in fragmented MP4. The playlist declares the length, and the player pauses, resumes and seeks by asking for a segment. The size of a segment does not have to be known before it is encoded. The [Sonos](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/sonos/player.py), [Bluesound](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/bluesound/player.py) and [Google Cast](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/chromecast/player.py) providers declare it, in `playable_formats`.
 
 The ways a format names are the only ways that player gets the codec. A player that takes FLAC only as HLS gets every stream without a length in FLAC as a live HLS stream: the flow stream, a radio station, a live source, and an item that cannot declare its length. The flow stream and such an item then wait for the player, which resumes a pause by itself (`StreamsController.pauses_in_place`); for a radio station or a live source a pause is a stop. Where a stream can only go out without a length, such as the stream of a universal group, a player that does not take its codec that way gets its uncompressed level instead (`PlayerProtocol.deliverable_codec`).
 
@@ -72,7 +72,7 @@ A track, a podcast episode or an audiobook stays a stream without a length, even
 
 - Its duration is not known.
 - It plays at another playback speed.
-- Its source cannot seek, it starts with a fade-in, or it declares a tail overlap.
+- Its source cannot seek, or it declares a tail overlap. A fade-in does not count: an item that goes out as a file or an HLS stream plays without one.
 - It is a podcast episode whose source has not told how long its audio is.
 - As WAV it would pass the size a WAV header can count.
 
@@ -100,7 +100,7 @@ These properties of [`PlayerProtocol`](https://github.com/music-assistant/server
 ## Pacing
 
 > [!WARNING]
-> A file and an HLS stream are paced like every other stream. After a head start, a player gets audio it was not sent before only a little faster than it plays, however it asks for the parts. This pacing exists because of the usage policy: see [Guards that must stay](/architecture/playback/#guards-that-must-stay).
+> A file and an HLS stream are paced by an allowance: after a head start, a player gets audio it was not sent before only a little faster than it plays, however it asks for the parts. An HLS stream holds each request for a segment until the allowance has room for it and the segment starts within 30 seconds of where the player is estimated to play. This pacing exists because of the usage policy: see [Guards that must stay](/architecture/playback/#guards-that-must-stay).
 
 ## Read deeper
 

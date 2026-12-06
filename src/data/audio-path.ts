@@ -403,7 +403,7 @@ function queueStreamStage(
 }
 
 // streams/controller.py resolve_stream_url, item_delivery, _streams_as_hls; the output step in
-// serve_queue_item_stream and serve_queue_flow_stream (get_player_output_plan,
+// _item_stream_audio for an item and _player_encode for the flow stream (get_player_output_plan,
 // output_pacing_args); file_stream.py, hls_stream.py, live_hls_stream.py, mixed_track.py.
 // A provider that takes PCM: get_stream, and get_player_output_plan in airplay/stream_session.py
 // and sendspin/playback.py.
@@ -441,7 +441,7 @@ function outputStage(
 }
 
 // streams/controller.py _can_be_served_in_parts: a known duration, normal speed, a source that
-// can seek, no fade-in and no tail overlap.
+// can seek and no tail overlap; item_delivery drops the fade-in of an item it serves in parts.
 const LENGTH_UNKNOWN =
   "A track whose length cannot be declared up front, such as one at another playback speed, gets a stream without a length instead.";
 
