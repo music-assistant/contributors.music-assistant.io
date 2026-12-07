@@ -27,7 +27,7 @@ Pick a scenario to see which stages the audio passes through, what travels betwe
    - A speaker that **fetches a URL** gets one from `resolve_stream_url`, on the stream server of the streams controller. When it asks for that URL, a final ffmpeg step applies the player's DSP, encodes to the format the speaker wants, and paces the output.
    - A provider that **takes PCM** calls `mass.streams.get_stream` and gets processed PCM without the output step. It applies the player's DSP itself (`get_player_output_plan`) and sends the audio over its own protocol.
 
-The stream server is a separate HTTP server (port 8097 by default) without authentication or TLS, because many speakers cannot handle either. Each stream URL carries a session id that the server checks instead.
+The stream server is a separate HTTP server (port 8097 by default) without authentication or TLS, because many speakers cannot handle either. Instead, the URLs of a queue, a live audio source and a live announcement carry a session id. The server answers them only while that session lasts. An announcement URL names only its player, and works only while an announcement for that player is in progress. A route that a provider adds with `mass.streams.register_dynamic_route` gets no check from the server: its handler has to check each request itself.
 
 ## Single item or flow mode
 
