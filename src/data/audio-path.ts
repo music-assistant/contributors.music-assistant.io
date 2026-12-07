@@ -146,7 +146,7 @@ export function resolvePath(s: Scenario): PathView {
   // only a track is crossfaded.
   const crossfades = track && s.crossfade === "on" && !refused;
   const pcm = s.speaker === "pcm";
-  // streams/controller.py item_delivery: only the item stream of a track (FILE_MEDIA_TYPES) can
+  // streams/delivery.py item_delivery: only the item stream of a track (FILE_MEDIA_TYPES) can
   // be a file or an HLS stream with its length. The flow stream never is. The track itself must
   // allow it too (_can_be_served_in_parts), which the texts say rather than model.
   const hasLength = track && !flow;
@@ -402,11 +402,11 @@ function queueStreamStage(
   };
 }
 
-// streams/controller.py resolve_stream_url, item_delivery, _streams_as_hls; the output step in
-// _item_stream_audio for an item and _player_encode for the flow stream (get_player_output_plan,
-// output_pacing_args); file_stream.py, hls_stream.py, live_hls_stream.py, mixed_track.py.
-// A provider that takes PCM: get_stream, and get_player_output_plan in airplay/stream_session.py
-// and sendspin/playback.py.
+// streams/controller.py resolve_stream_url; delivery.py item_delivery and streams_as_hls; the
+// output step in _encode_item_stream for an item and _player_encode for the flow stream
+// (get_player_output_plan, output_pacing_args); file_stream.py, hls_stream.py,
+// live_hls_stream.py, mixed_track.py. A provider that takes PCM: get_stream, and
+// get_player_output_plan in airplay/stream_session.py and sendspin/playback.py.
 function outputStage(
   s: Scenario,
   live: boolean,
@@ -440,7 +440,7 @@ function outputStage(
   };
 }
 
-// streams/controller.py _can_be_served_in_parts: a known duration, normal speed, a source that
+// streams/delivery.py _can_be_served_in_parts: a known duration, normal speed, a source that
 // can seek and no tail overlap; item_delivery drops the fade-in of an item it serves in parts.
 const LENGTH_UNKNOWN =
   "A track whose length cannot be declared up front, such as one at another playback speed, gets a stream without a length instead.";
