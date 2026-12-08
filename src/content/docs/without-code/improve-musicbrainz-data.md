@@ -59,6 +59,16 @@ A link on a release also helps match the album's tracks. When the release links 
 
 Single tracks can have a link too. Open the recording on MusicBrainz, select **Edit**, and add the track's link under **External links** (for example `https://open.spotify.com/track/...`). Music Assistant checks a track's links before its ISRC code, so this identifies the track even when its title differs from MusicBrainz. It is most useful for a track that has no ISRC code. It takes one edit per track, so ISRC codes are usually the quicker way for a whole album.
 
+## Merge duplicate releases
+
+MusicBrainz sometimes has the same album twice, as two releases with the same tracks and barcode. When your service's album link is on both, Music Assistant cannot tell which one is your album. It uses neither, so the album is often not identified at all.
+
+1. Search MusicBrainz for the album and open its release group. It lists every release of the album.
+2. Compare the releases that have your service's link. If the tracks, lengths, barcode, country and date are the same, they are duplicates. If they differ, they are different editions: remove the link from the release that is not your album instead.
+3. Select the duplicates in the release group's list and select **Add selected releases for merging**.
+4. On the merge page, choose the release to keep, usually the one with more data, and the merge strategy **Merge mediums and recordings**.
+5. Submit the edit.
+
 ## Move a link to the right artist
 
 When a streaming link of an artist is on the wrong artist's MusicBrainz page, or is missing, Music Assistant can match the artist to the wrong artist and show that artist's biography and photos. See <a href="https://www.music-assistant.io/faq/troubleshooting/#an-artist-shows-the-biography-or-photos-of-another-artist" target="_blank" rel="noopener noreferrer">An artist shows the biography or photos of another artist</a> for how to spot it and what to do in Music Assistant after your edit.
