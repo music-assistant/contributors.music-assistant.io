@@ -219,11 +219,13 @@ dev mode do not load your copy: the server already has a provider by that name.
 [Moved Providers](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/community_catalog/README.md#moved-providers)
 in the community catalog README explains the move and the check that guards it.
 
-**Providers without a maintainer.** A built-in provider whose maintainer no longer follows up, and
-that nobody else takes over, is parked in
-[unmaintained-providers](https://github.com/music-assistant/unmaintained-providers) and keeps being
-released through the community catalog. To take it over, say so on its issue "looking for a
-maintainer"; you then release it from your own repository under the same domain.
+**Providers without a maintainer.** A provider in the server whose maintainer no longer follows
+up, and that nobody else takes over, gets the stage `unmaintained`. Twelve weeks later the team
+moves it to [unmaintained-providers](https://github.com/music-assistant/unmaintained-providers),
+where it keeps being released through the community catalog.
+[A provider without a maintainer](/start/how-the-project-is-organized/#a-provider-without-a-maintainer)
+has the steps. To take over one that has moved, say so on its issue "looking for a maintainer"
+there; you then release it from your own repository under the same domain.
 
 ## What the nightly test reports
 
