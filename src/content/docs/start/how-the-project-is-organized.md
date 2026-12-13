@@ -28,7 +28,7 @@ You become the maintainer of a provider at your own request, or because the team
 
 - **Add a provider to the server.** You are listed in its `codeowners` and maintain it. [Build a provider](/providers/) says what that asks.
 - **Join an existing provider.** Open a pull request that adds you to its `codeowners` and ask the current codeowners in it. A core maintainer approves once they agree, or when they do not answer.
-- **Take over a provider without a maintainer.** Those providers live in [unmaintained-providers](https://github.com/music-assistant/unmaintained-providers). Open an issue there for the one you want; you then release it from a repository of your own through the community catalog.
+- **Take over a provider without a maintainer.** While the provider is still in the server, say so on its "is looking for a maintainer" issue in the [server repository](https://github.com/music-assistant/server/issues?q=is%3Aissue%20is%3Aopen%20in%3Atitle%20%22is%20looking%20for%20a%20maintainer%22) and open a pull request that adds you to its `codeowners`. A provider that has already moved lives in [unmaintained-providers](https://github.com/music-assistant/unmaintained-providers). Open an issue there for the one you want; you then release it from a repository of your own through the community catalog.
 
 You become a core maintainer by invitation of the core maintainers, after a track record of good pull requests, reviews or care for a provider.
 
@@ -47,7 +47,19 @@ The project's bots use `codeowners`:
 
 To take bug reports somewhere other than the support repository, set `support_url` in the [manifest](/providers/manifest/). You can also move your provider out of the server to a repository of your own, and release it through the community catalog when you want, see [Building a provider](/providers/building-a-provider/).
 
-To step back, say so on Discord or open a pull request that removes you from `codeowners`. The team then looks for a new maintainer. A provider that nobody takes over goes to [unmaintained-providers](https://github.com/music-assistant/unmaintained-providers): it keeps getting fixes, but no new features.
+To step back, say so on Discord. When others maintain the provider with you, a pull request that removes you from `codeowners` is enough.
+
+## A provider without a maintainer
+
+When a provider in the server is left without a maintainer, the team looks for a new one:
+
+1. The team opens an issue in the server repository that says the provider "is looking for a maintainer".
+2. When nobody comes forward, the team sets the `stage` in the provider's manifest to `unmaintained`. The app then marks the provider as unmaintained. The manifest keeps its last code owners.
+3. Twelve weeks later the team moves the provider to [unmaintained-providers](https://github.com/music-assistant/unmaintained-providers). There it is released through the community catalog and keeps getting fixes, but no new features.
+
+The issue [Unmaintained providers and when they move](https://github.com/music-assistant/server/issues?q=is%3Aissue%20is%3Aopen%20in%3Atitle%20%22Unmaintained%20providers%20and%20when%20they%20move%22) in the server repository lists these providers with the date each one moves.
+
+You can take over such a provider at any point, see [Become a maintainer](#become-a-maintainer). Before the move, your pull request also sets the `stage` back.
 
 ## How the project decides what gets built
 
