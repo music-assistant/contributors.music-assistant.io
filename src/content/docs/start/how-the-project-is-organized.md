@@ -65,7 +65,7 @@ You can take over such a provider at any point, see [Become a maintainer](#becom
 
 The [project board](https://github.com/orgs/music-assistant/projects/2) holds all the work that gets done: what comes from the roadmap, technical upkeep, and features, which come from the feature requests. The team decides what goes on it and in which order.
 
-- **Feature requests** are discussions in [Feature requests and ideas](https://github.com/orgs/music-assistant/discussions/categories/feature-requests-and-ideas). Votes and use cases show what people need, see [Suggest a feature](/without-code/feature-requests/).
+- **Feature requests** are discussions in [Feature requests and ideas](https://github.com/orgs/music-assistant/discussions/categories/feature-requests-and-ideas). The team sets priorities by the votes on the opening post of each request, and the use cases show what people need, see [Suggest a feature](/without-code/feature-requests/). A feature that a contributor builds is weighed the same way.
 - **Polls** in [Feature polls](https://github.com/orgs/music-assistant/discussions/categories/feature-polls) ask which music services and players to support next.
 - **The items on the board** are issues in the [backlog repository](https://github.com/music-assistant/backlog), which the team opens. Do not open issues there yourself.
 

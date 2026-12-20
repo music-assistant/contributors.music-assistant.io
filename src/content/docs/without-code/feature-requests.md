@@ -13,7 +13,7 @@ Most ideas have been suggested before. Search the [feature requests and ideas](h
 
 ## Support an existing request
 
-- **Upvote it.** The votes show which requests many people want.
+- **Upvote the opening post.** The team counts the votes on the post that starts the discussion. An upvote on a comment does not count toward the request.
 - **Add your use case, not "+1".** Say what you want to do, with which music service or player, and why the current options don't work for you. One good use case is worth more than ten "+1" comments.
 
 ## Write a new request
@@ -28,7 +28,9 @@ Requests to download, export or archive music are closed, as the [usage policy](
 
 ## What happens to requests
 
-Not every request is built. Music Assistant is made by a small team and by contributors in their spare time, and a request is built when someone picks it up. The votes help them choose. What is being worked on is on the [project board](https://github.com/orgs/music-assistant/projects/2). Want a feature badly and can code? Mention it on [Discord](https://discord.gg/kaVm8hGpne) before you start, and see [Your first contribution](/start/first-contribution/).
+Not every request is built. Music Assistant is made by a small team and by contributors in their spare time. The team watches the votes on the opening post of each request and uses them to set priorities: the requests with the most votes are the first ones considered for the [project board](https://github.com/orgs/music-assistant/projects/2), which shows what is being worked on.
+
+Want a feature badly and can code? You can build it yourself and open a pull request. The team still weighs how many people want the change before it is merged, so link the feature request in your pull request, or start one. Mention it on [Discord](https://discord.gg/kaVm8hGpne) before you start, and see [Your first contribution](/start/first-contribution/).
 
 ## Join the feedback squad
 
