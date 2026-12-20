@@ -10,6 +10,7 @@ This page follows a pull request on the server from the first idea to the releas
 ## Before you start
 
 - **A larger change?** Talk about it on [Discord](https://discord.gg/kaVm8hGpne) first. A short chat can save you a pull request that goes in a different direction from the project.
+- **A new feature?** You are welcome to build it, but the team still weighs the demand for it before it is merged. Link its discussion in [Feature requests and ideas](https://github.com/orgs/music-assistant/discussions/categories/feature-requests-and-ideas) in the pull request, or start one, so reviewers can see who wants it.
 - **A new provider?** Read [Build a provider](/providers/) first. The community catalog may suit it better than the server.
 - **Using AI tools?** The [AI policy](https://github.com/music-assistant/.github/blob/main/AI_POLICY.md) applies, see [Contribute with AI tools](/start/ai-tools/).
 - **Keep it small.** One pull request changes one thing. Small pull requests are reviewed fastest.
