@@ -33,6 +33,22 @@ When Music Assistant cannot find something on MusicBrainz, it often writes a hin
 | `MusicBrainz links album "..." on <service> to release ..., but the lengths of tracks ... (counted across discs) differ; if <service> plays another version, remove the link from the release` | Debug | The tracks are still matched, because the release links the album. Compare the listed tracks with the release. If the service has another version, such as a remaster, move the link to the right release, or [add that version with Harmony](#add-a-missing-album-with-harmony). |
 | `Album "..." on <service> has the track count of MusicBrainz release ..., but the lengths of tracks ... (counted across discs) differ; it may be another edition on <service> or a wrong length on MusicBrainz, compare with another service` | Debug | Only the tracks whose length agrees and whose title or ISRC code matches are linked, because the release does not link the album. Compare the listed lengths with another service. If MusicBrainz has a wrong length, fix it. If the service has the same version, [add its streaming link](#add-streaming-links) to the release. If it has another version, [add that version with Harmony](#add-a-missing-album-with-harmony). |
 
+### Hints for classical music
+
+These hints are for the albums, tracks and works of the Classical view.
+
+| Hint in the log | Log level | What to do |
+|:--|:--|:--|
+| `Album "..." (barcode ...) is not on MusicBrainz, add it for example with Harmony: ...`<br />`Album "..." is not on MusicBrainz, add it for example with Harmony: ...` | Info | The link opens Harmony with the album filled in. See [Add a missing album with Harmony](#add-a-missing-album-with-harmony). |
+| `Album "..." (barcode ...) is on MusicBrainz as release "...", but its title differs, so it is not used; correct the release or the album's tags: ...` | Info | The barcode matches, but the title or the first artist does not. Open the release from the hint. If it is your album, correct the title or artist on MusicBrainz or in your tags. For an album from a streaming service, you can also [add its link](#add-streaming-links) to the release. |
+| `Classical tracks of album "..." are not linked to a work on MusicBrainz (... of ...), link their recordings to their works: ...` | Info | The link opens the relationship editor of the release. See [Link a recording to its work](#link-a-recording-to-its-work). |
+| `Track "..." stays on work "...", while MusicBrainz links its recording to "..."; check the work tags of the file or the work link of the recording: ...` | Info | Your file and MusicBrainz name different works. When MusicBrainz is right, tag the file again. When your file is right, correct the work link of the recording. |
+| `MusicBrainz work "..." looks like a part of "..." but is not linked to it, add its "part of" relationship, or merge it into the same part listed there; its other parts may need the same: ...` | Info | See [Put the movements under their work](#put-the-movements-under-their-work). |
+| `Composer "..." is not on MusicBrainz through <link>, add <link> to their MusicBrainz page: ...` | Info | [Add the streaming link](#add-streaming-links) to the composer's MusicBrainz page. |
+| `Classical track "..." is not linked to a work on MusicBrainz, link its recording to its work: ...` | Debug | The same as the album hint above, for one track. |
+| `Recording of "..." names no performers on MusicBrainz, add them: ...` | Debug | See [Add the performers of a recording](#add-the-performers-of-a-recording). |
+| `Performer "..." of "..." is probably MusicBrainz artist "...", add <link> to their MusicBrainz page: ...` | Debug | Check that both are the same person or group, then [add the streaming link](#add-streaming-links). |
+
 ## Add a missing album with Harmony
 
 [Harmony](https://harmony.pulsewidth.org.uk) reads an album from Spotify, Tidal, Qobuz, Deezer, Apple Music and other services, and fills in the MusicBrainz "Add release" form for you. It also adds the album's streaming links, barcode and ISRC codes.
@@ -113,6 +129,50 @@ For classical music, a recording needs a link to the work it performs. This give
 3. For a movement, link the recording to the movement's work. The movement work should itself be a part of the main work.
 4. Submit the edit.
 
+Search for the work before you create a new one. Most well-known works are already on MusicBrainz, with all their movements.
+
+Some works are on MusicBrainz in several versions, such as the general work and one edition of it. Link all recordings of one performance to the movements of the same version. Otherwise Music Assistant shows one performance under two works with the same name.
+
+## Put the movements under their work
+
+Music Assistant takes the list of movements, and the acts and arias of an opera, from the parts of a work on MusicBrainz. A movement that is not a part of its work shows up as a work of its own.
+
+1. Open the main work on MusicBrainz and look at the parts it lists.
+2. If the same movement is already listed there, merge your movement's work into it.
+3. If it is not listed, open the movement's work, select **Edit**, and add a **parts** relationship to the main work.
+4. Check that the parts of the main work are in the right order, then submit the edit.
+
+## Add the performers of a recording
+
+Music Assistant reads the conductor, orchestra, choir and soloists of a classical recording from its relationships on MusicBrainz, and also the year it was recorded.
+
+1. Open the release on MusicBrainz and select **Edit relationships**.
+2. Select the tracks the performers play on.
+3. Add a relationship from the recordings to each artist, such as conductor, orchestra, or instrument with the instrument they play.
+4. If you know when it was recorded, add the date to these relationships.
+5. Name your source, such as the booklet, and submit the edit.
+
+## Merge duplicate recordings
+
+The same performance is often released many times, and MusicBrainz sometimes has a separate recording for each release. One copy can then have the performers and the work while the other has nothing. Merging them gives both releases the same details.
+
+1. Make sure it is the same performance. The performers, the year and the length should agree.
+2. Open each recording on MusicBrainz and select **Merge** in the sidebar.
+3. When all copies are in the list, choose the recording to keep, usually the one with more data.
+4. Submit the edit.
+
+Do not merge a live recording with a studio recording, or two different performances by the same artists.
+
+## Add another spelling of a composer's name
+
+Composers are spelled in many ways, such as Tchaikovsky and Tschaikowsky. Music Assistant joins a spelling to the right composer when MusicBrainz lists it as an alias of that composer and of nobody else.
+
+1. Open the composer on MusicBrainz and select the **Aliases** tab.
+2. If the spelling is missing, select **Add a new alias**.
+3. Enter the name and submit the edit.
+
+Do not add a family name on its own, such as Bach or Strauss, because several composers share it.
+
 ## Tag your local files with Picard
 
 [MusicBrainz Picard](https://picard.musicbrainz.org) writes the MusicBrainz IDs into your files, which is the most reliable way for Music Assistant to recognize them.
@@ -137,6 +197,7 @@ Not right away.
 - **Refresh item** on an artist asks MusicBrainz again which artist its link belongs to, without waiting for a kept answer to expire.
 - Some edits go to a vote, which can take up to 7 days before the edit is applied.
 - Items that were not found are looked up again later on their own. Use **Update metadata** on an album or artist to try again sooner.
+- For classical music, use **Update metadata** on the album after you change a recording, and **Refresh item** on the work after you change a work or its parts.
 
 > [!NOTE]
 > Only add data you can check, such as the album cover, the streaming service or the booklet. Read the [MusicBrainz style guidelines](https://musicbrainz.org/doc/Style) before bigger edits, and the [classical style guide](https://musicbrainz.org/doc/Style/Classical) for classical releases.
