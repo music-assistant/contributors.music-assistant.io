@@ -17,6 +17,7 @@ Each part of Music Assistant is its own project on Lokalise, with its own sign-u
 | [Server](https://app.lokalise.com/public/264744796a2c5fd1b48fb5.28236063/) | Text that comes from the server |
 | [Mobile app](https://app.lokalise.com/public/695520566a0e9085a45b61.13739013/) | The Android and iOS app |
 | [Desktop app](https://app.lokalise.com/public/701408876a3161720d8f59.60695778/) | The desktop app |
+| [Apple TV app](https://app.lokalise.com/public/475658186b2b87925e6245.48689318/) | The Apple TV app |
 
 Not sure? Start with the frontend: every user sees it.
 
@@ -29,7 +30,7 @@ Not sure? Start with the frontend: every user sees it.
 
 ## What to watch
 
-- **Placeholders.** Text in curly braces, such as `{count}` or `{name}`, is replaced by the app with a number or a name. Keep it exactly as it is, and move it to wherever it belongs in your sentence.
+- **Placeholders.** Text in curly braces, such as `{count}` or `{name}`, is replaced by the app with a number or a name. In the mobile and Apple TV apps a placeholder starts with a percent sign, such as `%1$s` or `%lld`. Keep it exactly as it is, and move it to wherever it belongs in your sentence.
 - **Context.** A short string may be a button or a menu item. If you are not sure where it appears, look it up in the app or ask on [Discord](https://discord.gg/kaVm8hGpne).
 
 ## When your translation ships
