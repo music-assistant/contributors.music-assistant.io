@@ -42,7 +42,7 @@ async def handle_page_request(self, request: web.Request, path: str) -> web.Stre
 
 Every page opens inside the app, under a header with the icon, the label and the instance name of your provider (and a "Community" label for a community provider). There is no setting for it. The app loads your page into a frame and answers its requests itself, so the same page works whether the app talks to the server directly, through Home Assistant or through Remote Access.
 
-The user can also open the page in its own window, from the menu in the header. You can send the user there yourself with a link with `target="_blank"` to one of your own paths. An older server or app opens a page in a tab, so a page changed for the app keeps working there.
+The user can also open the page in its own window, from the menu in the header. You can send the user there yourself with a link with `target="_blank"` to one of your own paths. An older Music Assistant release opens a page in a tab and the mobile app opens it in the browser, so a page changed for the app keeps working there.
 
 > [!NOTE]
 > A page that does not follow the rules below breaks in the app, and its maintainer has to fix it. The header's "Open in its own window" keeps it usable until then.
@@ -50,7 +50,7 @@ The user can also open the page in its own window, from the menu in the header. 
 ### What your page must do
 
 - Keep JavaScript and CSS inline. An external script or stylesheet, a web font and a `<link>` to one are blocked.
-- Load data with `fetch` from your own paths only. Resolve them against `document.baseURI`, the address of the page including its query, and never against `location`, which is `about:srcdoc` in the app. `fetch("api/state")` and `fetch("/api/state")` both reach `api/state` of your page.
+- Load data with `fetch` from your own paths only. Use relative paths such as `fetch("api/state")`, which resolve against `document.baseURI`, the address of the page including its query. Never build them from `location`, which is `about:srcdoc` in the app, and never start them with `/`: in the page's own window that goes to the server's root instead of your page.
 - Show images inline (`data:` or `blob:`), through `fetch` and `URL.createObjectURL`, or from an `https` address. An `<img src>` to one of your own paths does not load.
 - Use `history.pushState(state, "")` without a URL if you want the back button to step through your own views. A URL argument throws.
 - Poll for changes with plain requests.
@@ -83,7 +83,7 @@ In the app, `window.musicAssistant` exists. Check for it, since it is missing in
 
 ```js
 if (window.musicAssistant) {
-  musicAssistant.setTitle("Living room frame");
+  musicAssistant.setTitle("Story builder");
   const uris = await musicAssistant.pick({ mediaTypes: ["album"], multiple: true });
   if (uris.length) await fetch("add", { method: "POST", body: JSON.stringify({ uris }) });
   musicAssistant.toast("Added", "success");
