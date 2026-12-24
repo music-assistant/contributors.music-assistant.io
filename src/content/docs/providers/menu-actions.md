@@ -52,8 +52,37 @@ async def handle_menu_action(
 
 - The server checks only the kind of item in the `uri`, not that the item exists or belongs to your provider: look it up yourself.
 - `player_id` is `None` for an action that does not require a player.
-- Return nothing, or a `ConfigActionResult` with a `message` the app shows and an `open_url` it opens once. For a provider from the community catalog, only an `https` URL is opened. A `translation_key` translates the message from `config_actions` in your `strings.json`.
+- Return nothing, or a `ConfigActionResult` with a `message` the app shows and an `open_url` it opens once, or an `open_page` that opens your [page](/providers/pages/). For a provider from the community catalog, only an `https` URL is opened. A `translation_key` translates the message from `config_actions` in your `strings.json`.
 - Raise a `MusicAssistantError` to tell the user the action failed.
 - Register no command. Each instance of a provider with `multi_instance` gets the actions chosen for it.
+
+## Open your page
+
+A provider that declares a [page](/providers/pages/) can answer `open_page` instead of `open_url`: a path relative to the page's root, with a query if you want, that the app opens inside the app. A provider setting action can answer it too. Put the item in the query and read it in `handle_page_request()` or in the page:
+
+```python
+from urllib.parse import quote
+
+return ConfigActionResult(open_page=f"item?uri={quote(uri)}")
+```
+
+```python
+# in handle_page_request
+uri = request.query.get("uri", "")
+```
+
+```js
+// in the page
+const uri = new URL(document.baseURI).searchParams.get("uri");
+```
+
+The server drops `open_page` with a warning in the log when:
+
+- the provider declares no page, or the user does not hold its scope;
+- the value is not relative: it has a scheme or starts with `/` or `\`;
+- it holds a `..` segment, or an encoded slash (`%2f` or `%5c`) in the path;
+- it answers an action of a player's settings, which opens no page.
+
+An app that does not know `open_page` ignores it and shows the message only.
 
 The demo plugin, [`_demo_plugin_provider`](https://github.com/music-assistant/server/tree/dev/music_assistant/providers/_demo_plugin_provider), has a complete example.
