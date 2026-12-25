@@ -58,7 +58,7 @@ async def handle_menu_action(
 
 ## Open your page
 
-A provider that declares a [page](/providers/pages/) can answer `open_page` instead of `open_url`: a path relative to the page's root, with a query if you want, that the app opens inside the app. A provider setting action can answer it too. Put the item in the query and read it in `handle_page_request()` or in the page:
+A provider that declares a [page](/providers/pages/) can answer `open_page` instead of `open_url`: a path relative to the page's root, with a query or a fragment if you want, that the app opens inside the app. A provider setting action can answer it too. Put the item in the query and read it in `handle_page_request()` or in the page:
 
 ```python
 from urllib.parse import quote

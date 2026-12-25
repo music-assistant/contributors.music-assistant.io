@@ -63,7 +63,7 @@ What the app sends on:
 
 Blocked in the app: a request to any other origin, `XMLHttpRequest`, `EventSource` and `WebSocket`, a classic form post (`<form method="dialog">` works), downloads, and the clipboard for reading (writing works). A page that needs a WebSocket or a stream sends the user to its own window with a `target="_blank"` link.
 
-A link to another path of your page opens that path in the app, and a link to another site opens in a tab. A page that leaves by setting `location.href` is removed and the user gets a Reload button.
+A link to another path of your page opens that path in the app, a link to a fragment (`#part`) scrolls to it, and a link to another site opens in a tab. A page that leaves by setting `location.href` is removed and the user gets a Reload button.
 
 ### Look like the app
 
@@ -93,7 +93,7 @@ if (window.musicAssistant) {
 | Call | What it does |
 |---|---|
 | `version` | `1`. |
-| `pick({ mediaTypes, multiple })` | Opens the app's search in a dialog and answers the chosen item URIs, or `[]` when the user cancels. `mediaTypes` are searchable types and default to track, album, artist and playlist. Look the URIs up in your provider. One picker at a time. |
+| `pick({ mediaTypes, multiple })` | Opens the app's search in a dialog and answers the chosen item URIs, or `[]` when the user cancels. `mediaTypes` are searchable types and default to track, album, artist and playlist. Look the URIs up in your provider. A call while the picker is open answers `[]`. |
 | `toast(message, type?)` | Shows a short message (200 characters at most). `type` is `info`, `success`, `warning` or `error`. At most one a second. |
 | `setTitle(text)` | Shows the text after the page's label in the header (80 characters at most). |
 | `openItem(uri)` | Opens the view of a Music Assistant media item. Only a media URI works, and it answers `false` for one it cannot open. |
