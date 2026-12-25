@@ -103,4 +103,4 @@ A page that works without `window.musicAssistant` also works in its own window a
 
 A menu action can open your page at a path: see [Menu actions](/providers/menu-actions/#open-your-page).
 
-The demo plugin, [`_demo_plugin_provider`](https://github.com/music-assistant/server/tree/dev/music_assistant/providers/_demo_plugin_provider), declares a one-line page.
+The demo plugin, [`_demo_plugin_provider`](https://github.com/music-assistant/server/tree/dev/music_assistant/providers/_demo_plugin_provider), has a complete example page: the theme, its own requests, the picker and an Open button for an item.
