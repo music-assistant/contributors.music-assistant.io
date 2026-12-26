@@ -21,7 +21,7 @@ flowchart LR
     WEB["webserver<br/>/ws and /api"]
     MASS["mass<br/>MusicAssistant"]
     CTRL["Core controllers<br/>music, players, player_queues, streams ..."]
-    PROV["Providers<br/>music, player, metadata, plugin, audio analysis"]
+    PROV["Providers<br/>music, player, metadata, plugin, audio analysis, auth"]
   end
   SVC["Music services and local files"]
   SPK["Speakers"]
@@ -45,7 +45,7 @@ Read it from left to right. Clients only talk to the server over its API, which 
 
 **Controllers own state.** Each core controller, such as `mass.music`, `mass.players` or `mass.player_queues`, owns one area and its data. Other code asks the controller instead of keeping its own copy.
 
-**Providers plug in.** A provider adds a music source, a way to reach speakers, a metadata source, audio analysis, or an extra feature (a plugin). Each one is a folder with a `manifest.json`; the ones that ship with the server live under `music_assistant/providers/`. The server loads it, and the controllers use it through a fixed base class.
+**Providers plug in.** A provider adds a music source, a way to reach speakers, a metadata source, audio analysis, a way to sign in, or an extra feature (a plugin). Each one is a folder with a `manifest.json`; the ones that ship with the server live under `music_assistant/providers/`. The server loads it, and the controllers use it through a fixed base class.
 
 **State changes travel as events.** When something changes, the owner calls `mass.signal_event` with an `EventType`. Controllers and connected clients subscribe to those events instead of polling.
 

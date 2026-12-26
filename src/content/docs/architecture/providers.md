@@ -18,6 +18,7 @@ Every provider subclasses `Provider` (`music_assistant/models/provider.py`) thro
 | `METADATA` | `MetadataProvider` | Images, descriptions, lyrics and other metadata for library items |
 | `PLUGIN` | `PluginProvider` | Anything else, such as an audio source a player can play, or an AI, speech or image engine |
 | `AUDIO_ANALYSIS` | `AudioAnalysisProvider` | Analysis of the audio of a track, such as beats, key or loudness |
+| `AUTH` | `AuthProvider` | A way to sign in, such as Home Assistant or an identity provider that speaks OpenID Connect |
 
 The core controllers also have a manifest, of type `CORE`. That is how their settings show up next to those of the providers.
 

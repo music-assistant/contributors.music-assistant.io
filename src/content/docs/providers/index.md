@@ -6,7 +6,7 @@ sidebar:
   order: 0
 ---
 
-A provider adds a music service, a kind of speaker, a source of metadata or a feature to Music Assistant. This section helps you pick the type and the place for yours, and build it.
+A provider adds a music service, a kind of speaker, a source of metadata, a way to sign in or a feature to Music Assistant. This section helps you pick the type and the place for yours, and build it.
 
 ## What you can work on
 
@@ -19,6 +19,7 @@ Each type has a base class in [`music_assistant/models/`](https://github.com/mus
 | `metadata` | `MetadataProvider` | Metadata the music sources leave out, such as artwork, biographies and lyrics, from an online source or local files. It does not change the original item. |
 | `plugin` | `PluginProvider` | A feature that works with the core, such as scrobbling, the AirPlay Receiver, AI and speech engines, or the Home Assistant connection. |
 | `audio_analysis` | `AudioAnalysisProvider` | Analysis of the audio of a track, such as beats, key or loudness. |
+| `auth` | `AuthProvider` | A way to sign in to Music Assistant, such as Home Assistant or an identity provider that speaks OpenID Connect. |
 
 You can also improve an existing provider: its `manifest.json` lists its maintainers in `codeowners`, where `@music-assistant` stands for the core maintainers.
 
@@ -32,7 +33,7 @@ You can also improve an existing provider: its `manifest.json` lists its maintai
 ## Start here
 
 1. Choose the place. For your own repository, start from the [community provider template](https://github.com/music-assistant/community-provider-template) (you need Docker and VS Code with Dev Containers). For the server, set it up first: see [Server](/server/).
-2. Read the page of your type: [music provider](/providers/music-provider/), [player provider](/providers/player-provider/), or [metadata, plugin and audio analysis providers](/providers/other-providers/). Each names the provider to start from: a demo provider, or for metadata an existing provider.
+2. Read the page of your type: [music provider](/providers/music-provider/), [player provider](/providers/player-provider/), or [metadata, plugin, audio analysis and auth providers](/providers/other-providers/). Each names the provider to start from: a demo provider, or for metadata an existing provider.
 3. Give your provider a folder with at least `__init__.py` and a [manifest](/providers/manifest/). Options come from `get_config_entries()` in code, a login or a pairing from a [setup flow](/providers/setup-flows/).
 
 ## The rules

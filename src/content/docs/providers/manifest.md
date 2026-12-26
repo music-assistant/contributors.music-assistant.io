@@ -26,7 +26,7 @@ The fields are those of `ProviderManifest` in the [models package](https://githu
 
 | Field | Type | What it is for |
 |---|---|---|
-| `type` | string | `music`, `player`, `metadata`, `plugin` or `audio_analysis`. |
+| `type` | string | `music`, `player`, `metadata`, `plugin`, `audio_analysis` or `auth`. |
 | `domain` | string | The unique id of the provider, such as `spotify`. In the server it matches the name of the folder. |
 | `name` | string | The name users see. |
 | `description` | string | One or two sentences users see. |

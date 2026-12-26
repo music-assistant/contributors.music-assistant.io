@@ -1,11 +1,11 @@
 ---
-title: Metadata, plugin and audio analysis providers
-description: What the metadata, plugin and audio analysis base classes ask of your code, and which providers to learn from.
+title: Metadata, plugin, audio analysis and auth providers
+description: What the metadata, plugin, audio analysis and auth base classes ask of your code, and which providers to learn from.
 sidebar:
   order: 5
 ---
 
-These three provider types each subclass a base class in [`music_assistant/models/`](https://github.com/music-assistant/server/tree/dev/music_assistant/models). As for a music provider, you pass a set of `ProviderFeature` values to the constructor, and the server only calls the methods of the features in it.
+These four provider types each subclass a base class in [`music_assistant/models/`](https://github.com/music-assistant/server/tree/dev/music_assistant/models). For the first three you pass a set of `ProviderFeature` values to the constructor, as for a music provider, and the server only calls the methods of the features in it.
 
 ## Metadata providers
 
@@ -62,3 +62,20 @@ Further:
 - Background scans only cover local files, because of the [usage policy](https://github.com/music-assistant/.github/blob/main/USAGE_POLICY.md). Leave that restriction in place.
 
 Start from [`_demo_audio_analysis_provider`](https://github.com/music-assistant/server/tree/dev/music_assistant/providers/_demo_audio_analysis_provider), and learn from [`loudness_analysis`](https://github.com/music-assistant/server/tree/dev/music_assistant/providers/loudness_analysis).
+
+## Auth providers
+
+An auth provider adds a way to sign in to Music Assistant that sends the browser elsewhere, such as Home Assistant or an identity provider that speaks OpenID Connect. Your provider verifies who signs in. The server does the rest: it keeps the pending sign-in, handles the callback, decides which user the identity belongs to and hands out the token.
+
+Subclass [`AuthProvider`](https://github.com/music-assistant/server/blob/dev/music_assistant/models/auth_provider.py) and implement:
+
+- `build_authorization_url()`: return the address the browser opens.
+- `complete_authorization()`: turn what comes back on the callback into a verified `ExternalIdentity`.
+
+Further:
+
+- Both raise a `LoginFlowError` with the translation key of the reason when they can not. The user sees its message, so details go to the log.
+- The label and the icon of the sign-in button, whether the sign-in works in the remote app and whether your provider creates users are optional members with a default.
+- You register nothing. An enabled auth provider loads before the server runs, and the login page shows its sign-in method while it is loaded and `sign_in_available` is true.
+
+There is no demo auth provider. Learn from [`oidc`](https://github.com/music-assistant/server/tree/dev/music_assistant/providers/oidc) (OpenID Connect) and [`hass_auth`](https://github.com/music-assistant/server/tree/dev/music_assistant/providers/hass_auth) (Home Assistant). [Adding New Authentication Providers](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/webserver/README.md#adding-new-authentication-providers) in the webserver README holds the contract.
