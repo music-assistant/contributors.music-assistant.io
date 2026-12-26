@@ -29,7 +29,7 @@ It also carries out the commands: `play_media()`, `stop()`, `pause()`, `volume_s
 
 To publish a change, set the `_attr_*` values and call `self.update_state()`. The player then derives its state from all its protocols and sends `PLAYER_UPDATED` when something changed.
 
-A protocol also declares what its device plays and how it takes a stream: its codecs, the playback methods it offers, and whether it fetches files. [How a speaker gets its audio](/architecture/stream-delivery/) explains these traits and when to set them.
+A protocol also declares what its device plays and how it takes a stream: its codecs, the playback methods it offers, and its playback quirks, such as that it fetches files. [How a speaker gets its audio](/architecture/stream-delivery/) explains these traits and when to set them.
 
 A device that plays 5.1 or 7.1 lists 6 or 8 next to 2 in the `channels` of each playable format it takes that layout in. Its player then offers those layouts in the **Output channel mode** setting. A stream in one of those formats arrives in the layout the user picks, stereo music included. The first player of the demo provider shows it. [The contract](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/players/README.md#what-a-provider-has-to-do) holds the channel order and says when a stream is stereo anyway, such as in a group.
 

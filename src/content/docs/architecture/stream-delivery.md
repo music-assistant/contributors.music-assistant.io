@@ -19,7 +19,7 @@ Three separate choices decide what such a speaker gets. Two are settings the use
 
 - **Playback method.** Track by track gives each queue item its own stream. The continuous stream is one stream for the whole queue (flow mode). [From play to sound](/architecture/playback/#single-item-or-flow-mode) describes the three methods.
 - **Playback quality.** A protocol gets its levels from the codecs it plays: each codec belongs to one level (`PlaybackQuality.from_codec`), and a level without a codec is listed as unavailable. Radio stations and live sources have their own settings, "Playback quality for radio" and "Playback quality for live sources". A podcast episode and an audiobook follow their source: one that is known to be lossy goes out in the compressed level.
-- **Delivery.** Only an item stream of a track, a podcast episode or an audiobook can be a file or an HLS stream with its length. The flow stream, a radio station and a live source are streams without a length.
+- **Delivery.** Only an item stream of a track, a podcast episode or an audiobook can be a file or an HLS stream with its length. The flow stream, a radio station and a live source are streams without a length. A user can only [try other playback quirks](#try-other-quirks-on-a-device) for a while.
 
 A provider that takes PCM, such as AirPlay or Sendspin, gets its audio from `mass.streams.get_stream` and sends it over its own transport. Delivery does not apply to it.
 
@@ -47,7 +47,7 @@ flowchart LR
 
 A player that is built around files wants the length of a track up front. It pauses, resumes and seeks by asking for a part of the file. The server answers such a file with a `Content-Length` and `Accept-Ranges: bytes`, and a `Range` request with a `206` and that part.
 
-A stream without a length is one response, with no parts to ask for. The device cannot seek in it by itself, so a seek from Music Assistant starts a new playback at the position. Some devices ask for the whole item again after a pause. Some players stop or loop the audio when a stream has no length at all. Their protocol sets `requires_content_length`: every stream whose length is not known then declares a length it never reaches. When its audio ends, the server keeps it open until the player has played out what it received, and then closes it. A file and an announcement are sent with their real length.
+A stream without a length is one response, with no parts to ask for. The device cannot seek in it by itself, so a seek from Music Assistant starts a new playback at the position. Some devices ask for the whole item again after a pause. Some players stop or loop the audio when a stream has no length at all. Their protocol declares `PlaybackQuirk.REQUIRES_CONTENT_LENGTH`: every stream whose length is not known then declares a length it never reaches. When its audio ends, the server keeps it open until the player has played out what it received, and then closes it. A file and an announcement are sent with their real length.
 
 ## Why WAV and MP3 can be a file and FLAC cannot
 
@@ -85,17 +85,38 @@ These properties of [`PlayerProtocol`](https://github.com/music-assistant/server
 | Property | Set it when |
 | --- | --- |
 | `playable_formats` | The device plays other codecs, sample rates or bit depths than the default: WAV, FLAC and MP3 in what the sample rates setting offers. The codecs give the player its playback quality levels. Add `deliveries` to a format only when the device takes that codec in specific ways; the ways you name are the only ones it gets. |
-| `fetches_files` | The device is built around files: it pauses, resumes and seeks by asking for a part of a track. It then gets tracks, podcast episodes and audiobooks in WAV or MP3 as files. A codec whose format names its `deliveries` goes by those instead. |
+| `default_playback_quirks` | The device wants its audio delivered in a particular way. Return each `PlaybackQuirk` it has, see below. |
 | `can_seek_in_file` | The device can seek by itself in the file or HLS stream it plays. Return what the device reports about the item it plays now. A seek from Music Assistant then goes to the protocol's `seek`. |
-| `requires_complete_files` | The device takes the answer to a request past the end of a file as an error instead of as the end of the track. A file that ends a little short is then filled with silence to its declared length. |
-| `requires_content_length` | The device stops or loops the audio of a stream without a length. |
 | `playback_methods` | The device cannot play a method. Leave out track by track for a device that gets the queue pushed to it as one stream, or that cannot report the end of an item. The player queue method needs `PlayerFeature.ENQUEUE`. |
 | `default_playback_method` | Another method than the default works better on the device. The default is the player queue when it is offered, else the continuous stream. |
 
-[`_demo_player_provider/player.py`](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/_demo_player_provider/player.py) shows `playable_formats` and `playback_methods` with comments. The Bluesound and Cast providers show the file traits.
+These are the playback quirks:
+
+| `PlaybackQuirk` | Declare it when |
+| --- | --- |
+| `FETCHES_FILES` | The device is built around files: it pauses, resumes and seeks by asking for a part of a track. It then gets tracks, podcast episodes and audiobooks in WAV or MP3 as files. A codec whose format names its `deliveries` goes by those instead. |
+| `REQUIRES_COMPLETE_FILES` | The device takes the answer to a request past the end of a file as an error instead of as the end of the track. A file that ends a little short is then filled with silence to its declared length. |
+| `REQUIRES_CONTENT_LENGTH` | The device stops or loops the audio of a stream without a length. |
+| `REQUIRES_ZERO_WAV_DATA_SIZE` | The device stops partway through a long WAV stream whose length is not known. The header of such a stream then holds a data size of zero instead of `0xFFFFFFFF`. |
+
+A provider that serves a stream itself reads the quirks from `playback_quirks`, which also holds the ones a user tries.
+
+[`_demo_player_provider/player.py`](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/_demo_player_provider/player.py) shows `playable_formats` and `playback_methods` with comments. The Bluesound and Cast providers declare playback quirks.
 
 > [!TIP]
 > Declare only what you saw the device need on a real device. Each trait changes what every user of that kind of player gets, and a trait set to be safe can make playback worse.
+
+### Try other quirks on a device
+
+You can find out which quirks a device needs without a change in the code, also on a device that only a user has. In the troubleshooter of the player, pick "My problem is not listed, or nothing helped" and then "Try other delivery options". It lists the playback quirks, with the ones the player uses now already selected. Each option shows the value of its quirk, such as `fetches_files`, so you can tell a user exactly which one to change.
+
+- What the player plays starts again with the new choice.
+- Nothing is saved. The choice counts until the user picks "Stop trying" in the same place, or until the server restarts.
+- The problem report of the troubleshooter names the quirks that were switched on or off.
+- A player that is synced to another player gets the stream its leader fetches, so the troubleshooter points to that leader.
+- The options are there for a player that fetches a URL, not for one that gets its audio over a transport of its own (`uses_http_streaming`) or for a group player of the server.
+
+When a quirk helps, declare it in `default_playback_quirks` for that model.
 
 ## Pacing
 
@@ -104,6 +125,6 @@ These properties of [`PlayerProtocol`](https://github.com/music-assistant/server
 
 ## Read deeper
 
-- Streams README: [Stream Entry Points](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/README.md#stream-entry-points), [The Length of a Stream](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/README.md#the-length-of-a-stream), [A Track as a File](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/README.md#a-track-as-a-file), [A Track as HLS](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/README.md#a-track-as-hls) and [A Stream without a Length as HLS](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/README.md#a-stream-without-a-length-as-hls).
+- Streams README: [Stream Entry Points](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/README.md#stream-entry-points), [The Length of a Stream](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/README.md#the-length-of-a-stream), [Players by Trait](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/README.md#players-by-trait), [A Track as a File](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/README.md#a-track-as-a-file), [A Track as HLS](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/README.md#a-track-as-hls) and [A Stream without a Length as HLS](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/README.md#a-stream-without-a-length-as-hls).
 - Player queues README: [Player-to-Queue State Reconciliation](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/player_queues/README.md#player-to-queue-state-reconciliation), for what the queue does at the end of an item with each playback method.
 - [From play to sound](/architecture/playback/) and [Build a player provider](/providers/player-provider/).
