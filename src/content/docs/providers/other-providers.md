@@ -65,7 +65,7 @@ Start from [`_demo_audio_analysis_provider`](https://github.com/music-assistant/
 
 ## Auth providers
 
-An auth provider adds a way to sign in to Music Assistant that sends the browser elsewhere, such as Home Assistant or an identity provider that speaks OpenID Connect. Your provider verifies who signs in. The server does the rest: it keeps the pending sign-in, handles the callback, decides which user the identity belongs to and hands out the token.
+An auth provider adds a way to sign in to Music Assistant that sends the browser elsewhere, such as Home Assistant or an identity provider that speaks OpenID Connect. Your provider verifies who signs in. The server does the rest: it keeps the pending sign-in, handles the callback, finds the user the identity is linked to and hands out the token.
 
 Subclass [`AuthProvider`](https://github.com/music-assistant/server/blob/dev/music_assistant/models/auth_provider.py) and implement:
 
@@ -76,6 +76,7 @@ Further:
 
 - Both raise a `LoginFlowError` with the translation key of the reason when they can not. The user sees its message, so details go to the log.
 - The label and the icon of the sign-in button, whether the sign-in works in the remote app and whether your provider creates users are optional members with a default.
+- Override `resolve_user()` only when your provider keeps its own account links, as `hass_auth` does. By default the server looks up the user the identity is linked to, and creates one when `provisioning` allows it.
 - You register nothing. An enabled auth provider loads before the server runs, and the login page shows its sign-in method while it is loaded and `sign_in_available` is true.
 
 There is no demo auth provider. Learn from [`oidc`](https://github.com/music-assistant/server/tree/dev/music_assistant/providers/oidc) (OpenID Connect) and [`hass_auth`](https://github.com/music-assistant/server/tree/dev/music_assistant/providers/hass_auth) (Home Assistant). [Adding New Authentication Providers](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/webserver/README.md#adding-new-authentication-providers) in the webserver README holds the contract.
