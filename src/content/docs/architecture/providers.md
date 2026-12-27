@@ -18,6 +18,7 @@ Every provider subclasses `Provider` (`music_assistant/models/provider.py`) thro
 | `METADATA` | `MetadataProvider` | Images, descriptions, lyrics and other metadata for library items |
 | `PLUGIN` | `PluginProvider` | Anything else, such as an audio source a player can play, or an AI, speech or image engine |
 | `AUDIO_ANALYSIS` | `AudioAnalysisProvider` | Analysis of the audio of a track, such as beats, key or loudness |
+| `AUTH` | `AuthProvider` | A way to sign in, such as Home Assistant or an identity provider that speaks OpenID Connect |
 
 The core controllers also have a manifest, of type `CORE`. That is how their settings show up next to those of the providers.
 
@@ -76,7 +77,7 @@ One provider domain can run as several instances when its manifest sets `multi_i
 ## Read deeper
 
 - [models/provider.py](https://github.com/music-assistant/server/blob/dev/music_assistant/models/provider.py): the `Provider` base class.
-- [Build a provider](/providers/) and [The manifest](/providers/manifest/): building a music, player, metadata or plugin provider, and the manifest fields.
+- [Build a provider](/providers/) and [The manifest](/providers/manifest/): building a provider of each type, and the manifest fields.
 - [community_catalog README](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/community_catalog/README.md): how community providers are installed, gated and updated.
 - [discovery README](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/discovery/README.md): how a provider hears about devices.
 - [Building a provider](/providers/building-a-provider/) and [Setup flows](/providers/setup-flows/)
