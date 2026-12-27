@@ -98,6 +98,7 @@ These are the playback quirks:
 | `REQUIRES_COMPLETE_FILES` | The device takes the answer to a request past the end of a file as an error instead of as the end of the track. A file that ends a little short is then filled with silence to its declared length. |
 | `REQUIRES_CONTENT_LENGTH` | The device stops or loops the audio of a stream without a length. |
 | `REQUIRES_ZERO_WAV_DATA_SIZE` | The device stops partway through a long WAV stream whose length is not known. The header of such a stream then holds a data size of zero instead of `0xFFFFFFFF`. |
+| `REQUIRES_CONTENT_RANGE` | The device asks for a radio station or a live source as a part of a file, with a `Range` request that names both ends, and plays only a few seconds when it gets a stream without a length. Such a request is then answered as that part of a file with a declared size. |
 
 A provider that serves a stream itself reads the quirks from `playback_quirks`, which also holds the ones a user tries.
 
