@@ -52,8 +52,10 @@ it:
   community provider has;
 - a provider that crosses none of the red lines below.
 
-A person decides once, at admission, about what the provider does. The code is not reviewed, and
-later releases reach users without anyone looking at them.
+A person decides once, at admission, about what the provider does. The team does not review your
+code. An AI model reads every later release against the rules: a release in which it finds
+something waits until a person of the team has read it, and any other release that passes the
+checks reaches users without anyone looking at it.
 
 ## The red lines
 
@@ -82,8 +84,9 @@ What a release has to look like:
 
 - the provider is in a folder named after its domain, `provider`, or `providers/<domain>` in a
   repository with several providers;
-- the release is a GitHub release, not a pre-release, whose tag is the version with or without
-  `v`, such as `v1.2.0`;
+- the release is a GitHub release whose tag is the version with or without `v`, such as `v1.2.0`.
+  The one you submit is not a pre-release: a pre-release only reaches the
+  [users who test it](#with-a-few-users-first);
 - the requirements are package names with version specifiers, without URLs, markers or options,
   and come as wheels for the Python version and platform of the server: a package that only comes
   as source cannot be installed;
@@ -197,6 +200,27 @@ docker run --rm --network host -v ma-dev-data:/data \
 - To go back, stop the container and start your own server again.
   - `docker volume rm ma-dev-data` removes the data of the test server.
 
+### With a few users first
+
+Users with Music Assistant 2.12 or newer can try a version of your provider before everyone gets
+it:
+
+1. Publish a GitHub release with **Set as a pre-release** ticked and an ordinary version number,
+   such as `v1.3.0`, higher than your newest release. The registry checks it like any release.
+2. Ask your testers to open the details of your provider in the Marketplace and to switch on
+   **Get pre-releases**. They then get your pre-releases as updates, and nobody else sees them.
+   The switch shows once their server knows the pre-release: a server looks once a day, and at
+   once with **Check for changes** in the ⋮ menu.
+3. When the version is good, edit that same release: untick **Set as a pre-release** and write its
+   text for everyone. The registry then offers exactly that version to everyone. When it is not
+   good, publish the next number, as a pre-release or as a release.
+
+A tester can go back to your newest release at any time, so make sure that version can still read
+what the pre-release saved. Do not move the tag of a pre-release to another commit: the registry
+then refuses to offer it to everyone, and you have to publish a new version. The
+[registry's README](https://github.com/music-assistant/community-catalog#testing-a-version-with-a-few-users-first)
+tells the rest.
+
 ## Joining the community catalog
 
 You submit your provider with the form
@@ -230,10 +254,10 @@ there; you then release it from your own repository under the same domain.
 ## What the nightly test reports
 
 You release whenever you want: publish a GitHub release, and nothing else is needed. The registry
-looks for new releases once a night: it takes the most recently published release of each listed
-provider, when it has not seen it before, and checks it. It also tests the newest versions of each
-provider again against the current server of every channel it tests: the nightly, the beta and
-the newest stable channel.
+looks for new releases every hour: it takes the most recently published release of each listed
+provider, when it has not seen it before, and checks it. Every night it also tests the newest
+versions of each provider again against the current server of every channel it tests: the nightly,
+the beta and the newest stable channel.
 
 - A version that passes on a channel is offered to the servers on that channel.
 - A version that fails, or that stops loading on a channel, is not offered there. Servers on that
