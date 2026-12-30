@@ -22,7 +22,7 @@ Every provider has a `manifest.json` next to its code. The server reads it befor
 
 ## Fields
 
-The fields are those of `ProviderManifest` in the [models package](https://github.com/music-assistant/models/blob/main/music_assistant_models/provider.py). The first five are required.
+The fields are those of `ProviderManifest` in the [models package](https://github.com/music-assistant/models/blob/main/music_assistant_models/provider.py), and `min_server_version`, which only the community catalog reads. The first five are required.
 
 | Field | Type | What it is for |
 |---|---|---|
@@ -33,6 +33,7 @@ The fields are those of `ProviderManifest` in the [models package](https://githu
 | `codeowners` | array of strings | The GitHub handles of the maintainers, each starting with `@`, at least one. |
 | `stage` | string | `alpha`, `beta`, `stable`, `experimental`, `unmaintained` or `deprecated`. Defaults to `stable`. |
 | `requirements` | array of strings | The Python packages the provider needs, in [PEP 508](https://peps.python.org/pep-0508/) syntax, such as `package==1.2.3`. A provider in the server may also use a direct reference, such as `name @ git+https://...`. |
+| `min_server_version` | string | Only for the community catalog: the first Music Assistant version this version of the provider works with, as major and minor version, such as `2.12`. See [A version for newer servers only](/providers/building-a-provider/#a-version-for-newer-servers-only). |
 | `documentation` | string | The URL of the user documentation of the provider. |
 | `support_url` | string | An `https` URL where you take questions and bug reports, when not the support repository of Music Assistant. |
 | `multi_instance` | boolean | Whether the provider can run more than once, such as for two accounts. Defaults to `false`. |
@@ -67,4 +68,4 @@ The options of a provider are not in the manifest. They are built in code by `ge
 
 - In the server, [`scripts/check_manifests.py`](https://github.com/music-assistant/server/blob/dev/scripts/check_manifests.py) runs in pre-commit and CI. It fails on a missing required field, a `domain` that differs from the folder, a `tier`, a `support_url` that is not `https`, a `provides` value that does not fit the type, and a menu action, MCP tool or page that breaks its rules.
 - When the server reads a manifest, it leaves out a menu action, MCP tool or page that breaks its rules, with a warning in the log, and loads the provider without it.
-- A provider in the community catalog may only use requirements that are a package name with optional extras and version specifiers: no URLs, environment markers or options. Each must come as wheels for Linux amd64 and arm64. The registry lists the other limits in [What a provider needs](https://github.com/music-assistant/community-catalog/blob/main/MAINTAINING.md#what-a-provider-needs).
+- A provider in the community catalog may only use requirements that are a package name with optional extras and version specifiers: no URLs, environment markers or options. Each must come as wheels for Linux amd64 and arm64. A package that few others use, such as one of your own, needs an exact version (`my-package==1.2.3`) and has to be a single pure Python wheel. The registry lists the other limits in [What a provider needs](https://github.com/music-assistant/community-catalog/blob/main/MAINTAINING.md#what-a-provider-needs).
