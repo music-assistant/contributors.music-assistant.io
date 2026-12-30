@@ -90,6 +90,9 @@ What a release has to look like:
 - the requirements are package names with version specifiers, without URLs, markers or options,
   and come as wheels for the Python version and platform of the server: a package that only comes
   as source cannot be installed;
+- a package that few others use, such as one of your own, has an exact version
+  (`my-package==1.2.3`) and is a single pure Python wheel. The AI model that reads your releases
+  reads that package too, only for the safety of users;
 - the manifest is plain JSON;
 - the icon is optional: an SVG of at most 5 KB that only draws; an icon that does not pass is
   left out.
@@ -275,3 +278,27 @@ release reaches your users. To support the stable release and follow the nightly
 publish one version, wait until the registry has picked it up (it appears under
 `providers/<domain>/` in the registry), and then publish the other. Each version is then offered
 where it passes.
+
+## A version for newer servers only
+
+When a version needs a newer Music Assistant, name the first one it works with in its manifest, as
+major and minor version:
+
+```json
+"min_server_version": "2.12"
+```
+
+- Older servers are not offered the version. They keep the newest one that is for them, and you
+  get no issue about the channels the version is not for.
+- A beta or a nightly counts as the version it leads up to: `2.12.0b3` is 2.12. A patch version,
+  such as `2.12.1`, is refused.
+- When no channel is new enough, the version waits. The registry checks and offers it by itself
+  once a channel is.
+- Leave a channel the version is not for out of your own CI, because the check fails there.
+
+You can still fix something for users on an older server. Publish a version with a lower number
+than your newest one, such as `1.4.3` next to `2.0.0`, without the field or with a lower value.
+
+To publish a version for each on the same day, publish the first, wait until it appears in
+`providers/<domain>/versions/` in the registry, and only then publish the second. The registry
+takes only your most recently published release each time it looks.
