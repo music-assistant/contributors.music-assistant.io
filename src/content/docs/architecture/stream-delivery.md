@@ -99,6 +99,7 @@ These are the playback quirks:
 | `REQUIRES_CONTENT_LENGTH` | The device stops or loops the audio of a stream without a length. |
 | `REQUIRES_ZERO_WAV_DATA_SIZE` | The device stops partway through a long WAV stream whose length is not known. The header of such a stream then holds a data size of zero instead of `0xFFFFFFFF`. |
 | `REQUIRES_CONTENT_RANGE` | The device asks for a radio station or a live source as a part of a file, with a `Range` request that names both ends, and plays only a few seconds when it gets a stream without a length. Such a request is then answered as that part of a file with a declared size. |
+| `KEEPS_OLD_NEXT_TRACK` | The device is a DLNA renderer that keeps the next track it was handed when it gets something new to play, and goes on into that old track afterwards. It then gets an empty next track before every start. UPnP has no action to clear a next track, and some renderers play nothing after an empty one, so declare it only for a device that needs it. Only the DLNA provider reads this quirk. |
 
 A provider that serves a stream itself reads the quirks from `playback_quirks`, which also holds the ones a user tries.
 
@@ -109,7 +110,7 @@ A provider that serves a stream itself reads the quirks from `playback_quirks`, 
 
 ### Try other quirks on a device
 
-You can find out which quirks a device needs without a change in the code, also on a device that only a user has. In the troubleshooter of the player, pick "My problem is not listed, or nothing helped" and then "Try other delivery options". It lists the playback quirks, with the ones the player uses now already selected. Each option shows the value of its quirk, such as `fetches_files`, so you can tell a user exactly which one to change.
+You can find out which quirks a device needs without a change in the code, also on a device that only a user has. In the troubleshooter of the player, pick "My problem is not listed, or nothing helped" and then "Try other delivery options". It lists the playback quirks that make a difference for the player, with the ones it uses now already selected. Each option shows the value of its quirk, such as `fetches_files`, so you can tell a user exactly which one to change.
 
 - What the player plays starts again with the new choice.
 - Nothing is saved. The choice counts until the user picks "Stop trying" in the same place, or until the server restarts.
