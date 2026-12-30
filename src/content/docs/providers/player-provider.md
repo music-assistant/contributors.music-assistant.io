@@ -52,6 +52,31 @@ List what your provider listens for in its [manifest](/providers/manifest/):
 
 The [discovery README](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/discovery/README.md) covers how the server listens.
 
+## A player that plays through another player
+
+Some devices do not play by themselves, such as a room of an amplifier whose sound comes from another player in Music Assistant. The protocol of such a room passes its commands on to that other player, with the public functions of `mass.players`:
+
+| Command of your protocol | Pass on with |
+|---|---|
+| `play_media()` | `play_media(other_player_id, media)` |
+| `enqueue_next_media()` | `enqueue_next_media(other_player_id, media)` |
+| `play()` | `cmd_play(other_player_id)` |
+| `pause()` | `pause_media(other_player_id)` |
+| `stop()` | `stop_media(other_player_id)` |
+
+- Do not pass a pause or a stop on with `cmd_pause()` or `cmd_stop()`. Those go to the queue that plays, which is the queue of your own player, so they come back to your protocol.
+- Make each call inside `system_auth_context()`, because the person who controls your player may have no access to the other one.
+- `pause_media()` raises an error while the other player makes an announcement. Let it through: the server then knows that the music plays on.
+- `pause_media()` and `stop_media()` need Music Assistant 2.12 or newer.
+
+```python
+from music_assistant.controllers.webserver.helpers.auth_middleware import system_auth_context
+
+async def pause(self) -> None:
+    with system_auth_context():
+        await self.mass.players.pause_media(self.other_player_id)
+```
+
 ## The contract
 
 > [!IMPORTANT]
