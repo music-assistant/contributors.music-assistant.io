@@ -69,12 +69,17 @@ Some providers need the audio of an item that another provider has, such as an a
 ```python
 from contextlib import aclosing
 
+from music_assistant_models.enums import ContentType
+from music_assistant_models.media_items import AudioFormat
+
+# also the audio_format of the StreamDetails your provider returns
+PCM_FORMAT = AudioFormat(
+    content_type=ContentType.PCM_S16LE, sample_rate=44100, bit_depth=16, channels=2
+)
+
 async def get_audio_stream(self, streamdetails, seek_position=0):
     stream = self.mass.streams.get_item_stream(
-        "library://track/123",
-        streamdetails.audio_format,
-        seek_position,
-        streamdetails.queue_id,
+        "library://track/123", PCM_FORMAT, seek_position, streamdetails.queue_id
     )
     async with aclosing(stream):
         async for chunk in stream:
