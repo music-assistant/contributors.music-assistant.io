@@ -86,10 +86,10 @@ async def get_audio_stream(self, streamdetails, seek_position=0):
             yield chunk
 ```
 
-- You get the plain audio of one track, audiobook or podcast episode, as raw PCM in the format you ask for. It comes at playback speed after a head start of a minute.
+- You get the plain audio of one track, audiobook or podcast episode, as raw PCM in the format you ask for. It comes at playback speed after a head start of at most a minute. A service that delivers at playback speed itself gives none.
 - Pass the queue the audio is for. The server then uses the music sources of the user the queue plays for, else those of the user who made the request.
 - Close the stream when you stop before its end, as `aclosing()` does here: while it is open it can keep a stream of the user's account in use.
-- An error comes when you read the stream, not when you ask for it.
+- An error comes when you read the stream, not when you ask for it, such as `ProviderStreamLimitError` when the account has no stream to spare.
 - It needs Music Assistant 2.12 or newer, so a version of a community provider that uses it sets [`min_server_version`](/providers/manifest/) to `2.12`.
 
 A community provider that calls `get_stream_details()` or `get_audio_stream()` of another provider gets a `ProviderPermissionDenied` error from 2.12 on. Only a provider with the user's own files (`allow_file_download`) still answers, so you can copy a file to a device.
