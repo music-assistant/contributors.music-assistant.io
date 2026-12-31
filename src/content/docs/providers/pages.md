@@ -61,7 +61,7 @@ What the app sends on:
 - A redirect fails the request. Answer with the content.
 - An encoded slash (`%2f` or `%5c`) in the path is refused. The query may hold one.
 
-Blocked in the app: a request to any other origin, `XMLHttpRequest`, `EventSource` and `WebSocket`, a classic form post (`<form method="dialog">` works), downloads, and the clipboard for reading (writing works). A page that needs a WebSocket or a stream sends the user to its own window with a `target="_blank"` link.
+Blocked in the app: a request to any other origin, `XMLHttpRequest`, `EventSource` and `WebSocket`, a classic form post (`<form method="dialog">` works), downloads, and the clipboard for reading (writing works). A page that needs a WebSocket or a stream sends the user to its own window with a `target="_blank"` link; a page that moves with the music [needs neither](/providers/visualizers/).
 
 A link to another path of your page opens that path in the app, a link to a fragment (`#part`) scrolls to it, and a link to another site opens in a tab. A page that leaves by setting `location.href` is removed and the user gets a Reload button.
 
@@ -98,6 +98,7 @@ if (window.musicAssistant) {
 | `setTitle(text)` | Shows the text after the page's label in the header (80 characters at most). |
 | `openItem(uri)` | Opens the view of a Music Assistant media item. Only a media URI works, and it answers `false` for one it cannot open. |
 | `navigate(path)` | Goes to a path of the app. It answers `false` for an external address. |
+| `watchVisualizer({ types, player }, onFrame)` | Calls your function with the waveform, spectrum, beats and colors of what plays, at the moment you hear them: see [Visualizers](/providers/visualizers/). |
 
 A page that works without `window.musicAssistant` also works in its own window and on a server that opens pages in a tab.
 
