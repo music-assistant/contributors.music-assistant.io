@@ -24,7 +24,7 @@ Music Assistant plays music to the user's own speakers; it is not a way to downl
 ## Keep the audio inside the server
 
 - **The stream address stays in `StreamDetails`.** Its `path` is never serialized. Never put the address on a media item, in an API result or behind a route that hands it to a caller.
-- **Hand out a stream, never a track.** Never answer a browser or an app with the audio as the service sends it, or with a whole decoded track: what a player gets is the server's stream, at playback speed.
+- **Hand out a stream, never a track.** Never answer a browser or an app with the audio as the service sends it, or with a whole decoded track: what a player gets is the server's stream, at playback speed. Only [the user's own files](/providers/music-provider/#copy-the-users-own-files) may be copied.
 - **Keep nothing decoded.** Return a stream, never audio written to disk or kept in a cache.
 - **Respect the service's stream limit.** `max_concurrent_streams` on `MusicProvider` has a default for a streaming provider (`DEFAULT_MAX_CONCURRENT_STREAMS`). Where the service states how many streams one account may run at once, override it with that number.
 
