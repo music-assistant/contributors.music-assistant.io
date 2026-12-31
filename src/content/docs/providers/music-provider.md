@@ -86,13 +86,31 @@ async def get_audio_stream(self, streamdetails, seek_position=0):
             yield chunk
 ```
 
-- You get the plain audio of one track, audiobook or podcast episode, as raw PCM in the format you ask for. It comes at playback speed after a head start of at most a minute. A service that delivers at playback speed itself gives none.
+- You get the plain audio of one track, audiobook or podcast episode in the format you ask for: raw PCM, WAV, FLAC, MP3 or AAC. The `bit_rate` of the format sets the bit rate of MP3 and AAC in kbit/s. Without a format you get raw PCM of 16 bit, 44.1 kHz and stereo. The header of a WAV or FLAC tells no length.
+- It comes at playback speed after a head start of at most a minute. A service that delivers at playback speed itself gives none.
 - Pass the queue the audio is for. The server then uses the music sources of the user the queue plays for, else those of the user who made the request.
 - Close the stream when you stop before its end, as `aclosing()` does here: while it is open it can keep a stream of the user's account in use.
 - An error comes when you read the stream, not when you ask for it, such as `ProviderStreamLimitError` when the account has no stream to spare.
 - It needs Music Assistant 2.12 or newer, so a version of a community provider that uses it sets [`min_server_version`](/providers/manifest/) to `2.12`.
 
-A community provider that calls `get_stream_details()` or `get_audio_stream()` of another provider gets a `ProviderPermissionDenied` error from 2.12 on. Only a provider with the user's own files (`allow_file_download`) still answers, so you can copy a file to a device.
+A community provider that calls `get_stream_details()` or `get_audio_stream()` of another provider gets a `ProviderPermissionDenied` error from 2.12 on. Only a provider with the user's own files (`allow_file_download`) still answers.
+
+### Copy the user's own files
+
+A provider that copies music to a device, which then plays it without Music Assistant, uses `mass.streams.get_item_download()`, also from 2.12 on. It takes the same items and formats and gives the audio as fast as the file can be read:
+
+```python
+import asyncio
+
+# small enough for a device with little space
+MP3_FORMAT = AudioFormat(content_type=ContentType.MP3, bit_rate=128)
+
+async def copy_item(self, uri, file):
+    async for chunk in self.mass.streams.get_item_download(uri, MP3_FORMAT):
+        await asyncio.to_thread(file.write, chunk)
+```
+
+Only the user's own files can be copied: local files, WebDAV and cloud drives. An item that only a music service has gives a `MediaNotFoundError`, as [our usage policy](https://github.com/music-assistant/.github/blob/main/USAGE_POLICY.md) does not allow a copy of it.
 
 ## Podcast episodes
 
