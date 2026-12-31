@@ -9,6 +9,8 @@ From Music Assistant 2.12 on, the server makes data for visualizers from what a 
 
 Use it instead of reading the audio yourself. A visualizer is then only the part that draws, and everything that watches the same player shares one calculation.
 
+A version of a community provider that uses it sets [`min_server_version`](/providers/manifest/) to `2.12`, so an older server keeps the version it has.
+
 | Data | What it is | How often |
 |---|---|---|
 | `waveform` | The sound as windows of 1024 mono samples of 8 bits, one after the other without a gap | About 43 times a second at 44.1 kHz |
