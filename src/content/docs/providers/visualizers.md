@@ -1,0 +1,98 @@
+---
+title: Visualizers
+description: Let a page, lights or an app of your own move with the music, with the data the server makes from what a player plays.
+sidebar:
+  order: 9
+---
+
+From Music Assistant 2.12 on, the server makes data for visualizers from what a player plays: the waveform, a spectrum, the loudness, peaks, beats and the colors of the artwork. It works for every player, whatever it plays over, and it only runs while someone watches.
+
+Use it instead of reading the audio yourself. A visualizer is then only the part that draws, and everything that watches the same player shares one calculation.
+
+| Data | What it is | How often |
+|---|---|---|
+| `waveform` | The sound as windows of 1024 mono samples of 8 bits, one after the other without a gap | About 43 times a second at 44.1 kHz |
+| `spectrum` | The level of 64 bands from 40 Hz to 16 kHz, spaced the way we hear pitch (mel scale) | 30 times a second |
+| `loudness` | The level as we hear it (K-weighted) | 30 times a second |
+| `peak` | The start of a drum hit or a note, with its strength | When there is one |
+| `beat` | A beat, and whether it is the first of the bar | When there is one |
+| `color` | The palette of the artwork: `background_dark`, `background_light`, `primary`, `accent`, `on_dark` and `on_light` | When it changes |
+
+Beats need the Smart Fades provider and a track it has analyzed. Radio stations work too. Audio that does not go through the playback buffer of the server gives no data: Spotify Connect, the AirPlay Receiver, a line-in and Dolby Atmos.
+
+The server makes the data shortly before it is heard, so it can take a few seconds before the first of it arrives.
+
+## On a page of your provider
+
+A [page](/providers/pages/) asks the app for the data with `musicAssistant.watchVisualizer()`. The page needs no WebSocket and no code in the provider: the app opens the connection and calls your function with each frame at the moment it is heard. You draw what you get.
+
+```html
+<canvas id="bars" width="640" height="200"></canvas>
+<script>
+  const canvas = document.getElementById("bars");
+  const context = canvas.getContext("2d");
+
+  function draw(levels) {
+    const width = canvas.width / levels.length;
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--ma-primary");
+    levels.forEach((level, band) => {
+      const height = level * canvas.height;
+      context.fillRect(band * width, canvas.height - height, width - 1, height);
+    });
+  }
+
+  if (window.musicAssistant?.watchVisualizer) {
+    musicAssistant.watchVisualizer({ types: ["spectrum"] }, (frame) => {
+      if (frame.type === "spectrum") draw(frame.levels);
+      if (frame.type === "stopped") draw([]);
+    });
+  }
+</script>
+```
+
+- Check that the function exists, as in the example: the mobile app does not have it yet.
+- `types` are the kinds of data you want. Ask only for what you draw. The default is `["waveform", "beat", "color"]`.
+- `player` is a player id. Leave it out to follow the player that is selected in the app.
+- The call returns a function that stops the data. A page has one watch: a second call takes the place of the first. It also ends when the user leaves the page.
+
+| Frame | Fields |
+|---|---|
+| `waveform` | `samples`, a `Uint8Array` of 1024 samples in which 128 is silence, and `sampleRate` in Hz |
+| `spectrum` | `levels`, a `Float32Array` of 64 levels from low to high, from 0 (-60 dB or less) to 1 (0 dB) |
+| `loudness` | `level`, on the same scale |
+| `peak` | `strength`, from 0 to 1. One hit can give a few in a row, each weaker than the one before |
+| `beat` | `downbeat`, `true` for the first beat of a bar |
+| `color` | `colors`, each field with `[red, green, blue]` or `null` |
+| `stopped` | None. Nothing plays any more: clear what you drew |
+
+In the page's own window `window.musicAssistant` is missing, so tell the user there to open the page from the menu of the app. Or serve the data yourself, with a WebSocket from `handle_page_request()` that passes on what the provider gets (below).
+
+## In your provider
+
+Code in the server, such as a provider that drives lights, subscribes to a player:
+
+```python
+from music_assistant.controllers.streams.visualizer import (
+    VisualizerColors,
+    VisualizerFrame,
+    VisualizerReset,
+    VisualizerType,
+)
+
+self._unsubscribe = self.mass.streams.visualizer.subscribe(
+    player_id, {VisualizerType.BEAT, VisualizerType.SPECTRUM}, self._on_visualizer
+)
+```
+
+Your function gets one of three things:
+
+- `VisualizerFrame`, with the `type`, `timestamp_us` and `data`. Frames arrive up to 5 seconds before they are heard, and the beats of a track all at once, so hold each one until its time: `timestamp_us` counts in microseconds on the clock of `time.monotonic()`. Frames of one type come in the order they are heard. `data` holds the bytes the [README](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/visualizer/README.md) describes.
+- `VisualizerReset`: a new track, a seek, a pause or a stop. Drop every frame you still hold. `playing` is `False` when nothing plays any more.
+- `VisualizerColors`, with the `palette` of the artwork.
+
+Call the function you got back in `unload()`. The server stops the calculation when the last one has left.
+
+## In an app of your own
+
+A client that signs in to the server itself opens the WebSocket `/visualizer`, on the address of the API. A server has it from `schema_version` 150 on. The [README of the visualizer source](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/visualizer/README.md) describes the messages, how to sign in and how to keep time.
