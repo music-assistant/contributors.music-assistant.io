@@ -62,6 +62,38 @@ Three providers to learn from:
 - [YouTube Music](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/ytmusic/__init__.py): an HTTP URL that expires. It sets `expiration` from the URL, so the server asks for fresh details before the URL lapses.
 - [Qobuz](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/qobuz/__init__.py): an HTTP URL with the exact format from the service, and playback reported back in `on_stream_started()`.
 
+## The audio of another provider
+
+Some providers need the audio of an item that another provider has, such as an audiobook made from the tracks of an album. Ask the server for it with `mass.streams.get_item_stream()`, which any provider can call:
+
+```python
+from contextlib import aclosing
+
+from music_assistant_models.enums import ContentType
+from music_assistant_models.media_items import AudioFormat
+
+# also the audio_format of the StreamDetails your provider returns
+PCM_FORMAT = AudioFormat(
+    content_type=ContentType.PCM_S16LE, sample_rate=44100, bit_depth=16, channels=2
+)
+
+async def get_audio_stream(self, streamdetails, seek_position=0):
+    stream = self.mass.streams.get_item_stream(
+        "library://track/123", PCM_FORMAT, seek_position, streamdetails.queue_id
+    )
+    async with aclosing(stream):
+        async for chunk in stream:
+            yield chunk
+```
+
+- You get the plain audio of one track, audiobook or podcast episode, as raw PCM in the format you ask for. It comes at playback speed after a head start of at most a minute. A service that delivers at playback speed itself gives none.
+- Pass the queue the audio is for. The server then uses the music sources of the user the queue plays for, else those of the user who made the request.
+- Close the stream when you stop before its end, as `aclosing()` does here: while it is open it can keep a stream of the user's account in use.
+- An error comes when you read the stream, not when you ask for it, such as `ProviderStreamLimitError` when the account has no stream to spare.
+- It needs Music Assistant 2.12 or newer, so a version of a community provider that uses it sets [`min_server_version`](/providers/manifest/) to `2.12`.
+
+A community provider that calls `get_stream_details()` or `get_audio_stream()` of another provider gets a `ProviderPermissionDenied` error from 2.12 on. Only a provider with the user's own files (`allow_file_download`) still answers, so you can copy a file to a device.
+
 ## Podcast episodes
 
 Set the `position` of each episode so that the oldest has the lowest number and the newest the highest. The episode list is sorted on it, and "play from here" queues the selected episode and everything newer. Rank on the publication date with `rank_episodes_by_date()` in [`podcast_parsers.py`](https://github.com/music-assistant/server/blob/dev/music_assistant/helpers/podcast_parsers.py), not on the order your API returns them, and leave `position` at 0 where it is unknown.
