@@ -98,7 +98,7 @@ if (window.musicAssistant) {
 | `setTitle(text)` | Shows the text after the page's label in the header (80 characters at most). |
 | `openItem(uri)` | Opens the view of a Music Assistant media item. Only a media URI works, and it answers `false` for one it cannot open. |
 | `navigate(path)` | Goes to a path of the app. It answers `false` for an external address. |
-| `watchVisualizer({ types, player }, onFrame)` | Calls your function with the waveform, spectrum, beats and colors of what plays, at the moment you hear them: see [Visualizers](/providers/visualizers/). |
+| `watchVisualizer({ types, player }, onFrame)` | Calls your function with the waveform, spectrum, loudness, peaks, beats or artwork colors of what plays, at the moment you hear them: see [Visualizers](/providers/visualizers/). |
 
 A page that works without `window.musicAssistant` also works in its own window and on a server that opens pages in a tab.
 

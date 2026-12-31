@@ -18,7 +18,7 @@ Use it instead of reading the audio yourself. A visualizer is then only the part
 | `beat` | A beat, and whether it is the first of the bar | When there is one |
 | `color` | The palette of the artwork: `background_dark`, `background_light`, `primary`, `accent`, `on_dark` and `on_light` | When it changes |
 
-Beats need the Smart Fades provider and a track it has analyzed. A player that plays a live source, such as Spotify Connect, the AirPlay Receiver or a line-in, gives no data. Neither does Dolby Atmos.
+Beats need the Smart Fades provider and a track it has analyzed. Radio stations work too. Audio that does not go through the playback buffer of the server gives no data: Spotify Connect, the AirPlay Receiver, a line-in and Dolby Atmos.
 
 The server makes the data shortly before it is heard, so it can take a few seconds before the first of it arrives.
 
