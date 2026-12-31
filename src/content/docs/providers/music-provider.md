@@ -100,6 +100,8 @@ A community provider that calls `get_stream_details()` or `get_audio_stream()` o
 A provider that copies music to a device, which then plays it without Music Assistant, uses `mass.streams.get_item_download()`, also from 2.12 on. It takes the same items and formats and gives the audio as fast as the file can be read:
 
 ```python
+import asyncio
+
 # small enough for a device with little space
 MP3_FORMAT = AudioFormat(content_type=ContentType.MP3, bit_rate=128)
 
