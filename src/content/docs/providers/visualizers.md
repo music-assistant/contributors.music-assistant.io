@@ -117,7 +117,7 @@ from music_assistant.controllers.streams.visualizer import (
 )
 
 self._unsubscribe = self.mass.streams.visualizer.subscribe(
-    player_id, {VisualizerType.BEAT, VisualizerType.SPECTRUM}, self._on_visualizer
+    player_id, {VisualizerType.BEAT, VisualizerType.TRACK}, self._on_visualizer
 )
 ```
 
