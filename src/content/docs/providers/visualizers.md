@@ -24,7 +24,7 @@ Beats need the Smart Fades provider and a track it has analyzed. Radio stations 
 
 The server makes the data shortly before it is heard, so it can take a few seconds before the first of it arrives.
 
-Quiet and loud tracks come at about the same level once the server knows how loud they are, whatever the volume of the player is. So there is no need to scale the data yourself. A track of which nobody knows that yet comes as it is.
+Quiet and loud tracks come at about the same level, whatever the volume of the player is, so there is no need to scale the data yourself. Until the server has measured how loud a track is, it goes by an estimate. Without an estimate the track comes at its own level. When the server learns more while the track plays, the level moves there slowly.
 
 ## On a page of your provider
 
