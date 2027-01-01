@@ -170,6 +170,12 @@ All text of the flow and the options lives in the provider's `strings.json`. A h
 Options are declared on the provider (or player) instance — the method takes no arguments and reads whatever it needs from `self`:
 
 ```python
+from music_assistant_models.config_entries import ConfigActionResult, ConfigEntry, ConfigValueOption
+from music_assistant_models.enums import ConfigEntryType
+
+from music_assistant.models.music_provider import MusicProvider
+
+
 class MyProvider(MusicProvider):
     async def get_config_entries(self) -> tuple[ConfigEntry, ...]:
         """Return the runtime options for this provider instance."""
