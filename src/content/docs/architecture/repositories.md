@@ -16,7 +16,7 @@ flowchart LR
   FRONT["frontend"]
   CLIENT["client<br/>music-assistant-client"]
   HACORE["Home Assistant integration<br/>home-assistant/core"]
-  APPS["mobile-app and desktop-app"]
+  APPS["mobile-app, desktop-app<br/>and tvos"]
   TEMPLATE["community-provider-template"]
   CATALOG["community-catalog"]
   LIBS["Libraries<br/>aiosonos, aioslimproto, airplay-cli ..."]

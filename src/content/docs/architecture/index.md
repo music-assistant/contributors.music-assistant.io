@@ -15,7 +15,7 @@ flowchart LR
   subgraph C["Clients"]
     FE["Web frontend"]
     HA["Home Assistant integration"]
-    APPS["Mobile and desktop apps"]
+    APPS["Mobile, desktop and<br/>Apple TV apps"]
   end
   subgraph S["Music Assistant server"]
     WEB["webserver<br/>/ws and /api"]
