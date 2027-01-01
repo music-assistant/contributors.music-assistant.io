@@ -23,6 +23,7 @@ Open `http://localhost:8095` for the web interface. Stop the server with Ctrl+C.
 | `--log-level` | `info`, or the `LOG_LEVEL` variable | `critical`, `error`, `warning`, `info`, `debug` or `verbose` (more than `debug`). |
 | `--safe-mode` | off, or on with `MASS_SAFE_MODE=1` | Loads the core controllers and the built-in providers only: no other providers and no community catalog. Use it when a provider breaks the start. |
 | `--dev-providers-dir` | none | Loads providers from a folder outside the server, see [Test your change](/server/test/#run-a-provider-from-another-folder). |
+| `--analysis-worker` | off | Runs as an analysis worker: it only analyzes audio for the server it is paired with. Needs Music Assistant 2.12 or newer. |
 
 Every provider and core controller also has an advanced **Log level** setting. Set it to `debug` or `verbose` to see more of one part without the noise of the rest.
 
@@ -57,7 +58,7 @@ Use the variable, not `python -X dev`: the server reads the variable for the las
 
 ## Log and databases
 
-The data folder holds `musicassistant.log`, `settings.json` and the databases `library.db`, `auth.db` and `audio_analysis.db`; `cache.db` is in the cache folder. The log starts anew at every start of the server and at 10 MB; the previous one is `musicassistant.log.1`. [Where data lives](/architecture/data/) explains every file.
+The data folder holds `musicassistant.log`, `settings.json` and the databases `library.db`, `auth.db` and `audio_analysis.db`; `cache.db` is in the cache folder. The log starts anew at every start of the server and at 10 MB; the three before it are `musicassistant.log.1` to `.3`. [Where data lives](/architecture/data/) explains every file.
 
 Read a database with `SELECT` only, and open it read-only:
 
@@ -74,6 +75,8 @@ The diagnostics report is what users attach to a bug report, see [Report a bug w
 To add a section for your provider, override `get_diagnostics()` on it. Return a small JSON-safe dict without secrets; a section that takes longer than 2 seconds is left out.
 
 ## Slow or leaking code
+
+The server always watches its event loop. Code that holds it for half a second or longer is logged as a warning that names the provider or module, and counted in the diagnostics report.
 
 The Profiler plugin (`profiler`) measures a running server, also a user's, without shell access: CPU profiles, memory growth, event loop lag and asyncio tasks. Add it while you reproduce the problem, download the diagnostics report, which then carries its report, and remove the plugin again. Its [README](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/profiler/README.md) explains how to read the report.
 

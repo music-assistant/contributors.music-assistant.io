@@ -9,7 +9,7 @@ Testing betas keeps bugs out of everyone else's home. This page explains what yo
 
 ## What a beta is
 
-Every stable release goes through a beta cycle first. A stable release comes out every three months, and the beta for the next version starts right after it: once 2.8 is stable, the 2.9 beta begins. A new beta is planned every Friday, and sometimes more than one a week while a large feature is in development. Its documentation is at [beta.music-assistant.io](https://beta.music-assistant.io/).
+Every stable release goes through a beta cycle first. A stable release comes out every three months, and the beta for the next version starts right after it: once 2.8 is stable, the 2.9 beta begins. A new beta is planned every Friday, and sometimes more than one a week while a large feature is in development. Near the end of a cycle, release candidates (such as 2.9.0rc1) come out in the same channel. The documentation of the beta is at [beta.music-assistant.io](https://beta.music-assistant.io/).
 
 ## What you sign up for
 
@@ -37,9 +37,11 @@ On [Discord](https://discord.gg/kaVm8hGpne), open **Channels & Roles** (top left
 
 The development image `ghcr.io/music-assistant/server:dev` installs the server from a branch, a pull request (such as `pr-123`) or a fork that you name, and can build the web interface from a branch too. In Home Assistant, the **Music Assistant DEV SERVER** app runs the same image. It runs whatever code you name, so use it to test, not as your daily server. See [Try a branch or pull request without a development setup](/server/test/#try-a-branch-or-pull-request-without-a-development-setup).
 
-## Mobile app betas
+## App betas
 
 The mobile app is tested in public. On Android, [sign up as a tester on Google Play](https://play.google.com/apps/testing/io.music_assistant.client). On iOS, get it from [TestFlight](https://testflight.apple.com/join/AkvSDf2z).
+
+The [Apple TV app](https://github.com/music-assistant/tvos#getting-the-app) is in beta too. Get it from [TestFlight](https://testflight.apple.com/join/s9Mev2Vu); TestFlight on the Apple TV needs tvOS 18 or newer.
 
 ## Report what you find
 

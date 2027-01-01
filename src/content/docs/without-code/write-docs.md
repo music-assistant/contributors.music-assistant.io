@@ -22,6 +22,8 @@ The user documentation at [music-assistant.io](https://www.music-assistant.io/) 
 
 **Edit page** opens the file on `main`. Not sure which branch? Open the pull request against `beta` and say so; a maintainer can move it.
 
+A page about a feature that is only in the nightly is merged once a beta or release candidate with that feature is out, also when it is approved earlier.
+
 ## Check the preview
 
 Every pull request builds the whole site. Look for **Deploy Preview** in the checks:

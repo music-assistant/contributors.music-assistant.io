@@ -61,6 +61,8 @@ Run `pre-commit run --all-files` before you push. The hooks, also installed by `
 
 `--compare` exits non-zero on a regression. Numbers only compare on the same machine, and the benchmark does not run in CI. The [benchmark README](https://github.com/music-assistant/server/blob/dev/scripts/perf/README.md) explains every metric.
 
+CI does run the small benchmarks in [`tests/benchmarks/`](https://github.com/music-assistant/server/tree/dev/tests/benchmarks) when a pull request changes `music_assistant/helpers/`, and reports the difference on the pull request.
+
 ## Test on a real device
 
 The tests fake every speaker. A change to a player provider, or to other code that talks to a device, also needs a test on the real device. Run it against a server with [a data folder of its own](/server/run-and-debug/#keep-your-own-data-apart) and say in the pull request which device you tested on. Until you do, such a change needs a maintainer's approval, not only the review bot's.
@@ -69,7 +71,7 @@ A change to playback, a queue or a player can also go through the [end-to-end te
 
 ## End-to-end test lab
 
-The [end-to-end test lab](https://github.com/music-assistant/end-to-end-test-lab) runs a pull request or a branch of the server repository on a fresh server with virtual AirPlay, DLNA, Squeezelite, Snapcast, MPD and Sendspin players, captures the audio each player received and reports pass or fail. It hears what a test with fake players cannot, such as a gap between the tracks of an album, a pause that does not hold, grouped players that play out of sync or a crossfade that does not overlap.
+The [end-to-end test lab](https://github.com/music-assistant/end-to-end-test-lab) runs a pull request or a branch of the server repository on a fresh server with virtual AirPlay, Cast, DLNA, Squeezelite, Snapcast, MPD and Sendspin players, captures the audio each player received and reports pass or fail. It hears what a test with fake players cannot, such as a gap between the tracks of an album, a pause that does not hold, grouped players that play out of sync or a crossfade that does not overlap.
 
 ```sh
 lab run --ref pr/123 --areas queue        # the core and queue checks

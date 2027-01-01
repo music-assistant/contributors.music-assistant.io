@@ -41,7 +41,7 @@ As a codeowner, you:
 
 The project's bots use `codeowners`:
 
-- **New issues:** when a new issue in the [support repository](https://github.com/music-assistant/support/issues) is clearly about one provider, the triage bot labels it and mentions that provider's codeowners. `@music-assistant` is never mentioned.
+- **New issues:** when a new issue in the [support repository](https://github.com/music-assistant/support/issues) is about a bug in one provider, Bot-MArley answers it first and mentions that provider's codeowners when they should look at it. `@music-assistant` is never mentioned.
 - **Pull requests:** Bot-MArley mentions you on a pull request that changes your provider.
 - **Merging:** for a pull request into `dev` that only changes your provider's folders, you put it in the merge queue yourself with `@Bot-MArley merge`, whoever opened it. [Pull requests and reviews](/start/pull-requests/) has the details.
 
@@ -74,11 +74,10 @@ The [project board](https://github.com/orgs/music-assistant/projects/2) holds al
 | Triage | To be discussed |
 | Later | Wanted, priority not set |
 | Next | Ready for the current or next iteration |
-| Epics | Larger topics that run for a longer time |
 | In progress | Being worked on |
 | Done | Completed, in the current or next release |
 
-Most epics are split into sub-issues, and several link a technical plan in [`docs/plans`](https://github.com/music-assistant/backlog/tree/main/docs/plans) of the backlog repository.
+Epics are larger topics that run for a longer time, with [a view of their own](https://github.com/orgs/music-assistant/projects/2/views/6). Most are split into sub-issues, and several link a technical plan in [`docs/plans`](https://github.com/music-assistant/backlog/tree/main/docs/plans) of the backlog repository.
 
 ## Where you can help steer
 
