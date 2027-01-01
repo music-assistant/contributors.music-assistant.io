@@ -19,30 +19,28 @@ If your provider needs no interaction to set up (works out of the box, or only n
 from music_assistant_models.config_entries import ConfigEntry
 from music_assistant_models.enums import ConfigEntryType
 
-from music_assistant.models.setup_flow import SetupSession
+from music_assistant.models.setup_flow import SetupFlowError, SetupSession
 
 _ENTRIES = [
-    ConfigEntry(key="username", type=ConfigEntryType.STRING, label="Username", required=True),
-    ConfigEntry(key="password", type=ConfigEntryType.SECURE_STRING, label="Password", required=True),
+    ConfigEntry(key="username", type=ConfigEntryType.STRING, required=True),
+    ConfigEntry(key="password", type=ConfigEntryType.SECURE_STRING, required=True),
 ]
 
 
 async def run_setup(session: SetupSession) -> None:
     """Run the interactive setup for this provider."""
-    errors: dict[str, str] | None = None
+    errors: dict[str, str | SetupFlowError] | None = None
     while True:
         values = await session.form(_ENTRIES, step_id="user", errors=errors, last_step=True)
         try:
-            await _validate_login(str(values["username"]), str(values["password"]))
-        except LoginFailed as err:
-            # re-show the form with an error; the user can correct and retry
-            errors = {"base": err.translation_key or str(err)}
-            continue
-        await session.finish(values)
-        return
+            await session.finish(values)
+            return
+        except SetupFlowError as err:
+            # the provider did not load with these values: show the form again with the reason
+            errors = {"base": err}
 ```
 
-The engine calls `run_setup(session)` when the user starts the flow. Each `await session.form(...)` suspends the coroutine until the user submits; `session.finish(values)` persists the values as `setup_data` and creates (or reloads) the target. If loading fails, `finish` raises `SetupFlowError` — catch it and loop back to a form instead of dead-ending. Pass the error itself, `errors={"base": err}`, so the user reads it in their own language.
+The engine calls `run_setup(session)` when the user starts the flow. Each `await session.form(...)` suspends the coroutine until the user submits; `session.finish(values)` persists the values as `setup_data` and creates (or reloads) the target. If loading fails, for example because the service refuses the password, `finish` raises `SetupFlowError` — catch it and loop back to a form instead of dead-ending. Pass the error itself, as above, so the user reads it in their own language. The entries have no text in code, see [Translations](#translations).
 
 ## The SetupSession API
 
@@ -120,7 +118,7 @@ Players use the same session API. A player provider implements the flow on its `
 ```python
 class MyProtocol(PlayerProtocol):
     async def run_setup_flow(self, session: SetupSession) -> None:
-        pin_entry = [ConfigEntry(key="pin", type=ConfigEntryType.STRING, label="PIN", required=True)]
+        pin_entry = [ConfigEntry(key="pin", type=ConfigEntryType.STRING, required=True)]
         await self._start_pairing()
         values = await session.form(pin_entry, step_id="pair", expires_in=60)
         await self._finish_pairing(str(values["pin"]))
@@ -139,7 +137,7 @@ Set `setup_reason` to a short slug. The UI shows a text of its own for `"pairing
 
 ## Translations
 
-All flow-facing text lives in the provider's `strings.json`:
+All text of the flow and the options lives in the provider's `strings.json`. A hook fails on a built-in provider that writes it in code:
 
 ```json
 {
@@ -148,6 +146,12 @@ All flow-facing text lives in the provider's `strings.json`:
     "device_login": { "progress_text": "Enter the code on the device page" },
     "abort": { "auth_failed": "Authentication failed." }
   },
+  "config_entries": {
+    "quality": { "label": "Quality", "options": { "high": "High", "low": "Low" } }
+  },
+  "config_actions": {
+    "cache_cleared": "The cache is empty."
+  },
   "errors": {
     "invalid_credentials": "Invalid username or password."
   }
@@ -155,7 +159,8 @@ All flow-facing text lives in the provider's `strings.json`:
 ```
 
 - `setup_flow.<step_id>.title` / `.description` — form and external steps. Give every step both, and say what to enter and where to find it; Markdown works in the description. A test fails on a step of a built-in provider without them
-- `config_entries.<key>.label` / `.description` — the fields of a form
+- `config_entries.<key>.label` / `.description` — the fields of a form and the runtime options, with their choices in `.options.<value>`. A key with a shared text, such as `username` or `password`, needs none of its own
+- `config_actions.<slug>` — the message of a `ConfigActionResult`, by its `translation_key`
 - `setup_flow.<step_id>.progress_text` — progress steps (the `text=` argument is the key)
 - `setup_flow.abort.<reason>` — `AbortFlow` reasons
 - `errors.<slug>` — error slugs passed via `errors=` (owner-first resolution: your provider's file wins, then common)
@@ -169,7 +174,12 @@ class MyProvider(MusicProvider):
     async def get_config_entries(self) -> tuple[ConfigEntry, ...]:
         """Return the runtime options for this provider instance."""
         return (
-            ConfigEntry(key="quality", type=ConfigEntryType.STRING, label="Quality", options=...),
+            ConfigEntry(
+                key="quality",
+                type=ConfigEntryType.STRING,
+                options=[ConfigValueOption("high"), ConfigValueOption("low")],
+                default_value="high",
+            ),
         )
 
     async def handle_config_action(
@@ -178,11 +188,13 @@ class MyProvider(MusicProvider):
         """Handle a one-shot action button press."""
         if action == "clear_cache":
             await self._clear_cache()
-            return ConfigActionResult(message="The cache is empty")
+            return ConfigActionResult(translation_key="cache_cleared")
         return await super().handle_config_action(action)
 ```
 
-`ConfigEntryType.ACTION` entries render as buttons; a press arrives via `config/providers/invoke_action` → `handle_config_action(action)`. Actions are one-shot side effects on saved state — anything that needs input or multiple steps belongs in the setup flow. Return a `ConfigActionResult` with a `message` to show or an `open_url` to open once, `None` when there is nothing to report, or config entries to show the form again with those. Raise an error when the action fails.
+`ConfigEntryType.ACTION` entries render as buttons; a press arrives via `config/providers/invoke_action` → `handle_config_action(action)`. Actions are one-shot side effects on saved state — anything that needs input or multiple steps belongs in the setup flow. Return a `ConfigActionResult` with the `translation_key` of a message to show or an `open_url` to open once, `None` when there is nothing to report, or config entries to show the form again with those. Raise an error when the action fails.
+
+Give every runtime option a `default_value`, or set `required=False`: a required entry without a value keeps the provider from loading.
 
 An entry with `options` only takes one of those: from Music Assistant 2.12 on, saving any other value fails, except the one that was saved before. The server asks `get_config_entries()` for the options again at that moment, so offer the same ones as when the form was opened. Leave `options` out of a field in which the user can type something else.
 
