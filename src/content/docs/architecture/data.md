@@ -44,7 +44,7 @@ The data folder is `--data-dir`, by default `~/.musicassistant` (or `$XDG_DATA_H
 | `settings.json` | data | `mass.config` | No version number. `migrate()` in `controllers/config/migrations.py` runs at every load; each step checks whether it still has work to do. The previous file is kept as `settings.json.backup`. |
 | `library.db` | data | `mass.music` | `DB_SCHEMA_VERSION` in `controllers/music/constants.py`, steps in `migrate_database` (`controllers/music/migrations.py`). The file is backed up before a migration. A failed migration starts a fresh database, which means a full rescan for the user. |
 | `cache.db` | cache | `mass.cache` | Its own `DB_SCHEMA_VERSION` in `controllers/cache/constants.py`. A failed migration drops the cache table and starts empty. |
-| `auth.db` | data | `mass.webserver` (`AuthenticationManager`) | Users, tokens and the secret that signs tokens. `DB_SCHEMA_VERSION` and `_migrate_database` in `controllers/webserver/auth.py`. |
+| `auth.db` | data | `mass.webserver` (`AuthenticationManager`) | Users, their roles and ways to sign in, tokens and the secret that signs tokens. `DB_SCHEMA_VERSION` and `_migrate_database` in `controllers/webserver/auth.py`. |
 | `audio_analysis.db` | data | `mass.streams` (`AudioAnalysisController`) | `AA_DB_SCHEMA_VERSION` in `controllers/streams/constants.py`. A file from a newer version is refused, an unusable one is moved aside. |
 | `musicassistant.log` | data | `__main__.py` | Rotated at every start. Clients read it with the `logging/get` command. |
 | `community_providers/` | data | `mass.community_catalog` | Installed community providers, with the catalog's `index.json` and `state.json`. |
@@ -56,7 +56,8 @@ Some state lives inside these files rather than in a file of its own:
 - The queues of the players are kept in `cache.db`, so they survive a restart.
 - The state of scheduled tasks (last run, paused or not) is kept in `settings.json`.
 - Play statistics come from `library.db`; the statistics controller has no file of its own.
-- The data folder also holds smaller folders, such as `custom_images/` (images a user set) and `dsp_irs/` (impulse responses for DSP).
+- The data folder also holds smaller folders, such as `custom_images/` (images a user set), `dsp_irs/` (impulse responses for DSP) and, from Music Assistant 2.12, `room_correction/` (calibrations and correction profiles).
+- An analysis worker (`--analysis-worker`, Music Assistant 2.12 or newer) keeps its files in a folder `analysis_worker/` of its own, inside the data and the cache folder.
 
 All databases are SQLite, opened through `DatabaseConnection` in `helpers/database.py`. When debugging, query a live database with `SELECT` only; never write to it.
 

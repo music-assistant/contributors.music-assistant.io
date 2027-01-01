@@ -5,9 +5,11 @@ sidebar:
   order: 2
 ---
 
-The `statistics/*` commands return listening statistics built from the play history. Every command needs the `library.read` scope and covers the plays of the authenticated user, unless you ask for [other users](#other-users).
+The `statistics/*` commands return listening statistics built from the play history. The commands that read statistics need the `library.read` scope, the commands for [hidden tracks](#hidden-tracks) `library.write`. Every command is about the authenticated user, unless you ask for [other users](#other-users).
 
-Schema version 99 does not guarantee that the statistics commands are available. Schema version 100 does not guarantee all the result details described on this page. The commands and some result changes did not have a dedicated schema version bump. A server with schema version 101 or newer has all the commands and result details described here. The optional arguments for [other users](#other-users) require schema version 103 or newer.
+Schema version 99 does not guarantee that the statistics commands are available. Schema version 100 does not guarantee all the result details described on this page. The commands and some result changes did not have a dedicated schema version bump. A server with schema version 101 or newer has all the commands and result details described here that are not marked 2.12. The optional arguments for [other users](#other-users) require schema version 103 or newer.
+
+What is marked 2.12 needs Music Assistant 2.12 or newer. It did not get a schema version bump of its own either. A server with schema version 151 or newer has all of it, except that 151 does not guarantee the commands for [hidden tracks](#hidden-tracks). A server without a command answers with the error `InvalidCommand`.
 
 ## Commands
 
@@ -21,6 +23,11 @@ Schema version 99 does not guarantee that the statistics commands are available.
 | `statistics/plays_over_time` | `list[TimeSeriesPoint]` |
 | `statistics/listening_activity` | `list[HeatmapPoint]` |
 | `statistics/listening_time` | `list[ListeningTimeItem]` |
+| `statistics/listening_time_over_time` (2.12) | `list[TimeSeriesPoint]` |
+| `statistics/listening_time_activity` (2.12) | `list[HeatmapPoint]` |
+| `statistics/seasonal_wrap` (2.12) | `SeasonalWrap` or `null` |
+| `statistics/hide_track`, `statistics/show_track` (2.12) | nothing |
+| `statistics/list_hidden_tracks` (2.12) | a list of objects with an `item` and `hidden_at` |
 
 The result models live in [`music_assistant_models.statistics`](https://github.com/music-assistant/models/blob/main/music_assistant_models/statistics.py).
 The command docstrings in the server describe every parameter.
@@ -57,7 +64,11 @@ Pass the user's IANA `timezone` (for example `Europe/Berlin`). It sets where `to
 
 ## Other users
 
-Every command except `statistics/play_history` takes `users`, a list of user ids or usernames, and `all_users`, to combine the plays of several users. Asking for someone else's plays needs the `users.impersonate` scope and fails with `InsufficientPermissions` without it. Both arguments require API schema version 103 or newer.
+Every command except `statistics/play_history`, `statistics/seasonal_wrap` and those for hidden tracks takes `users`, a list of user ids or usernames, and `all_users`, to combine the plays of several users. Asking for someone else's plays needs the `users.impersonate` scope and fails with `InsufficientPermissions` without it. Both arguments require API schema version 103 or newer.
+
+## Hidden tracks
+
+On 2.12, a user can leave a track out of their own statistics with `statistics/hide_track`, and take that back with `statistics/show_track`. Its plays then do not count in any statistic, also when they are combined with those of other users. `play_history` still lists them.
 
 ## Result details
 
@@ -73,5 +84,8 @@ Every command except `statistics/play_history` takes `users`, a list of user ids
     | `month` | `2026-10` |
 
 - **`listening_activity`** returns one `HeatmapPoint` per hour of day (`0`-`23`) and weekday (`0` is Monday) that has plays. Missing cells mean no plays.
-- **`listening_time`** sums the durations of completed plays of library tracks, in minutes. With `group_by="artist"` each result carries the artist in `item`, so two artists with the same name stay separate. With `group_by="genre"`, `item` is `null`.
+- **`listening_time`** sums the durations of completed plays of tracks, in minutes. On 2.11 only library tracks count; on 2.12 a track outside the library with a known length counts for its artist too. With `group_by="artist"` each result carries the artist in `item`, so two artists with the same name stay separate. With `group_by="genre"`, `item` is `null`. On 2.12 you can also group by `audiobook`, `podcast`, `radio`, `author` or `narrator`, which sums the measured listening time and carries the item in `item`.
+- **`listening_time_over_time`** returns a complete series like `plays_over_time`, with the seconds listened to audiobooks and podcasts as `value`. Pass `media_type` for one of the two.
+- **`listening_time_activity`** returns cells like `listening_activity`, with the seconds listened as `value`: tracks, audiobooks, podcasts and radio together.
+- **`seasonal_wrap`** returns the recap of the last finished season of three months, starting in December, March, June or September. It is `null` for a season before December 2026 or with fewer than 50 completed track plays.
 - **Genre and decade** results only count library tracks with a known genre or album year.

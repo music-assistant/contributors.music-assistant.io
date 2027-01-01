@@ -18,7 +18,7 @@ Every provider subclasses `Provider` (`music_assistant/models/provider.py`) thro
 | `METADATA` | `MetadataProvider` | Images, descriptions, lyrics and other metadata for library items |
 | `PLUGIN` | `PluginProvider` | Anything else, such as an audio source a player can play, or an AI, speech or image engine |
 | `AUDIO_ANALYSIS` | `AudioAnalysisProvider` | Analysis of the audio of a track, such as beats, key or loudness |
-| `AUTH` | `AuthProvider` | A way to sign in, such as Home Assistant or an identity provider that speaks OpenID Connect |
+| `AUTH` | `AuthProvider` | A way to sign in, such as Home Assistant or an identity provider that speaks OpenID Connect (Music Assistant 2.12 or newer). Only in the server: the community catalog does not take this type |
 
 The core controllers also have a manifest, of type `CORE`. That is how their settings show up next to those of the providers.
 
@@ -55,9 +55,9 @@ stateDiagram-v2
 - **Configured.** A provider loads only when it has a config. Built-in providers get one by themselves. A few providers in `DEFAULT_PROVIDERS` (`constants.py`) are set up by the server once, some only after their devices were seen on the network. All others are added by the user, through the settings or a setup flow.
 - **Loading.** `_load_provider` in `mass.py` imports the module (for a core provider it first installs the pinned `requirements`), calls `setup()`, loads and validates the config, and calls `handle_async_init()`, each with a time limit. A provider with `depends_on` waits until that provider has loaded.
 - **Loaded.** The provider is registered and the music or player controller is told. In the background `loaded_in_mass()` runs, which is where a provider registers its own API commands. Then `PROVIDERS_UPDATED` is signaled and discovery runs for it.
-- **RetryWait and Failed.** The error is stored on the config as `last_error`, so the app can show it. A `MusicAssistantError` is retried after a growing delay. A login error, an `UnsupportedSystemError` or any other exception is not.
+- **RetryWait and Failed.** The error is stored on the config as `last_error`, so the app can show it. A `MusicAssistantError` or a failed connection (`aiohttp.ClientConnectionError`) is retried after a growing delay. A login error, an `UnsupportedSystemError` or any other exception is not.
 - **Config changed.** By default `Provider.update_config` reloads the provider a second after a setting changes.
-- **Unload.** `mass.unload_provider` stops its library sync, unloads providers that depend on it, removes its players and calls `unload(is_removed)`.
+- **Unload.** `mass.unload_provider` stops its library sync, unloads providers that depend on it, takes its protocols off their players and calls `unload(is_removed)`. The players stay.
 
 ## Features
 
@@ -69,7 +69,7 @@ One provider domain can run as several instances when its manifest sets `multi_i
 
 ## Built-in, core and community
 
-- **Built-in** providers (`builtin` in the manifest) are always configured and load also in safe mode. The `allow_disable` field says whether the user can switch one off.
+- **Built-in** providers (`builtin` in the manifest) are always configured and load also in safe mode, as do the providers of type `AUTH`. The `allow_disable` field says whether the user can switch one off.
 - The **tier** (`ProviderTier`) says who maintains a provider. `CORE` providers ship in the server repository. `COMMUNITY` providers live in their own repository and are installed through the **community catalog**.
 - The community catalog controller installs a community provider into the data folder, under `community_providers/<domain>/`. It registers the manifest only while the catalog's index allows that version to load. From then on the provider loads like any other. Its requirements go into a folder of their own, never into the server's environment.
 - During development, `--dev-providers-dir` loads providers from a folder outside the server, as community providers, in dev mode only.

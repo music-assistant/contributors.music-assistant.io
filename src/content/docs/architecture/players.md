@@ -18,7 +18,7 @@ flowchart LR
   P["Player<br/>owned by the player controller"]
   DER["derive_player_state"]
   PS["PlayerState<br/>published snapshot"]
-  Q["PlayerQueue<br/>queue_id is player_id"]
+  Q["PlayerQueue<br/>one per player"]
   CL["Clients"]
   SONOS --> REG
   AIR --> REG
@@ -35,7 +35,7 @@ flowchart LR
 - A player provider does not own players. For every way it reaches a device, it builds a `PlayerProtocol` subclass and calls `mass.players.register(protocol)`.
 - The player controller decides which player each protocol belongs to and attaches it. Three providers that reach the same speaker end up on one `Player`.
 - When a protocol reports a change, it calls `update_state()`. The player then runs `derive_player_state` over what all its protocols report, plus the user's config, and publishes the result as a `PlayerState`. A `PLAYER_UPDATED` event goes out only when something changed.
-- Every player has one queue. Its `queue_id` is the `player_id`.
+- Every player has one queue. A client names that queue by the id of the player. Inside the server a queue has an id of its own: translate with `mass.player_queues.queue_id_for(player_id)` and `player_id_for(queue_id)`, and do not store which queue belongs to a player, because moving the music to another player swaps the queues of the two. The two methods need Music Assistant 2.12 or newer (see [`min_server_version`](/providers/manifest/)); on 2.11 both ids are the same.
 - Commands go the other way: the controller routes each command to the protocol that has to carry it out.
 
 A player outlives its protocols. It is created from its stored config at startup, before any provider loads, and stays listed, unavailable, while its device is away.

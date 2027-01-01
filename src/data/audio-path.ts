@@ -122,7 +122,7 @@ export const bytesLabels: Record<Bytes, string> = {
 
 const speakers: Record<Speaker, string> = {
   file: "A speaker that fetches files, in WAV or MP3",
-  hls: "A speaker that takes FLAC only as HLS, such as Sonos S2 or Cast",
+  hls: "A speaker that takes FLAC only as HLS, such as a Sonos S2 speaker",
   stream: "A speaker that fetches a plain stream",
   pcm: "A speaker behind a provider that takes PCM, such as AirPlay or Sendspin",
 };

@@ -43,7 +43,7 @@ The streams controller reads the method at every play start, in `resolve_stream_
 
 ## Where ffmpeg runs
 
-All ffmpeg processes go through `music_assistant/helpers/ffmpeg.py` (`FFMpeg`, `get_ffmpeg_stream`). It runs to decode a source to PCM, to apply the per-item filters, to mix smart fades and crossfades, and for the final encode of every HTTP stream. Some player providers, such as AirPlay and Sendspin, run their own ffmpeg for the player's DSP.
+Most ffmpeg processes go through `music_assistant/helpers/ffmpeg.py` (`FFMpeg`, `get_ffmpeg_stream`); the smart fades mixer and the tag reader (`helpers/tags.py`) start their own. ffmpeg runs to decode a source to PCM, to apply the per-item filters, to mix smart fades and crossfades, and for the final encode of an HTTP stream. A live source whose PCM the player takes unchanged goes out without it. Some player providers, such as AirPlay and Sendspin, run their own ffmpeg for the player's DSP.
 
 ## Guards that must stay
 
