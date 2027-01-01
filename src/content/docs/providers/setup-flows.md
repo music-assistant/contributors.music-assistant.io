@@ -42,17 +42,18 @@ async def run_setup(session: SetupSession) -> None:
         return
 ```
 
-The engine calls `run_setup(session)` when the user starts the flow. Each `await session.form(...)` suspends the coroutine until the user submits; `session.finish(values)` persists the values as `setup_data` and creates (or reloads) the target. If loading fails, `finish` raises `SetupFlowError` — catch it and loop back to a form instead of dead-ending.
+The engine calls `run_setup(session)` when the user starts the flow. Each `await session.form(...)` suspends the coroutine until the user submits; `session.finish(values)` persists the values as `setup_data` and creates (or reloads) the target. If loading fails, `finish` raises `SetupFlowError` — catch it and loop back to a form instead of dead-ending. Pass the error itself, `errors={"base": err}`, so the user reads it in their own language.
 
 ## The SetupSession API
 
 | Call | Purpose |
 |---|---|
-| `await session.form(entries, step_id="user", errors=None, last_step=None, expires_in=None)` | Show a form, return the submitted values. `errors` maps entry keys (or `"base"`) to error slugs/text for a retry round. `last_step` controls the submit button label. |
+| `await session.form(entries, step_id="user", errors=None, last_step=None, expires_in=None, translation_params=None, copy_text=None)` | Show a form, return the submitted values. `errors` maps entry keys (or `"base"`) to error slugs/text, or a `SetupFlowError`, for a retry round. `last_step` controls the submit button label. `translation_params` fills the placeholders in the texts of the step, `copy_text` is a value the user can copy. |
 | `await session.external(url, step_id="auth", expires_in=None)` | Send the user to an external URL (OAuth). Resumes when the flow's `callback_url` is hit; returns the merged GET/POST callback params. |
+| `await session.external_until(awaitable, url, step_id="auth", expires_in=None, translation_params=None, copy_text=None)` | Send the user to an external URL without a callback, such as a device-code login. Resumes when the awaitable (your poll) is done and returns its result. |
 | `session.progress(step_id, text=None, pct=None, image=None)` | Fire-and-forget display-only progress step. Re-emit it to update text, percentage, or image in place. |
 | `await session.progress_until(awaitable, step_id, text=None, image=None, expires_in=None)` | Show progress while awaiting something, with a single deadline that drives both the UI countdown and the enforcement. Raises `StepExpiredError` on the deadline. |
-| `await session.finish(values)` | Persist `values` as the target's `setup_data`, create/reload the target, publish the FINISH step. Raises `SetupFlowError` when the target fails to load with these values. |
+| `await session.finish(values, options=None)` | Persist `values` as the target's `setup_data`, create/reload the target, publish the FINISH step. `options` sets runtime options of a provider as well. Raises `SetupFlowError` when the target fails to load with these values. |
 | `raise AbortFlow(reason)` | End the flow with a translated message (`setup_flow.abort.<reason>`). Use for unrecoverable situations. |
 
 Everything the user sees is translatable — see [Translations](#translations).
@@ -153,7 +154,8 @@ All flow-facing text lives in the provider's `strings.json`:
 }
 ```
 
-- `setup_flow.<step_id>.title` / `.description` — form and external steps
+- `setup_flow.<step_id>.title` / `.description` — form and external steps. Give every step both, and say what to enter and where to find it; Markdown works in the description. A test fails on a step of a built-in provider without them
+- `config_entries.<key>.label` / `.description` — the fields of a form
 - `setup_flow.<step_id>.progress_text` — progress steps (the `text=` argument is the key)
 - `setup_flow.abort.<reason>` — `AbortFlow` reasons
 - `errors.<slug>` — error slugs passed via `errors=` (owner-first resolution: your provider's file wins, then common)
@@ -170,15 +172,19 @@ class MyProvider(MusicProvider):
             ConfigEntry(key="quality", type=ConfigEntryType.STRING, label="Quality", options=...),
         )
 
-    async def handle_config_action(self, action: str) -> tuple[ConfigEntry, ...]:
-        """Handle a one-shot action button press and re-render the entries."""
+    async def handle_config_action(
+        self, action: str
+    ) -> tuple[ConfigEntry, ...] | ConfigActionResult | None:
+        """Handle a one-shot action button press."""
         if action == "clear_cache":
             await self._clear_cache()
-            return await self.get_config_entries()
+            return ConfigActionResult(message="The cache is empty")
         return await super().handle_config_action(action)
 ```
 
-`ConfigEntryType.ACTION` entries render as buttons; a press arrives via `config/providers/invoke_action` → `handle_config_action(action)`. Actions are one-shot side effects on saved state — anything that needs input or multiple steps belongs in the setup flow. An action that must open a browser page returns a `ConfigEntryType.URL` entry in its response; the frontend opens it once and drops it from the form.
+`ConfigEntryType.ACTION` entries render as buttons; a press arrives via `config/providers/invoke_action` → `handle_config_action(action)`. Actions are one-shot side effects on saved state — anything that needs input or multiple steps belongs in the setup flow. Return a `ConfigActionResult` with a `message` to show or an `open_url` to open once, `None` when there is nothing to report, or config entries to show the form again with those. Raise an error when the action fails.
+
+An entry with `options` only takes one of those: from Music Assistant 2.12 on, saving any other value fails, except the one that was saved before. The server asks `get_config_entries()` for the options again at that moment, so offer the same ones as when the form was opened. Leave `options` out of a field in which the user can type something else.
 
 ## API commands
 

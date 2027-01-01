@@ -88,7 +88,6 @@ Your problems show as cards next to the ones the troubleshooter offers itself, s
 ## Examples
 
 - [`ytmusic`](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/ytmusic/__init__.py) offers the stable stream profile while the experimental fast one is in use.
-- [`filesystem_local`](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/filesystem_local/__init__.py) leaves the album artist of a track without that tag to the user, for a music folder.
 - The AirPlay protocol, in [`airplay/player.py`](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/airplay/player.py), offers its delay setting for a player that is out of sync, and on AirPlay 2 a deeper buffer for one that is silent or drops out while it shows playing.
 - The Sendspin protocol, in [`sendspin/player.py`](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/sendspin/player.py), hands a player that is out of sync over to Speaker sync, while that player and at least one more speaker can be measured.
 

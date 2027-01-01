@@ -26,7 +26,7 @@ You can also improve an existing provider: its `manifest.json` lists its maintai
 ## Where a provider lives
 
 - **In the server**: it ships with every Music Assistant server, and the project supports it. That asks for demand, documentation, tests and a maintainer.
-- **In your own repository**: administrators install it from the community catalog in the Marketplace. You release when you want, and the project does not support it.
+- **In your own repository**: administrators install it from the community catalog in the Marketplace. You release when you want, and the project does not support it. The catalog takes every type except `auth`.
 
 [Building a provider](/providers/building-a-provider/) compares the two and covers the template, testing and joining the community catalog.
 

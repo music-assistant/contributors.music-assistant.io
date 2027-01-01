@@ -27,7 +27,9 @@ provider in the pull request that makes such a change; when a change still break
 it.
 
 You work in a fork of the server, and a maintainer reviews the new provider against the
-[usage policy](https://github.com/music-assistant/.github/blob/main/USAGE_POLICY.md). After that,
+[usage policy](https://github.com/music-assistant/.github/blob/main/USAGE_POLICY.md). When it seems
+to fit the community catalog better, for example because it only serves one country, the review bot
+says so on your pull request and waits with its review until a maintainer has decided. After that,
 you merge most changes to your own provider yourself through the review bot. A built-in provider
 whose maintainer no longer follows up may be moved to the community catalog; that is announced
 first, so someone can take it over. The
@@ -66,7 +68,8 @@ which also say what is allowed at the user's own risk.
 
 A server stops loading a blocked provider once its next daily check of the community catalog
 fetches the block; its users keep their settings and library. A blocked version is skipped the
-same way.
+same way. When the team withdraws or blocks your provider, or one version of it, an issue on the
+registry mentions you with the reason and how to get listed again.
 
 ## The template
 
@@ -262,12 +265,17 @@ provider, when it has not seen it before, and checks it. Every night it also tes
 versions of each provider again against the current server of every channel it tests: the nightly,
 the beta and the newest stable channel.
 
-- A version that passes on a channel is offered to the servers on that channel.
+The Marketplace shows the text of your release as "What's new". The registry takes that text
+together with the release, so write it before you publish: a later edit does not reach users.
+
+- A version that passes on a channel is offered to the servers on that channel. On Music Assistant
+  2.12 or newer it installs by itself while nothing plays, unless the administrator turned automatic
+  updates off.
 - A version that fails, or that stops loading on a channel, is not offered there. Servers on that
   channel that run it switch to the newest version that still passes there; when none does, the
   provider stops loading there.
-- A release that is refused or fails, and a version that stops loading on a channel, are reported
-  in one issue per provider on the
+- A release that is refused, that fails or in which the AI model finds something, and a version
+  that stops loading on a channel, are reported in one issue per provider on the
   [registry](https://github.com/music-assistant/community-catalog/issues?q=label%3Arelease-check),
   with the label `release-check`, the reason and the output of the failing check. The issue
   mentions the maintainers of the provider once, a later failure is added to it as a comment, and
