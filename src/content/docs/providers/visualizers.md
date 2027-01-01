@@ -21,7 +21,13 @@ A version of a community provider that uses it sets [`min_server_version`](/prov
 | `color` | The palette of the artwork: `background_dark`, `background_light`, `primary`, `accent`, `on_dark` and `on_light` | When it changes |
 | `track` | The whole track at once, to see a drop or the start of the singing coming: its length, tempo and key, and how the energy, the bass and the vocals go over it | At the start of a track, after a seek, and when the server knows more |
 
-Beats need the Smart Fades provider, and so does everything in `track` except the length. It analyzes a track while it plays for the first time, once it has all of its audio. That takes some seconds for most sources. Some, such as YouTube Music, hand out their audio at playing speed: there you get these from the second play on. Radio stations work too, without beats and with nothing in `track`. Audio that does not go through the playback buffer of the server gives no data: Spotify Connect, the AirPlay Receiver, a line-in and Dolby Atmos.
+Beats need the Smart Fades provider, and so does everything in `track` except the length. It analyzes a track while it plays for the first time, once it has all of its audio:
+
+- For most sources that takes some seconds, and longer for a long track on a server with little memory.
+- Some sources, such as YouTube Music, hand out their audio at playing speed. There you get these from the second play on.
+- Some items never get them: a track in which it finds no beat, one longer than half an hour, an audiobook and a podcast.
+
+Radio stations work too, without beats and with nothing in `track`. Audio that does not go through the playback buffer of the server gives no data: Spotify Connect, the AirPlay Receiver, a line-in and Dolby Atmos.
 
 The server makes the data shortly before it is heard, so it can take a few seconds before the first of it arrives.
 
@@ -70,7 +76,7 @@ A [page](/providers/pages/) asks the app for the data with `musicAssistant.watch
 | `peak` | `strength`, from 0 to 1. One hit can give a few in a row, each weaker than the one before |
 | `beat` | `downbeat`, `true` for the first beat of a bar |
 | `color` | `colors`, each field with `[red, green, blue]` or `null` |
-| `track` | `position`, how many seconds into the track the player is now, and `duration`, its length in seconds. `bpm`, `beatsPerBar`, `key` such as `"F#"`, and `mode`: `"major"` or `"minor"`. `energy`, `bass` and `vocals`, each a `Float32Array` over the whole track: see [Look ahead](#look-ahead). What is not known is `null` |
+| `track` | `position`, how many seconds into the track the player is now, and `duration`, its length in seconds. For a podcast or an audiobook at another speed both are in seconds of listening. `bpm`, `beatsPerBar`, `key` such as `"F#"`, and `mode`: `"major"` or `"minor"`. `energy`, `bass` and `vocals`, each a `Float32Array` over the whole track: see [Look ahead](#look-ahead). What is not known is `null` |
 | `stopped` | None. Nothing plays any more: clear what you drew |
 
 In the page's own window `window.musicAssistant` is missing, so tell the user there to open the page from the menu of the app. Or serve the data yourself, with a WebSocket from `handle_page_request()` that passes on what the provider gets (below).
@@ -126,7 +132,7 @@ Your function gets one of four things:
 - `VisualizerFrame`, with the `type`, `timestamp_us` and `data`. Frames arrive about 5 seconds before they are heard, and the beats of a track all at once, so hold each one until its time: `timestamp_us` counts in microseconds on the clock of `time.monotonic()`. Frames of one type come in the order they are heard. `data` holds the bytes the [README](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/visualizer/README.md) describes.
 - `VisualizerReset`: the frames you still hold no longer apply, so drop them all. That happens at a new track, a seek or a pause, and also when the player turns out to be a bit earlier or later than it seemed. Frames that still count come again, with their new moments. `playing` is `False` when nothing plays any more.
 - `VisualizerColors`, with the `palette` of the artwork.
-- `VisualizerTrack`, with what is known of the whole track, to [look ahead](#look-ahead) with. `start_us` is the moment its start is heard, or would have been, on the clock of `timestamp_us`. The curves are `bytes`, with a value from 0 to 255 for each step. One comes after every reset while something plays, and another when more is known.
+- `VisualizerTrack`, with what is known of the whole track, to [look ahead](#look-ahead) with. `start_us` is the moment its start is heard, or would have been, in microseconds of `time.monotonic()` like `timestamp_us`. The curves are `bytes`, with a value from 0 to 255 for each step. One comes after every reset while something plays, and another when more is known.
 
 Call the function you got back in `unload()`. The server stops the calculation when the last one has left.
 
