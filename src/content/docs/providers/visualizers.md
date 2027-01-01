@@ -55,11 +55,12 @@ A [page](/providers/pages/) asks the app for the data with `musicAssistant.watch
 
 - Check that the function exists, as in the example: the mobile app does not have it yet.
 - `types` are the kinds of data you want. Ask only for what you draw. The default is `["waveform", "beat", "color"]`.
-- `player` is a player id. Leave it out to follow the player that is selected in the app.
+- `player` is a player id. Leave it out to follow the player that is selected in the app. The `player` frame tells which one that is, so you can show its track as well.
 - The call returns a function that stops the data. A page has one watch: a second call takes the place of the first. It also ends when the user leaves the page.
 
 | Frame | Fields |
 |---|---|
+| `player` | `player`, the id of the player the next frames belong to, or `null` when there is none. Comes first, and again when the user selects another player |
 | `waveform` | `samples`, a `Uint8Array` of 1024 samples in which 128 is silence, and `sampleRate` in Hz |
 | `spectrum` | `levels`, a `Float32Array` of 64 levels from low to high, from 0 (-60 dB or less) to 1 (0 dB) |
 | `loudness` | `level`, on the same scale |
