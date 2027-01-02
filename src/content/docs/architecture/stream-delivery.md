@@ -62,7 +62,7 @@ The file is virtual: each request for a part gets an encode of its own, read fro
 FLAC gets one of two things instead:
 
 - **A stream without a length.** This is what every player gets in FLAC unless it declares otherwise.
-- **An HLS stream**, for a player whose playable formats name `Delivery.HLS` for FLAC (`HLS_CODECS` in `controllers/streams/hls_stream.py`). The item goes out as a playlist of segments of FLAC in fragmented MP4. The playlist declares the length, and the player pauses, resumes and seeks by asking for a segment. The size of a segment does not have to be known before it is encoded. The [Sonos](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/sonos/player.py), [Bluesound](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/bluesound/player.py) and [Google Cast](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/chromecast/player.py) providers declare it, in `playable_formats`.
+- **An HLS stream**, for a player whose playable formats name `Delivery.HLS` for FLAC (`HLS_CODECS` in `controllers/streams/hls_stream.py`). The item goes out as a playlist of segments of FLAC in fragmented MP4. The playlist declares the length, and the player pauses, resumes and seeks by asking for a segment. The size of a segment does not have to be known before it is encoded. The [Sonos](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/sonos/player.py) provider declares it in `playable_formats`, and so does the [Google Cast](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/chromecast/player.py) provider for certain devices made by Google or Samsung. Dolby Digital Plus, for 5.1 on a player that takes it, goes out as HLS too (Music Assistant 2.12 or newer).
 
 The ways a format names are the only ways that player gets the codec. A player that takes FLAC only as HLS gets every stream without a length in FLAC as a live HLS stream: the flow stream, a radio station, a live source, and an item that cannot declare its length. The flow stream and such an item then wait for the player, which resumes a pause by itself (`StreamsController.pauses_in_place`); for a radio station or a live source a pause is a stop. Where a stream can only go out without a length, such as the stream of a universal group, a player that does not take its codec that way gets its uncompressed level instead (`PlayerProtocol.deliverable_codec`).
 
@@ -84,8 +84,9 @@ These properties of [`PlayerProtocol`](https://github.com/music-assistant/server
 
 | Property | Set it when |
 | --- | --- |
-| `playable_formats` | The device plays other codecs, sample rates or bit depths than the default: WAV, FLAC and MP3 in what the sample rates setting offers. The codecs give the player its playback quality levels. Add `deliveries` to a format only when the device takes that codec in specific ways; the ways you name are the only ones it gets. |
+| `playable_formats` | The device plays other codecs, sample rates or bit depths than the default: WAV, FLAC and MP3 in what the sample rates setting offers. The codecs give the player its playback quality levels. Add `deliveries` to a format only when the device takes that codec in specific ways; the ways you name are the only ones it gets. Add `channels` to a format (Music Assistant 2.12 or newer) when the device also plays 5.1 (`6`) or 7.1 (`8`) in it. |
 | `default_playback_quirks` | The device wants its audio delivered in a particular way. Return each `PlaybackQuirk` it has, see below. |
+| `default_icy_metadata` | The device has no use for track info inside an endless stream: return `None`. Without it the user gets a setting for it, which is off by default. Needs Music Assistant 2.12 or newer. |
 | `can_seek_in_file` | The device can seek by itself in the file or HLS stream it plays. Return what the device reports about the item it plays now. A seek from Music Assistant then goes to the protocol's `seek`. |
 | `playback_methods` | The device cannot play a method. Leave out track by track for a device that gets the queue pushed to it as one stream, or that cannot report the end of an item. The player queue method needs `PlayerFeature.ENQUEUE`. |
 | `default_playback_method` | Another method than the default works better on the device. The default is the player queue when it is offered, else the continuous stream. |
@@ -101,6 +102,8 @@ These are the playback quirks:
 | `REQUIRES_CONTENT_RANGE` | The device asks for a radio station or a live source as a part of a file, with a `Range` request that names both ends, and plays only a few seconds when it gets a stream without a length. Such a request is then answered as that part of a file with a declared size. |
 | `KEEPS_OLD_NEXT_TRACK` | The device is a DLNA renderer that keeps the next track it was handed when it gets something new to play, and goes on into that old track afterwards. It then gets an empty next track before every start. UPnP has no action to clear a next track, and some renderers play nothing after an empty one, so declare it only for a device that needs it. Only the DLNA provider reads this quirk. |
 
+Playback quirks need Music Assistant 2.12 or newer, so a version of a community provider that declares them sets [`min_server_version`](/providers/manifest/) to `2.12`. On 2.11 a protocol overrides the properties `fetches_files`, `requires_complete_files`, `requires_content_length` and `requires_zero_wav_data_size` instead; 2.12 still reads those, with a warning in the log.
+
 A provider that serves a stream itself reads the quirks from `playback_quirks`, which also holds the ones a user tries.
 
 [`_demo_player_provider/player.py`](https://github.com/music-assistant/server/blob/dev/music_assistant/providers/_demo_player_provider/player.py) shows `playable_formats` and `playback_methods` with comments. The Bluesound and Cast providers declare playback quirks.
@@ -110,7 +113,7 @@ A provider that serves a stream itself reads the quirks from `playback_quirks`, 
 
 ### Try other quirks on a device
 
-You can find out which quirks a device needs without a change in the code, also on a device that only a user has. In the troubleshooter of the player, pick "My problem is not listed, or nothing helped" and then "Try other delivery options". It lists the playback quirks that make a difference for the player, with the ones it uses now already selected. Each option shows the value of its quirk, such as `fetches_files`, so you can tell a user exactly which one to change.
+On Music Assistant 2.12 or newer, you can find out which quirks a device needs without a change in the code, also on a device that only a user has. In the troubleshooter of the player, pick "My problem is not listed, or nothing helped" and then "Try other delivery options". It lists the playback quirks that make a difference for the player, with the ones it uses now already selected. Each option shows the value of its quirk, such as `fetches_files`, so you can tell a user exactly which one to change.
 
 - What the player plays starts again with the new choice.
 - Nothing is saved. The choice counts until the user picks "Stop trying" in the same place, or until the server restarts.

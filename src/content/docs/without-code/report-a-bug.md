@@ -14,6 +14,7 @@ A clear report with steps to reproduce often saves the developers more time than
 | The server or the web interface | [The support repository](https://github.com/music-assistant/support/issues/new/choose): **Bug report**, or **Frontend/UI bug report** for a glitch in the interface only |
 | The mobile app | [The mobile app repository](https://github.com/music-assistant/mobile-app/issues/new/choose) |
 | The desktop app | [The desktop app repository](https://github.com/music-assistant/desktop-app/issues/new/choose) |
+| The Apple TV app | [The Apple TV app repository](https://github.com/music-assistant/tvos/issues) |
 | Controlling Music Assistant from Home Assistant | [Home Assistant core](https://github.com/home-assistant/core/issues), with **Music Assistant** as the integration |
 | A provider from the community catalog | Its own maintainer: open the entry in the Marketplace and use **Get help** or **Source code** |
 
@@ -31,6 +32,10 @@ A clear report with steps to reproduce often saves the developers more time than
 - **How you run it:** the Home Assistant app or a Docker container.
 - **Diagnostics report:** **Settings → System → Diagnostics → Download diagnostics**. Attach the file, don't paste it. It is privacy-sanitized, so it is safe to share. No such button? Attach the full server log, with **Download logfile** in the same view.
 - **For an interface bug:** your browser and operating system, and a screenshot or short recording.
+
+## After you send it
+
+In the support repository, Bot-MArley, the bot of the maintainers, usually gives the first answer. Its comments say that they are written with AI. It points to a known cause or fix, or asks for what is missing. Answer in the issue: when a question to you stays open for two weeks, the issue is closed.
 
 ## Keep it useful
 

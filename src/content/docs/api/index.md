@@ -18,7 +18,7 @@ Every Music Assistant server offers the same API that its own frontend, the apps
 ## Start here
 
 1. **Open the API documentation of a server.** Every server serves it at `/api-docs`, such as `http://localhost:8095/api-docs`: a commands reference with examples, a schemas reference and a Swagger UI.
-2. **Get a token.** Authentication is required, except through Home Assistant Ingress. Sign in with `POST /auth/login`, or create a long-lived token in your profile in the web interface.
+2. **Get a token.** Authentication is required, except through Home Assistant Ingress. Create a long-lived token in your profile in the web interface, or [sign in from your client](#sign-in-from-your-client).
 3. **Connect.**
    - WebSocket at `/ws`: send the `auth` command with your token first, then commands with a `message_id` each. You receive events, such as `player_updated`, without asking.
    - HTTP at `/api`: `POST` a command with the token in an `Authorization: Bearer` header. Use it for one-off commands.
@@ -26,6 +26,14 @@ Every Music Assistant server offers the same API that its own frontend, the apps
 5. **Use the Python client** if you write Python: `pip install music-assistant-client`. The Home Assistant integration uses it too. Its models come from `music-assistant-models`, which the server shares.
 
 For listings (sorting, filtering, paging and random order), follow the [listing contract](/api/listing-contract/). For listening statistics, see the [statistics API](/api/statistics/). To draw along with the music, open the [visualizer WebSocket](/providers/visualizers/#in-an-app-of-your-own).
+
+### Sign in from your client
+
+- **With a username and password:** `POST /auth/login`, or the `auth/login` command. Do not offer only this: from schema version 144 a user can exist without a password, and from 145 an administrator can switch password sign-in off for everyone but administrators. `auth/signin_methods` (from 145) lists what a server offers.
+- **In the browser, with any method:** from schema version 148, open `/login` on the server with a `return_url`, a PKCE `code_challenge` and `code_challenge_method=S256`. The browser returns to your `return_url` with a `code` and a `state`, and `auth/exchange` trades those and your code verifier for a token. From 142, `auth/authorization_url` starts the same for one method that redirects, such as Home Assistant.
+- **On a device where typing is hard, such as a TV:** from schema version 147, call `auth/device/start` and show the code it returns. The user approves it on a device where they are signed in, while yours calls `auth/device/poll` until it gets a token.
+
+The [webserver README](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/webserver/README.md#authentication-system) describes each flow.
 
 ### If you build a player
 

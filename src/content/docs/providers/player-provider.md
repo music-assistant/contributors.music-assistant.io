@@ -31,7 +31,9 @@ To publish a change, set the `_attr_*` values and call `self.update_state()`. Th
 
 A protocol also declares what its device plays and how it takes a stream: its codecs, the playback methods it offers, and its playback quirks, such as that it fetches files. [How a speaker gets its audio](/architecture/stream-delivery/) explains these traits and when to set them.
 
-A device that plays 5.1 or 7.1 lists 6 or 8 next to 2 in the `channels` of each playable format it takes that layout in. Its player then offers those layouts in the **Output channel mode** setting. A stream in one of those formats arrives in the layout the user picks, stereo music included. The first player of the demo provider shows it. [The contract](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/players/README.md#what-a-provider-has-to-do) holds the channel order and says when a stream is stereo anyway, such as in a group.
+A device that plays 5.1 or 7.1 lists 6 or 8 next to 2 in the `channels` of each playable format it takes that layout in. Its player then offers those layouts in the **Output channel mode** setting. A stream in one of those formats arrives in the layout the user picks, stereo music included. The first player of the demo provider shows it. [The contract](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/players/README.md#what-a-provider-has-to-do) holds the channel order and says when a stream is stereo anyway, such as in a group. `channels` needs Music Assistant 2.12 or newer ([`min_server_version`](/providers/manifest/)).
+
+A device that applies a volume command the moment it arrives declares `PlayerFeature.SMOOTH_VOLUME`. Its player then offers the **Smooth volume transitions** setting, which sends a volume change as a quick series of `volume_set()` calls. Override `can_glide_volume` when the device takes such a series only some of the time. This feature needs Music Assistant 2.12 or newer too.
 
 A protocol can also offer [problems in the troubleshooter](/providers/troubleshooter-problems/) of its player, such as `out_of_sync` with its delay setting.
 

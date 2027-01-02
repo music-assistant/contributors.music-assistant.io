@@ -30,7 +30,7 @@ Requests to download, export or archive music are closed, as the [usage policy](
 
 Not every request is built. Music Assistant is made by a small team and by contributors in their spare time. The team watches the votes on the opening post of each request and uses them to set priorities: the requests with the most votes are the first ones considered for the [project board](https://github.com/orgs/music-assistant/projects/2), which shows what is being worked on.
 
-Want a feature badly and can code? You can build it yourself and open a pull request. The team still weighs how many people want the change before it is merged, so link the feature request in your pull request, or start one. Mention it on [Discord](https://discord.gg/kaVm8hGpne) before you start, and see [Your first contribution](/start/first-contribution/).
+Want a feature badly and can code? You can build it yourself and open a pull request. The team still weighs how many people want the change before it is merged, so link the feature request in your pull request, or start one. For your first pull request, [the votes on that request count](/start/pull-requests/#your-first-pull-request). Mention it on [Discord](https://discord.gg/kaVm8hGpne) before you start, and see [Your first contribution](/start/first-contribution/).
 
 ## Join the feedback squad
 

@@ -111,6 +111,7 @@ Every request to the service goes through one of them. There is no switch to ski
 | `initial_backoff` | `5` | Seconds of the first wait without a hint from the service. It doubles per retry, up to 120. |
 | `low_priority_retry_attempts` | `retry_attempts` | Attempts for background work. Use `1` when the job tries again on its next run anyway. |
 | `foreground_waits_out_cooldown` | `True` | Set `False` when another route can serve the call meanwhile: user actions and playback then fail at once on any cooldown. |
+| `burst` | `None` | A `Burst(size, interval)`: how many requests may run ahead of the rate limit, and the seconds between them, for a service that allows a short burst. Background work does not use it. Needs Music Assistant 2.12 or newer ([`min_server_version`](/providers/manifest/)). |
 
 Set `rate_limit` and `period` to what the service documents. Without a documented limit, the keyless metadata providers use one request per second. Create the throttler per instance, or as a class attribute to share one limit between all accounts, as Qobuz does.
 

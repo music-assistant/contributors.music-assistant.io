@@ -45,6 +45,8 @@ export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix)/lib:/usr/local/lib:/usr/lib"
 3. Activate the environment yourself: `source .venv/bin/activate`. The script cannot do that for your shell.
 4. Run `scripts/setup.sh` again after every pull, because the requirements change often.
 
+In a git worktree, the pre-commit hooks use the `.venv` of the main checkout. Run `scripts/setup.sh` in the worktree to give it an environment of its own, which its hooks then use.
+
 ## VS Code
 
 Select `.venv` as the Python interpreter. `.vscode/launch.json` has three launch configurations:

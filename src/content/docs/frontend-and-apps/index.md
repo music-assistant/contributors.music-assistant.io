@@ -1,6 +1,6 @@
 ---
 title: Frontend and apps
-description: Find the web frontend, the mobile and desktop apps and the Home Assistant projects, with the stack and the contributor guide of each.
+description: Find the web frontend, the mobile, desktop and Apple TV apps and the Home Assistant projects, with the stack and the contributor guide of each.
 sidebar:
   label: Overview
   order: 0
@@ -28,6 +28,12 @@ The companion app for Windows, macOS and Linux: it wraps the web frontend of you
 
 **Start here:** you need Rust, Node.js and Yarn or npm, and a running Music Assistant server. Run `yarn install` and `yarn dev`, and `yarn lint` before you commit. The [contributing guide](https://github.com/music-assistant/desktop-app/blob/main/CONTRIBUTING.md) has the rest.
 
+### Apple TV app
+
+The app that shows what is playing, Party mode and the Music Quiz on a TV. A native tvOS app in Swift and SwiftUI. Repository: [music-assistant/tvos](https://github.com/music-assistant/tvos).
+
+**Start here:** you need a Mac with Xcode 26 or newer, [XcodeGen](https://github.com/yonaskolb/XcodeGen) and a tvOS simulator. Run `xcodegen generate` and open `MusicAssistant.xcodeproj`. A debug build can open any screen with sample data, without a server. The [README](https://github.com/music-assistant/tvos#development) has the build and test commands.
+
 ### Home Assistant integration
 
 The integration that connects Home Assistant to a Music Assistant server and offers its players as media players. It lives in Home Assistant's own repository, in [`homeassistant/components/music_assistant`](https://github.com/home-assistant/core/tree/dev/homeassistant/components/music_assistant), talks to the server through the [Python client](/api/), and follows the [Home Assistant contribution process](https://contributors.home-assistant.io/).
@@ -45,6 +51,6 @@ The repository [music-assistant/home-assistant-addon](https://github.com/music-a
 ## Who to talk to
 
 - Ask questions on [Discord](https://discord.gg/kaVm8hGpne).
-- Report a bug in the place [Report a bug well](/without-code/report-a-bug/) names: the support repository for the web frontend, their own repository for the mobile and desktop apps.
+- Report a bug in the place [Report a bug well](/without-code/report-a-bug/) names: the support repository for the web frontend, their own repository for the mobile, desktop and Apple TV apps.
 - Suggest a feature in [Feature requests and ideas](https://github.com/orgs/music-assistant/discussions/categories/feature-requests-and-ideas).
 - For the mobile app, pick and discuss work in its [issues](https://github.com/music-assistant/mobile-app/issues).

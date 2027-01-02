@@ -35,7 +35,7 @@ Answer questions, help sort incoming issues, or fix music data on MusicBrainz so
 
 ### You speak another language
 
-Translate the web interface, the server, the mobile app or the desktop app, in your browser.
+Translate the web interface, the server, the mobile app, the desktop app or the Apple TV app, in your browser.
 
 **You need:** a free Lokalise account, which you create when you join a project.
 
@@ -61,6 +61,8 @@ Suggest a feature, add your use case to existing requests, and give feedback on 
 
 AI tools are welcome, with a human in the loop: you understand every change in your pull request and explain it in your own words. Read the [AI policy](https://github.com/music-assistant/.github/blob/main/AI_POLICY.md) before you start.
 
+Your first pull request on the server links the issue or the request it is for, see [Your first pull request](/start/pull-requests/#your-first-pull-request).
+
 ### You write Python
 
 The server is written in Python and relies heavily on asyncio. A bug in a player or music service you own is a good first fix, because you can test it yourself.
@@ -77,9 +79,9 @@ Each provider is a self-contained folder, so you can start without knowing the w
 
 **Start here:** [Build a provider](/providers/)
 
-### You write TypeScript/Vue or build mobile or desktop apps
+### You write TypeScript/Vue or build apps
 
-The web interface is Vue and TypeScript, the mobile app is Kotlin Multiplatform, and the desktop app is built with Tauri.
+The web interface is Vue and TypeScript, the mobile app is Kotlin Multiplatform, the desktop app is built with Tauri, and the Apple TV app is Swift.
 
 **You need:** experience with one of those stacks, and a Music Assistant server to connect to.
 

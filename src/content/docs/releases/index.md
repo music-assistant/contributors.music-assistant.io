@@ -14,10 +14,10 @@ This page tells you when a merged pull request reaches users, and what your pull
 |---|---|---|---|
 | Nightly | `dev` | Every night, when at least two commits landed since the last one (a merged pull request is one commit) | `nightly` |
 | Beta | `dev` | Planned every Friday, sometimes more often | `beta` |
-| Stable | `stable` | A new minor version every three months, after a beta cycle | `stable`, `latest`, `X.Y`, `X` |
+| Stable | `stable`, a new minor version from `rc` | A new minor version every three months, after a beta cycle | `stable`, `latest`, `X.Y`, `X` |
 | Development image | a branch, pull request or fork you choose | Rebuilt on each new nightly | `dev` |
 
-The images are at `ghcr.io/music-assistant/server`, and Home Assistant has a Music Assistant app for each channel. A release candidate (RC) of a stable version goes to the beta channel. A stable patch release can come out on a Friday, once every two weeks, when an urgent fix needs it. The development image is for testing, see [Try a branch or pull request without a development setup](/server/test/#try-a-branch-or-pull-request-without-a-development-setup).
+The images are at `ghcr.io/music-assistant/server`, and Home Assistant has a Music Assistant app for each channel. A release candidate (RC) of a stable version goes to the beta channel. It is built from the `rc` branch, which the team moves to a commit of `dev`, and the new minor version is the same commit as its last release candidate. A stable patch release comes out when there are fixes that should not wait, in practice about once a week and most often on a Friday. The development image is for testing, see [Try a branch or pull request without a development setup](/server/test/#try-a-branch-or-pull-request-without-a-development-setup).
 
 ## From pull request to users
 
@@ -34,6 +34,7 @@ The release notes are built from the titles and labels of the merged pull reques
 
 - Write the title for users: it says what changes for them, not how the code changed.
 - In the pull request template, tick exactly one type of change. That sets the label.
+- Tick **Worth a mention in the release blog post** too when users would want to read about the change there. That adds the `noteworthy-change` label.
 
 ## Backports to stable
 

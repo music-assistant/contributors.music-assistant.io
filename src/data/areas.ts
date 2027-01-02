@@ -95,7 +95,7 @@ export const areaGroups: AreaGroup[] = [
       {
         title: "Work on the frontend and apps",
         description:
-          "The web interface, the mobile and desktop apps and the Home Assistant integration.",
+          "The web interface, the mobile, desktop and Apple TV apps and the Home Assistant integration.",
         href: "/frontend-and-apps/",
         icon: "laptop",
       },

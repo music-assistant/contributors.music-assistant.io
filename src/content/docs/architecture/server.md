@@ -38,8 +38,10 @@ A core controller is a subclass of `CoreController` (`music_assistant/models/cor
 | `mass.dashboard` | Casting dashboards to display devices | - |
 | `mass.statistics` | Play statistics, read from the library database | - |
 | `mass.storage` | The storage locations the server can see | - |
+| `mass.provider_proxy` | Catalog and metadata requests of providers that go through the Music Assistant proxy, which caches answers and holds the app-level API keys | [provider_proxy](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/provider_proxy/README.md) |
+| `mass.room_correction` | Measuring a room and the correction profiles of players (Music Assistant 2.12 or newer) | [room_correction](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/room_correction/README.md) |
 | `mass.community_catalog` | Installing and loading community providers | [community_catalog](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/community_catalog/README.md) |
-| `mass.ai` | The default AI engines that features use | - |
+| `mass.ai` | The default AI engines that features use | [ai](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/ai/README.md) |
 
 ## Startup order
 
@@ -53,7 +55,7 @@ flowchart TD
   F --> G["post_setup() one controller at a time"]
   G --> H["_register_api_commands()<br/>webserver and discovery set up"]
   H --> I["One-off migrations"]
-  I --> J["_load_builtin_providers()"]
+  I --> J["_load_builtin_providers()<br/>_load_auth_providers()"]
   J --> K{"safe mode?"}
   K -->|"no"| L["_load_providers()<br/>community_catalog.start()"]
   K -->|"yes"| M["RUNNING"]
@@ -68,9 +70,11 @@ This is `MusicAssistant.start()` in `mass.py`, top to bottom.
 - The manifests of all provider folders are read before any controller exists, so the controllers can see which providers there are.
 - The controllers are created, the translations catalog is set up alone, and the rest are set up in parallel. Then `post_setup()` runs for the controllers that need a second step once the others are ready.
 - Only then is the API registered and the webserver started, so no client can call a controller that is not ready.
-- Built-in providers load and are awaited, also in safe mode. In safe mode nothing else loads. Otherwise the other configured providers load a few at a time, and the community catalog starts in the background.
+- Built-in providers and the providers for signing in load and are awaited, also in safe mode. In safe mode nothing else loads. Otherwise the other configured providers load a few at a time, and the community catalog starts in the background.
 
-`stop()` closes the player queues first, cancels the tracked tasks and timers, unloads all providers and then closes the controllers.
+`stop()` closes room correction and the player queues first, cancels the tracked tasks and timers, unloads all providers and then closes the controllers.
+
+Started with `--analysis-worker` (Music Assistant 2.12 or newer), the same program runs as an analysis worker instead: it has no library, players or API, and only analyzes audio for the server it is paired with. See [Analysis Workers](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/README.md#analysis-workers) in the streams README.
 
 ## Conventions that hold everywhere
 
