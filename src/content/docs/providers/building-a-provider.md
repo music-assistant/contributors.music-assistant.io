@@ -172,6 +172,10 @@ The server fetches your repository again at every start, so a restart picks up n
 provider then appears among the providers you can add, with the badge **Community**. When it does
 not, the log of the server tells why.
 
+When your provider is also installed from the Marketplace on that server, remove it there first,
+under **Installed**, and restart the server. Removing only its settings is not enough: the server
+does not load your copy while the one from the Marketplace is installed.
+
 Use a test server with data of its own, never the data of the server you use every day.
 
 #### On Home Assistant

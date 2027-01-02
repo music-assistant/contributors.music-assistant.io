@@ -130,5 +130,5 @@ PYTHONDEVMODE=1 python -m music_assistant --dev-providers-dir /path/to/my_provid
 
 - The folder holds provider folders named after their `domain`, a folder named `provider`, or `providers/<domain>`.
 - Pass the option more than once for several folders; on the same `domain`, the first folder wins.
-- A `domain` the server already has is refused, and a provider whose requirements clash with the server's is not loaded.
+- A `domain` the server already has, its own or one installed from the Marketplace, is refused, and a provider whose requirements clash with the server's is not loaded.
 - A change to the code takes effect after a restart.
