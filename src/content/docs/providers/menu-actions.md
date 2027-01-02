@@ -53,8 +53,10 @@ async def handle_menu_action(
 The text of the message is in the `strings.json` of the provider:
 
 ```json
-"config_actions": {
-  "on_frame": "{0} is on the picture frame"
+{
+  "config_actions": {
+    "on_frame": "{0} is on the picture frame"
+  }
 }
 ```
 
