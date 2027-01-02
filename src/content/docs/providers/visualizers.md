@@ -27,7 +27,7 @@ Beats need the Smart Fades provider, and so does everything in `track` except th
 - Some sources, such as YouTube Music, hand out their audio at playing speed. There you get these from the second play on.
 - Some items never get them: a track in which it finds no beat, one longer than half an hour, an audiobook and a podcast.
 
-Radio stations work too, without beats and with nothing in `track`. Audio that does not go through the playback buffer of the server gives no data: Spotify Connect, the AirPlay Receiver, a line-in and Dolby Atmos.
+Radio stations work too, without beats. Their `track` comes as well, but nothing in it is known. Audio that does not go through the playback buffer of the server gives no data: Spotify Connect, the AirPlay Receiver, a line-in and Dolby Atmos.
 
 The server makes the data shortly before it is heard, so it can take a few seconds before the first of it arrives.
 
@@ -132,7 +132,7 @@ Your function gets one of four things:
 - `VisualizerFrame`, with the `type`, `timestamp_us` and `data`. Frames arrive about 5 seconds before they are heard, and the beats of a track all at once, so hold each one until its time: `timestamp_us` counts in microseconds on the clock of `time.monotonic()`. Frames of one type come in the order they are heard. `data` holds the bytes the [README](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/visualizer/README.md) describes.
 - `VisualizerReset`: the frames you still hold no longer apply, so drop them all. That happens at a new track, a seek or a pause, and also when the player turns out to be a bit earlier or later than it seemed. Frames that still count come again, with their new moments. `playing` is `False` when nothing plays any more.
 - `VisualizerColors`, with the `palette` of the artwork.
-- `VisualizerTrack`, with what is known of the whole track, to [look ahead](#look-ahead) with. `start_us` is the moment its start is heard, or would have been, in microseconds of `time.monotonic()` like `timestamp_us`. The curves are `bytes`, with a value from 0 to 255 for each step. One comes after every reset while something plays, and another when more is known.
+- `VisualizerTrack`, with what is known of the whole track, to [look ahead](#look-ahead) with. `start_us` is the moment its start is heard, or would have been, in microseconds of `time.monotonic()` like `timestamp_us`. The curves are `bytes`, with a value from 0 to 255 for each step. What is not known is `None`. One comes after every reset while something plays, and another when more is known.
 
 Call the function you got back in `unload()`. The server stops the calculation when the last one has left.
 
