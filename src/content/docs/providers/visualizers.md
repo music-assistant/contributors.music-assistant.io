@@ -24,6 +24,8 @@ Beats need the Smart Fades provider and a track it has analyzed. Radio stations 
 
 The server makes the data shortly before it is heard, so it can take a few seconds before the first of it arrives.
 
+Quiet and loud tracks come at about the same level, whatever the volume of the player is, so there is no need to scale the data yourself. Until the server has measured how loud a track is, it goes by an estimate. Without an estimate the track comes at its own level. When the server learns more while the track plays, the level moves there slowly.
+
 ## On a page of your provider
 
 A [page](/providers/pages/) asks the app for the data with `musicAssistant.watchVisualizer()`. The page needs no WebSocket and no code in the provider: the app opens the connection and calls your function with each frame at the moment it is heard. You draw what you get.
@@ -90,8 +92,8 @@ self._unsubscribe = self.mass.streams.visualizer.subscribe(
 
 Your function gets one of three things:
 
-- `VisualizerFrame`, with the `type`, `timestamp_us` and `data`. Frames arrive up to 5 seconds before they are heard, and the beats of a track all at once, so hold each one until its time: `timestamp_us` counts in microseconds on the clock of `time.monotonic()`. Frames of one type come in the order they are heard. `data` holds the bytes the [README](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/visualizer/README.md) describes.
-- `VisualizerReset`: a new track, a seek, a pause or a stop. Drop every frame you still hold. `playing` is `False` when nothing plays any more.
+- `VisualizerFrame`, with the `type`, `timestamp_us` and `data`. Frames arrive about 5 seconds before they are heard, and the beats of a track all at once, so hold each one until its time: `timestamp_us` counts in microseconds on the clock of `time.monotonic()`. Frames of one type come in the order they are heard. `data` holds the bytes the [README](https://github.com/music-assistant/server/blob/dev/music_assistant/controllers/streams/visualizer/README.md) describes.
+- `VisualizerReset`: the frames you still hold no longer apply, so drop them all. That happens at a new track, a seek or a pause, and also when the player turns out to be a bit earlier or later than it seemed. Frames that still count come again, with their new moments. `playing` is `False` when nothing plays any more.
 - `VisualizerColors`, with the `palette` of the artwork.
 
 Call the function you got back in `unload()`. The server stops the calculation when the last one has left.
