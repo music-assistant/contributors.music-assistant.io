@@ -84,9 +84,12 @@ In the app, `window.musicAssistant` exists. Check for it, since it is missing in
 ```js
 if (window.musicAssistant) {
   musicAssistant.setTitle("Story builder");
-  const uris = await musicAssistant.pick({ mediaTypes: ["album"], multiple: true });
-  if (uris.length) await fetch("add", { method: "POST", body: JSON.stringify({ uris }) });
-  musicAssistant.toast("Added", "success");
+  document.getElementById("add").onclick = async () => {
+    const uris = await musicAssistant.pick({ mediaTypes: ["album"], multiple: true });
+    if (!uris.length) return;
+    await fetch("add", { method: "POST", body: JSON.stringify({ uris }) });
+    musicAssistant.toast("Added", "success");
+  };
 }
 ```
 

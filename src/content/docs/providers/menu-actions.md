@@ -47,12 +47,21 @@ async def handle_menu_action(
         return await super().handle_menu_action(action_id, uri, player_id)
     item = await self.mass.music.get_item_by_uri(uri)
     ...
-    return ConfigActionResult(message=f"{item.name} is on the picture frame")
+    return ConfigActionResult(translation_key="on_frame", translation_args=[item.name])
+```
+
+The text of the message is in the `strings.json` of the provider:
+
+```json
+"config_actions": {
+  "on_frame": "{0} is on the picture frame"
+}
 ```
 
 - The server checks only the kind of item in the `uri`, not that the item exists or belongs to your provider: look it up yourself.
 - `player_id` is `None` for an action that does not require a player.
-- Return nothing, or a `ConfigActionResult` with a `message` the app shows and an `open_url` it opens once, or an `open_page` that opens your [page](/providers/pages/). For a provider from the community catalog, only an `https` URL is opened. A `translation_key` translates the message from `config_actions` in your `strings.json`.
+- Return nothing, or a `ConfigActionResult` with a message the app shows and an `open_url` it opens once, or an `open_page` that opens your [page](/providers/pages/). For a provider from the community catalog, only an `https` URL is opened.
+- `translation_key` names the message under `config_actions`, and `translation_args` fill in `{0}`, `{1}` and so on. Text written in `message` is not translated, and a hook fails on a built-in provider that does it.
 - Raise a `MusicAssistantError` to tell the user the action failed.
 - Register no command. Each instance of a provider with `multi_instance` gets the actions chosen for it.
 
