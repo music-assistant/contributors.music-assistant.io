@@ -19,9 +19,9 @@ A version of a community provider that uses it sets [`min_server_version`](/prov
 | `peak` | The start of a drum hit or a note, with its strength | When there is one |
 | `beat` | A beat, and whether it is the first of the bar | When there is one |
 | `color` | The palette of the artwork: `background_dark`, `background_light`, `primary`, `accent`, `on_dark` and `on_light` | When it changes |
-| `track` | The whole track at once, to see a drop or the start of the singing coming: its length, tempo and key, and how the energy, the bass and the vocals go over it | At the start of a track, after a seek, and when the server knows more |
+| `track` | The whole track at once, to see a drop or the start of the singing coming: its length, tempo and key, and how the energy, the bass and the vocals go over it | At the start of a track, when its timing changes, such as after a seek, and when the server knows more |
 
-Beats need the Smart Fades provider, and so does everything in `track` except the length. It analyzes a track while it plays for the first time, once it has all of its audio:
+Beats need the Smart Fades provider, and so does everything in `track` except the length and the position. It analyzes a track while it plays for the first time, once it has all of its audio:
 
 - For most sources that takes some seconds, and longer for a long track on a server with little memory.
 - Some sources, such as YouTube Music, hand out their audio at playing speed. There you get these from the second play on.
@@ -107,7 +107,7 @@ function bassIn(seconds) {
 }
 ```
 
-Each `track` takes the place of the one before. The first one of a track that is not analyzed yet has the length only, and another one follows when the analysis is there. So draw without the curves as well.
+Each `track` takes the place of the one before. The first one of a track that is not analyzed yet has the length and the position only, and another one follows when the analysis is there. So draw without the curves as well.
 
 ## In your provider
 
