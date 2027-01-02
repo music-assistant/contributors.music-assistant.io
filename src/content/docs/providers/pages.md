@@ -81,16 +81,21 @@ body {
 
 In the app, `window.musicAssistant` exists. Check for it, since it is missing in the page's own window:
 
-```js
-if (window.musicAssistant) {
-  musicAssistant.setTitle("Story builder");
-  document.getElementById("add").onclick = async () => {
-    const uris = await musicAssistant.pick({ mediaTypes: ["album"], multiple: true });
-    if (!uris.length) return;
-    await fetch("add", { method: "POST", body: JSON.stringify({ uris }) });
-    musicAssistant.toast("Added", "success");
-  };
-}
+```html
+<button id="add" hidden>Add albums</button>
+<script>
+  if (window.musicAssistant) {
+    musicAssistant.setTitle("Story builder");
+    const button = document.getElementById("add");
+    button.hidden = false;
+    button.onclick = async () => {
+      const uris = await musicAssistant.pick({ mediaTypes: ["album"], multiple: true });
+      if (!uris.length) return;
+      await fetch("add", { method: "POST", body: JSON.stringify({ uris }) });
+      musicAssistant.toast("Added", "success");
+    };
+  }
+</script>
 ```
 
 | Call | What it does |
